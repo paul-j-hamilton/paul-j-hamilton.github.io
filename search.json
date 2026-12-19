@@ -1,26 +1,5 @@
 [
   {
-    "objectID": "index.html",
-    "href": "index.html",
-    "title": "A Dangerous Thing",
-    "section": "",
-    "text": "Every finding here begins with public data and ends with a public trail: original sources, preserved data, complete code, assumptions, and limitations. As much as possible, I try to be as transparent with callout blocks documenting:"
-  },
-  {
-    "objectID": "index.html#latest-investigations",
-    "href": "index.html#latest-investigations",
-    "title": "A Dangerous Thing",
-    "section": "Latest investigations",
-    "text": "Latest investigations"
-  },
-  {
-    "objectID": "investigations/index.html",
-    "href": "investigations/index.html",
-    "title": "Investigations",
-    "section": "",
-    "text": "Jones (2022), animated: how new ideas drive long-run growth\n\n\nA video summary of Charles I. Jones, “The Past and Future of Economic Growth: A Semi-Endogenous Perspective”\n\n\n\npaper summary\n\ngrowth\n\ninnovation\n\n\n\n\n\n\n\n\n\n\n\nDec 19, 2026\n\n\n\n\n\n\n\nWhat fraction of the workforce does research?\n\n\nResearchers and R&D staff as a share of employment, country by country, from OECD data\n\n\n\nfully reproducible\n\nR&D labor force\n\ninnovation\n\ngrowth\n\n\n\n\n\n\n\n\n\n\n\nSep 29, 2026\n\n\n\n\n\nNo matching items"
-  },
-  {
     "objectID": "investigations/oecd-rd-workforce/index.html",
     "href": "investigations/oecd-rd-workforce/index.html",
     "title": "What fraction of the workforce does research?",
@@ -84,24 +63,10 @@
     "text": "References\nJones, C. I. (2022). The Past and Future of Economic Growth: A Semi-Endogenous Perspective. Annual Review of Economics, 14(1), 125–152. https://doi.org/10.1146/annurev-economics-080521-012458.\nData for the two opening charts:\n\nGDP per person, 1880–2014: the replication files for Jones, C. I. (2016), “The Facts of Economic Growth,” Handbook of Macroeconomics, vol. 2A, which combine Maddison (2008) with the US Bureau of Economic Analysis national accounts. Extended to 2023 with BEA real GDP per capita from FRED series A939RX0Q048SBEA.\nResearch effort, 1930s to 2000–2015: the replication files for Bloom, N., Jones, C. I., Van Reenen, J., & Webb, M. (2020), “Are Ideas Getting Harder to Find?”, American Economic Review, 110(4), 1104–1144.\n\nThe animation was made with Manim."
   },
   {
-    "objectID": "philosophy.html",
-    "href": "philosophy.html",
-    "title": "Philosophy",
+    "objectID": "investigations/index.html",
+    "href": "investigations/index.html",
+    "title": "Investigations",
     "section": "",
-    "text": "Transparency. I want each investigation to be"
-  },
-  {
-    "objectID": "philosophy.html#style",
-    "href": "philosophy.html#style",
-    "title": "Philosophy",
-    "section": "",
-    "text": "Transparency. I want each investigation to be"
-  },
-  {
-    "objectID": "philosophy.html#checklist",
-    "href": "philosophy.html#checklist",
-    "title": "Philosophy",
-    "section": "Checklist",
-    "text": "Checklist\nI try to make sure every investigation contains the following:\n\nA source ledger. Every dataset has a publisher, original URL, retrieval date, description, and license or terms link.\nA preserved snapshot. The exact raw input used for publication is committed whenever its terms and size allow it. Large or restricted files receive a checksum and durable archive location instead.\nA complete transformation path. Scripts convert raw inputs into analysis-ready files without undocumented manual edits.\nVisible analytical choices. Definitions, exclusions, joins, missing-data treatment, and material assumptions are explained in ordinary language and code.\nReproducible outputs. A single documented command rebuilds derived data and the site.\nLimitations and uncertainty. The article states what the evidence does not establish.\n\n\nEvidence hierarchy\nPrimary government and institutional sources are preferred. Mirrors and aggregators may aid discovery, but the article should link to the originating publisher whenever possible. A source’s official status does not make it error-free; definitions, revisions, collection methods, and known limitations still require scrutiny.\n\n\nReproduction levels\nEach article declares one of these levels:\n\nFully reproducible: all necessary inputs and code are included or openly downloadable.\nReproducible with external data: code is complete, but a documented download is required because data is too large to commit.\nPartially reproducible: a legal, privacy, or access constraint prevents redistribution; the missing component and verification approach are stated prominently."
+    "text": "Jones (2022), animated: how new ideas drive long-run growth\n\n\nA video summary of Charles I. Jones, “The Past and Future of Economic Growth: A Semi-Endogenous Perspective”\n\n\n\npaper summary\n\ngrowth\n\ninnovation\n\n\n\n\n\n\n\n\n\n\n\nDec 19, 2026\n\n\n\n\n\n\n\nWhat fraction of the workforce does research?\n\n\nResearchers and R&D staff as a share of employment, country by country, from OECD data\n\n\n\nfully reproducible\n\nR&D labor force\n\ninnovation\n\ngrowth\n\n\n\n\n\n\n\n\n\n\n\nSep 29, 2026\n\n\n\n\n\nNo matching items"
   }
 ]
