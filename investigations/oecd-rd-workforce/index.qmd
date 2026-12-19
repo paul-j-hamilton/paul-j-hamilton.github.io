@@ -17,15 +17,15 @@ metadata-files: [data/processed/facts.yml]
 + *Population:* 1981 - 2024; 45 countries and economies (OECD members plus partners such as China, Taiwan, Singapore and Russia), and the OECD and EU27 totals.
 :::
 
-Economic growth ultimately depends on the discovery of new ideas: better technologies, medicines, production methods, and ways of organizing economic activity all raise the standard of living. So [where do "new ideas" come from, exactly?](https://youtube.com/shorts/nQ_g81a7a-E?si=CLIuFtf5ViudFXUD) In the words of Joel Mokyr:
+Economic growth ultimately depends on the discovery of new ideas: better technologies, medicines, production methods, and ways of organizing economic activity all raise the standard of living. So where do "new ideas" come from, exactly? In the words of Joel Mokyr:
 
 > Inventions do not rain down upon an economy like manna from heaven. They are stimulated by economic and social pre-existing conditions. They emerge in the minds of some people for some reason which may or may not be identified, are communicated, adapted, refined, implemented, and imitated. 
 
 At risk of stating the obvious: new ideas are produced through the time and effort of people engaged in research. But this straightforward relationship becomes much more complicated when you try to do measurement - what *exactly* do we mean by "new ideas" and "research effort"?
 
-The stock of economically useful ideas cannot be observed directly (how would one go about measuring an "idea"?) [Growth accounting](https://en.wikipedia.org/wiki/Growth_accounting) therefore often treats growth in total factor productivity (TFP)—a summary measure of how effectively an economy transforms measured inputs into output—as a first-order proxy for growth in productive knowledge. TFP is not, of course, the same thing as "knowledge" or "ideas" in the ordinary sense, but there are good reasons to use it as a measure of *productive knowledge* (that discussion is beyond the scope of this article).
+The stock of economically useful ideas cannot be directly observed or measured - how would one go about counting up all existing ideas? [Growth accounting](https://en.wikipedia.org/wiki/Growth_accounting) therefore often treats growth in total factor productivity (TFP)—a summary measure of how effectively an economy transforms measured inputs into output—as a first-order proxy for growth in productive knowledge. TFP is not, of course, the same thing as "knowledge" or "ideas" in the ordinary sense, but there are good reasons to use it as a measure of *productive knowledge* (that discussion is beyond the scope of this article).
 
-Jones (2022) provides a simple and transparent growth-accounting framework that captures the sentiment of Mokyr's quotation. Intuitively, the following equation shows that the flow of new ideas depends on growth in the total labor force and in the fraction of workers who do research. Roughly speaking, if we have more people, and if a greater fraction of them are working on research, we should get more ideas. $\text{TFP}$ is the empirical proxy for "new ideas"; $L$ and $s$ are direct measurements of the size of the labor force and the fraction of the labor force working in the research sector (respectively).  
+[Jones (2022)](https://doi.org/10.1146/annurev-economics-080521-012458) provides a simple and transparent growth-accounting framework that captures the sentiment of Mokyr's quotation. Intuitively, the following equation shows that the flow of new ideas depends on growth in the total labor force and in the fraction of workers who do research. Roughly speaking, if we have more people, and if a greater fraction of them are working on research, we should get more ideas. $\text{TFP}$ is the empirical proxy for "new ideas"; $L$ and $s$ are direct measurements of the size of the labor force and the fraction of the labor force working in the research sector (respectively).  
 
 $$
 \underbrace{d\log \text{TFP}_t}_\text{growth in new ideas}
@@ -650,7 +650,9 @@ Plot.plot({
 The Frascati Manual defines a fourth sector, private non-profit institutions, but MSTI does not publish its share of researchers. Some countries also report breakdowns that do not add up to their total. We show the leftover explicitly as *Other / unallocated* (100 minus the three published shares) instead of stretching the three sectors to fill 100%. It is largest for Chile and the United States. There it probably reflects the non-profit sector and revisions to the total that have not been carried into the breakdown, but MSTI does not say which.
 :::
 
-## Sources
+## References
+
+Jones, C. I. (2022). The Past and Future of Economic Growth: A Semi-Endogenous Perspective. Annual Review of Economics, 14(1), 125–152. https://doi.org/10.1146/annurev-economics-080521-012458.
 
 OECD, *Main Science and Technology Indicators* (dataflow `OECD.STI.STP,DSD_MSTI@DF_MSTI`), measures `T_RS`, `T_TT`, `B_RS`, `G_RS`, `H_RS` and `TOT_EMP`. Retrieved September 29, 2026 through the [OECD SDMX API](https://sdmx.oecd.org/public/rest/data/OECD.STI.STP,DSD_MSTI@DF_MSTI,/.A.T_RS+T_TT+B_RS+G_RS+H_RS+TOT_EMP...?dimensionAtObservation=AllDimensions). It can be browsed in the [OECD Data Explorer](https://data-explorer.oecd.org/vis?df[ds]=dsDisseminateFinalDMZ&df[id]=DSD_MSTI%40DF_MSTI&df[ag]=OECD.STI.STP). Definitions follow the OECD's [*Frascati Manual 2015*](https://www.oecd.org/en/publications/frascati-manual-2015_9789264239012-en.html).
 
