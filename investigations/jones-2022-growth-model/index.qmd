@@ -1,0 +1,40 @@
+---
+title: "Jones (2022), animated: how new ideas drive long-run growth"
+subtitle: "A video summary of Charles I. Jones, \"The Past and Future of Economic Growth: A Semi-Endogenous Perspective\""
+date: 2026-12-19
+date-modified: last-modified
+categories: [paper summary, growth, innovation]
+image: poster.jpg
+page-layout: article
+toc: false
+resources:
+  - JonesNarrative.mp4
+  - poster.jpg
+---
+
+::: {.callout-note}
+## Source
+
+Everything in this video comes from Charles I. Jones, ["The Past and Future of Economic Growth: A Semi-Endogenous Perspective"](https://doi.org/10.1146/annurev-economics-080521-012458), *Annual Review of Economics* (2022). The model, the equations, the results and the argument are his. My only contribution is the animation, and any mistakes in simplifying the paper are mine. 
+:::
+
+::: {.column-page}
+```{=html}
+<video controls preload="metadata" poster="poster.jpg" style="width: 100%; height: auto;"
+       aria-label="Animated summary of the growth model in Jones (2022)">
+  <source src="JonesNarrative.mp4" type="video/mp4">
+  Your browser cannot play this video. <a href="JonesNarrative.mp4">Download it instead</a>.
+</video>
+```
+:::
+
+## References
+
+Jones, C. I. (2022). The Past and Future of Economic Growth: A Semi-Endogenous Perspective. *Annual Review of Economics*, 14(1), 125–152. <https://doi.org/10.1146/annurev-economics-080521-012458>.
+
+Data for the two opening charts:
+
+- GDP per person, 1880–2014: the replication files for Jones, C. I. (2016), "The Facts of Economic Growth," *Handbook of Macroeconomics*, vol. 2A, which combine Maddison (2008) with the US Bureau of Economic Analysis national accounts. Extended to 2023 with BEA real GDP per capita from [FRED series A939RX0Q048SBEA](https://fred.stlouisfed.org/series/A939RX0Q048SBEA).
+- Research effort, 1930s to 2000–2015: the replication files for Bloom, N., Jones, C. I., Van Reenen, J., & Webb, M. (2020), "Are Ideas Getting Harder to Find?", *American Economic Review*, 110(4), 1104–1144.
+
+The animation was made with [Manim](https://www.manim.community/).
