@@ -1,19 +1,19 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
-    <loc>https://paul-j-hamilton.github.io/public-data-investigations/investigations/oecd-rd-workforce/index.html</loc>
-    <lastmod>2026-10-04T01:12:32.339Z</lastmod>
-  </url>
-  <url>
-    <loc>https://paul-j-hamilton.github.io/public-data-investigations/philosophy.html</loc>
-    <lastmod>2026-10-04T01:12:32.340Z</lastmod>
-  </url>
-  <url>
     <loc>https://paul-j-hamilton.github.io/public-data-investigations/index.html</loc>
-    <lastmod>2026-10-04T01:12:32.332Z</lastmod>
+    <lastmod>2026-12-19T15:27:21.179Z</lastmod>
   </url>
   <url>
     <loc>https://paul-j-hamilton.github.io/public-data-investigations/investigations/index.html</loc>
-    <lastmod>2026-10-04T01:12:32.332Z</lastmod>
+    <lastmod>2026-12-19T15:27:21.179Z</lastmod>
+  </url>
+  <url>
+    <loc>https://paul-j-hamilton.github.io/public-data-investigations/investigations/oecd-rd-workforce/index.html</loc>
+    <lastmod>2026-12-19T15:27:21.185Z</lastmod>
+  </url>
+  <url>
+    <loc>https://paul-j-hamilton.github.io/public-data-investigations/philosophy.html</loc>
+    <lastmod>2026-12-19T15:27:21.186Z</lastmod>
   </url>
 </urlset>
