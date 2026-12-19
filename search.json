@@ -18,7 +18,7 @@
     "href": "investigations/index.html",
     "title": "Investigations",
     "section": "",
-    "text": "What fraction of the workforce does research?\n\n\nResearchers and R&D staff as a share of employment, country by country, from OECD data\n\n\n\nfully reproducible\n\nR&D labor force\n\ninnovation\n\ngrowth\n\n\n\n\n\n\n\n\n\n\n\nSep 29, 2026\n\n\n\n\n\nNo matching items"
+    "text": "Jones (2022), animated: how new ideas drive long-run growth\n\n\nA video summary of Charles I. Jones, “The Past and Future of Economic Growth: A Semi-Endogenous Perspective”\n\n\n\npaper summary\n\ngrowth\n\ninnovation\n\n\n\n\n\n\n\n\n\n\n\nDec 19, 2026\n\n\n\n\n\n\n\nWhat fraction of the workforce does research?\n\n\nResearchers and R&D staff as a share of employment, country by country, from OECD data\n\n\n\nfully reproducible\n\nR&D labor force\n\ninnovation\n\ngrowth\n\n\n\n\n\n\n\n\n\n\n\nSep 29, 2026\n\n\n\n\n\nNo matching items"
   },
   {
     "objectID": "investigations/oecd-rd-workforce/index.html",
@@ -68,6 +68,20 @@
     "title": "What fraction of the workforce does research?",
     "section": "References",
     "text": "References\nJones, C. I. (2022). The Past and Future of Economic Growth: A Semi-Endogenous Perspective. Annual Review of Economics, 14(1), 125–152. https://doi.org/10.1146/annurev-economics-080521-012458.\nOECD, Main Science and Technology Indicators (dataflow OECD.STI.STP,DSD_MSTI@DF_MSTI), measures T_RS, T_TT, B_RS, G_RS, H_RS and TOT_EMP. Retrieved September 29, 2026 through the OECD SDMX API. It can be browsed in the OECD Data Explorer. Definitions follow the OECD’s Frascati Manual 2015."
+  },
+  {
+    "objectID": "investigations/jones-2022-growth-model/index.html",
+    "href": "investigations/jones-2022-growth-model/index.html",
+    "title": "Jones (2022), animated: how new ideas drive long-run growth",
+    "section": "",
+    "text": "NoteSource\n\n\n\nEverything in this video comes from Charles I. Jones, “The Past and Future of Economic Growth: A Semi-Endogenous Perspective”, Annual Review of Economics (2022). The model, the equations, the results and the argument are his. My only contribution is the animation, and any mistakes in simplifying the paper are mine."
+  },
+  {
+    "objectID": "investigations/jones-2022-growth-model/index.html#references",
+    "href": "investigations/jones-2022-growth-model/index.html#references",
+    "title": "Jones (2022), animated: how new ideas drive long-run growth",
+    "section": "References",
+    "text": "References\nJones, C. I. (2022). The Past and Future of Economic Growth: A Semi-Endogenous Perspective. Annual Review of Economics, 14(1), 125–152. https://doi.org/10.1146/annurev-economics-080521-012458.\nData for the two opening charts:\n\nGDP per person, 1880–2014: the replication files for Jones, C. I. (2016), “The Facts of Economic Growth,” Handbook of Macroeconomics, vol. 2A, which combine Maddison (2008) with the US Bureau of Economic Analysis national accounts. Extended to 2023 with BEA real GDP per capita from FRED series A939RX0Q048SBEA.\nResearch effort, 1930s to 2000–2015: the replication files for Bloom, N., Jones, C. I., Van Reenen, J., & Webb, M. (2020), “Are Ideas Getting Harder to Find?”, American Economic Review, 110(4), 1104–1144.\n\nThe animation was made with Manim."
   },
   {
     "objectID": "philosophy.html",
