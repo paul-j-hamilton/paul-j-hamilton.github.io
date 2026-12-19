@@ -1,6 +1,4 @@
 ---
-title: "A Dangerous Thing"
-subtitle: "Transparent investigations built from public data."
 page-layout: full
 listing:
   contents: "investigations/*/index.qmd"
@@ -10,17 +8,5 @@ listing:
   grid-columns: 2
   image-height: 220px
 ---
-
-Every finding here begins with public data and ends with a public trail: original sources, preserved data, complete code, assumptions, and limitations. As much as possible, I try to be as transparent with callout blocks documenting:
-
-::: {.callout-warning}
-## Assumption / Data Processing Decision
-
-:::
-
-::: {.callout-important}
-## Issue / Limitation
-
-:::
 
 ## Latest investigations

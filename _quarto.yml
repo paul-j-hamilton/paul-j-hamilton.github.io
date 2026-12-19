@@ -7,7 +7,7 @@ project:
     - investigations/**/sources.yml
 
 website:
-  title: "A Dangerous Thing"
+  title: "Paul J. Hamilton"
   description: "Transparent investigations built from public data."
   site-url: https://paul-j-hamilton.github.io/public-data-investigations
   open-graph: true
@@ -16,8 +16,6 @@ website:
     left:
       - href: index.qmd
         text: Investigations
-      - href: philosophy.qmd
-        text: Philosophy
     right:
       - icon: github
         href: https://github.com/paul-j-hamilton/public-data-investigations
