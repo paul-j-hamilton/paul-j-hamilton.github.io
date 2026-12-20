@@ -1,4 +1,4 @@
-.PHONY: preview render reproduce refresh-data
+.PHONY: preview render reproduce refresh-data demos
 
 preview: reproduce
 	quarto preview
@@ -15,3 +15,8 @@ reproduce:
 refresh-data:
 	python3 investigations/oecd-rd-workforce/scripts/fetch_data.py
 	$(MAKE) reproduce
+
+# Export the Shiny apps in demos/_source so they run in the browser (needs R and the shinylive package).
+# Run once before a local preview or render; the output in demos/apps is not committed.
+demos:
+	Rscript scripts/export_demos.R

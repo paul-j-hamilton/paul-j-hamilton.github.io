@@ -1,9 +1,18 @@
 ---
 title: "Investigations"
+page-layout: article
+toc: false
 listing:
-  contents: "**/index.qmd"
+  contents: "*/index.qmd"
   sort: "date desc"
-  type: default
-  fields: [date, title, subtitle, description, categories]
+  type: table
+  fields: [date, title, categories]
+  field-display-names:
+    date: "Date"
+    title: "Investigation"
+    categories: "Topics"
+  sort-ui: false
+  filter-ui: false
 ---
 
+Short, transparent pieces built from public data. Each one publishes its sources, code and revision history.

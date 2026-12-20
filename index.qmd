@@ -1,13 +1,31 @@
 ---
-page-layout: full
+pagetitle: "Paul J. Hamilton"
+page-layout: article
 toc: false
-listing:
-  contents: "investigations/*/index.qmd"
-  sort: "date desc"
-  type: grid
-  fields: [image, date, title, subtitle, description, categories]
-  grid-columns: 2
-  image-height: 220px
 ---
 
-## Latest investigations
+::::: {.profile}
+::: {.profile-portrait}
+![](assets/images/portrait.webp){fig-alt="Illustrated portrait of Paul J. Hamilton"}
+:::
+
+:::: {.profile-body}
+::: {.profile-head}
+# Paul J. Hamilton {.unnumbered .unlisted}
+
+[PhD Candidate]{.profile-role} [Harvard Business School]{.profile-role}
+
+[phamilton@hbs.edu](mailto:phamilton@hbs.edu){.profile-email}
+:::
+
+## Research interests
+
+Innovation, entrepreneurship, R&D and information technology.
+
+## Affiliations
+
+- Visiting Researcher, [OpenAI Economic Research](https://openai.com/economic-research-collaborators/)
+- Member, [Laboratory for Innovation Science at Harvard](https://lish.harvard.edu/) (LISH)
+- Member, [Data Science and AI Operations Lab](https://aiinstitute.hbs.edu/labs/data-science-and-ai-operations-lab/), Harvard Business School
+::::
+:::::

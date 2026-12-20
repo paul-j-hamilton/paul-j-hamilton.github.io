@@ -1,0 +1,116 @@
+---
+title: "Teaching"
+page-layout: article
+toc: false
+---
+
+I am primarily interested in teaching MBA courses in innovation and entrepreneurship, data science and AI, and operations. I have extensive experience teaching these topics through the case method. At Harvard Business School I was a Teaching Fellow in 2024 and 2025 for Technology & Operations Management, a first-year course in the MBA required curriculum. Before that, as a Research Associate, I helped develop the school's data science courses.
+
+## Teaching experience
+
+| Years | Role | Course |
+|:------|:-----|:-------|
+| 2024, 2025 | Teaching Fellow | Technology & Operations Management (RC TOM), required curriculum, Harvard Business School |
+| 2021, 2022 | Research Associate | Data Science for Managers I & II (since retitled Data Science & AI for Leaders), Harvard Business School |
+| 2021 | Research Associate | Introduction to Data Science, Harvard Business School |
+| 2020, 2021 | Research Associate | Applied Business Analytics, Harvard Business School |
+| 2020 | Teaching Assistant | Stat 109: Introduction to Statistical Modelling |
+
+: {.teaching-table tbl-colwidths="[16,22,62]"}
+
+As a Research Associate I developed course materials and provided course support.
+
+## Teaching cases
+
+::: {.pub}
+[Sparking Innovation in the U.S. Air Force](https://www.hbs.edu/faculty/Pages/item.aspx?num=64511){.pub-title}
+[Michael Parzen, Alexander Farrow, Paul J. Hamilton and Jessie Li]{.pub-authors}
+[HBS Case 624-002 · August 2023 · Revised August 2023]{.pub-meta}
+:::
+
+::: {.pub}
+[On Ramp to Crypto](https://www.hbs.edu/faculty/Pages/item.aspx?num=63114){.pub-title}
+[Iavor Bojinov, Michael Parzen and Paul J. Hamilton]{.pub-authors}
+[HBS Case 623-040 · October 2022]{.pub-meta}
+:::
+
+::: {.pub}
+[Precision Paint Co.](https://www.hbs.edu/faculty/Pages/item.aspx?num=61106){.pub-title}
+[Iavor I. Bojinov, Chiara Farronato, Janice H. Hammond, Michael Parzen and Paul J. Hamilton]{.pub-authors}
+[HBS Case 622-055 · August 2021]{.pub-meta}
+:::
+
+::: {.pub}
+[IBM: Design Thinking](https://www.hbs.edu/faculty/Pages/item.aspx?num=60141){.pub-title}
+[Srikant M. Datar, Amram Migdal and Paul J. Hamilton]{.pub-authors}
+[HBS Case 121-007 · April 2021 · Revised June 2021]{.pub-meta}
+:::
+
+::: {.pub}
+[The FIRE Savings Calculator](https://www.hbs.edu/faculty/Pages/item.aspx?num=59370){.pub-title}
+[Michael Parzen and Paul J. Hamilton]{.pub-authors}
+[HBS Case 621-087 · January 2021]{.pub-meta}
+:::
+
+::: {.pub}
+[Applying Data Science and Analytics at P&G](https://www.hbs.edu/faculty/Pages/item.aspx?num=58380){.pub-title}
+[Srikant M. Datar, Sarah Mehta and Paul J. Hamilton]{.pub-authors}
+[HBS Case 121-006 · July 2020]{.pub-meta}
+:::
+
+::: {.pub}
+[Kaggle 2019 Data Science Survey](https://www.hbs.edu/faculty/Pages/item.aspx?num=57488){.pub-title}
+[Yael Grushka-Cockayne, Michael Parzen, Paul J. Hamilton and Steven Randazzo]{.pub-authors}
+[HBS Case 620-091 · January 2020]{.pub-meta}
+:::
+
+## Teaching notes
+
+::: {.pub}
+[Causal Inference](https://www.hbs.edu/faculty/Pages/item.aspx?num=62522){.pub-title}
+[Iavor Bojinov, Michael Parzen and Paul J. Hamilton]{.pub-authors}
+[HBS Module Note 622-111 · June 2022 · Revised July 2022]{.pub-meta}
+:::
+
+::: {.pub}
+[Prediction & Machine Learning](https://www.hbs.edu/faculty/Pages/item.aspx?num=62273){.pub-title}
+[Iavor I. Bojinov, Michael Parzen and Paul J. Hamilton]{.pub-authors}
+[HBS Module Note 622-101 · March 2022 · Revised July 2022]{.pub-meta}
+:::
+
+::: {.pub}
+[Linear Regression](https://www.hbs.edu/faculty/Pages/item.aspx?num=62264){.pub-title}
+[Iavor I. Bojinov, Michael Parzen and Paul J. Hamilton]{.pub-authors}
+[HBS Module Note 622-100 · March 2022 · Revised July 2022]{.pub-meta}
+:::
+
+::: {.pub}
+[Statistical Inference](https://www.hbs.edu/faculty/Pages/item.aspx?num=62263){.pub-title}
+[Iavor I. Bojinov, Michael Parzen and Paul J. Hamilton]{.pub-authors}
+[HBS Module Note 622-099 · March 2022 · Revised July 2022]{.pub-meta}
+:::
+
+::: {.pub}
+[Exploratory Data Analysis](https://www.hbs.edu/faculty/Pages/item.aspx?num=62261){.pub-title}
+[Iavor I. Bojinov, Michael Parzen and Paul J. Hamilton]{.pub-authors}
+[HBS Module Note 622-098 · March 2022 · Revised July 2022]{.pub-meta}
+:::
+
+::: {.pub}
+[Probability Distributions](https://www.hbs.edu/faculty/Pages/item.aspx?num=59337){.pub-title}
+[Michael Parzen and Paul J. Hamilton]{.pub-authors}
+[HBS Technical Note 621-704 · February 2021]{.pub-meta}
+:::
+
+## Web applications
+
+I created these interactive web applications to illustrate key concepts from the courses I worked on. Each one opens and runs directly in your browser; it takes a few seconds to start.
+
+| Application | What it shows | Topic |
+|---|---|---|
+| [Overfitting](demos/apps/overfitting/) | Why a model that fits the training data better can predict new data worse. | Machine learning |
+| [Statistics at Guinness: Gosset's dilemma](demos/apps/guinness/) | How large a sample does a brewer need? The question that led William Gosset to the t-distribution. | Statistical inference |
+| [Statistical power in an A/B test](demos/apps/power/) | How effect size and sample size determine the chance that a test detects a real difference. | Experiments |
+| [Spam detection: the ROC curve](demos/apps/spam-roc/) | How moving a classifier's threshold trades false positives against true positives. | Machine learning |
+
+: {.apps-table tbl-colwidths="[34,46,20]"}

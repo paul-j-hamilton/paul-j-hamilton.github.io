@@ -1,0 +1,6 @@
+---
+title: "true_pos"
+output: html_document
+---
+
+This cell shows the **true positive rate**, or the proportion of spam emails that are correctly flagged as spam. This rate is plotted on the y-axis of the ROC curve.

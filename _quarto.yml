@@ -3,6 +3,8 @@ project:
   output-dir: _site
   resources:
     - assets/**
+    # Shinylive export of the Shiny apps in demos/_source (scripts/export_demos.R).
+    - demos/apps/**
     - investigations/**/data/**
     - investigations/**/scripts/**
     - investigations/**/sources.yml
@@ -16,6 +18,10 @@ website:
   navbar:
     left:
       - href: index.qmd
+        text: About
+      - href: teaching.qmd
+        text: Teaching
+      - href: investigations/index.qmd
         text: Investigations
     right:
       - icon: github

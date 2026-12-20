@@ -1,0 +1,9 @@
+---
+title: "power_text"
+output: html_document
+---
+
+As a reminder, **power** is the probability that a hypothesis test would detect the difference between the treatment and control groups, *given that there truly is a difference*. For simplicity, let's assume that the true click rate in the control group is 50%. The distribution when the control click rate equals 50% is plotted below as a solid line. Using the slider to the left, adjust the treatment click rate, which is plotted as a dashed line. The area shaded in <span style="color:blue">blue</span> represents $\beta$, or the probability that a hypothesis test would *not* detect the difference. Conversely, the area shaded in <span style="color:red">red</span> represents the power ($1 - \beta$), or the probability that a hypothesis test *would* detect a difference between the control and treatment groups. To better understand power, answer the following questions:
+
++ For a fixed sample size, what happens to $1 - \beta$ when you increase the difference between the treatment and control groups? 
++ For a fixed difference between the control and treatment groups, what happens to the $1 - \beta$ of the test as the sample size increases?

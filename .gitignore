@@ -6,3 +6,6 @@
 
 
 **/*.quarto_ipynb
+.env
+# Shinylive export of the demo apps, rebuilt by `make demos` and in CI
+/demos/apps/

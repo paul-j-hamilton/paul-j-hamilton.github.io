@@ -1,0 +1,14 @@
+---
+title: "sample_text"
+author: "Paul Hamilton"
+date: "11/26/2020"
+output: html_document
+---
+
+#### **Sample**
+
+To help answer this question, Gosset realized he could leverage the known properties of his population to test different sample sizes. He started with a sample of just two observations. If he drew many, many random samples of size two from the population, how many of those samples would have mean values within 0.5 of the true population mean? What if he drew many random samples of size five? 
+
+He hoped these results would allow him to determine the number of samples Guiness would need to draw in the future when the population mean was unknown. If he found that when $n$=5, 95% of the resulting sample means were within 0.5 of the true population value, did that mean a sample of five was sufficient? 
+
+In the section below, click the *Collect Samples* button to perform Gosset's experiment yourself. This button draws 100,000 random samples of size $n$ from the population of barrels and records the average degrees saccharine from each sample. The *Error* column shows the distance of each sample mean from the population mean of 133. 

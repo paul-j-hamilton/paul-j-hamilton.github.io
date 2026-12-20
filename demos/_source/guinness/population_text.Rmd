@@ -1,0 +1,12 @@
+---
+title: "Untitled"
+author: "Paul Hamilton"
+date: "11/26/2020"
+output: html_document
+---
+
+#### **Population**
+
+Gosset started his experiment with a known population of malt. He knew that the average degrees saccharine for the barrels in this population  was $\mu$ = 133, and that the standard deviation was $\sigma$ = 0.56 (*see* histogram below).
+
+However, Gosset also knew that under normal circumstances, the mean ($\mu$) and standard deviation ($\sigma$) for a population of malt barrels would be unknown. Instead Guiness would have to estimate these quantites by testing a random sample of barrels. But how large did the sample have to be for Guiness to be confident that the population average was within 0.5 of their estimate? Was 30 barrels enough? What about 5? It was expensive to test barrels, so Gosset hoped to find the smallest sample size that would still provide a reasonable degree of confidence in their estimate. 

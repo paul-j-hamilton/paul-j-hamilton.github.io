@@ -1,0 +1,12 @@
+---
+title: "overfitting"
+author: "Paul Hamilton"
+date: "10/31/2020"
+output: html_document
+---
+
+The training and test sets were both randomly generated according to the following **data generating process:**  $$f(x) = cosine(1.5 \pi x) + noise$$
+
+This function (minus the noise) is shown in red in the middle plot. The blue line in all three charts is the linear model fit to the training data. 
+
+Using the slider to the left, increase the highest degree polynomial used to fit the blue line. As this value increases, what happens to the MSE in the training set? What about the MSE in the test set?  
