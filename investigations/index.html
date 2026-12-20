@@ -50,9 +50,9 @@ ul.task-list li input[type="checkbox"] {
 <link href="../site_libs/quarto-html/quarto-syntax-highlighting-a25274e1f4d10790e0ba3e859271560c.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-5bf6c62590a4e8a4e5e532b2e381e433.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="../site_libs/bootstrap/bootstrap-dark-6182cfe79d517ce094182aaa8d4f45cb.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="../site_libs/bootstrap/bootstrap-5bf6c62590a4e8a4e5e532b2e381e433.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-5acb577b2781e8fa9aa346af7cb67a0e.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-dark-9696ff4ddc774ebf85e99cbe2f730a17.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../site_libs/bootstrap/bootstrap-5acb577b2781e8fa9aa346af7cb67a0e.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -90,9 +90,9 @@ ul.task-list li input[type="checkbox"] {
     }
 
     const options = {
-      valueNames: ['listing-date','listing-title','listing-subtitle','listing-description','listing-categories',{ data: ['index'] },{ data: ['categories'] },{ data: ['listing-date-sort'] },{ data: ['listing-file-modified-sort'] }],
+      valueNames: ['listing-date','listing-title','listing-categories',{ data: ['index'] },{ data: ['categories'] },{ data: ['listing-date-sort'] },{ data: ['listing-title-sort'] }],
       
-      searchColumns: ["listing-date","listing-title","listing-author","listing-subtitle","listing-image","listing-description"],
+      searchColumns: ["listing-date","listing-title","listing-author"],
     };
 
     window['quarto-listings'] = window['quarto-listings'] || {};
@@ -136,10 +136,11 @@ window.Quarto = {
 
 <link rel="stylesheet" href="../styles.css">
 <meta property="og:title" content="Investigations – Paul J. Hamilton">
+<meta property="og:description" content="Transparent investigations built from public data.">
 <meta property="og:site_name" content="Paul J. Hamilton">
 </head>
 
-<body class="nav-fixed quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a><script id="quarto-html-before-body" type="application/javascript">
+<body class="nav-fixed fullcontent quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a><script id="quarto-html-before-body" type="application/javascript">
     const toggleBodyColorMode = (bsSheetEl) => {
       const mode = bsSheetEl.getAttribute("data-mode");
       const bodyEl = window.document.querySelector("body");
@@ -327,6 +328,14 @@ window.Quarto = {
             <ul class="navbar-nav navbar-nav-scroll me-auto">
   <li class="nav-item">
     <a class="nav-link" href="../index.html"> 
+<span class="menu-text">About</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../teaching.html"> 
+<span class="menu-text">Teaching</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link active" href="../investigations/index.html" aria-current="page"> 
 <span class="menu-text">Investigations</span></a>
   </li>  
 </ul>
@@ -349,9 +358,7 @@ window.Quarto = {
 <div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
 <!-- sidebar -->
 <!-- margin-sidebar -->
-    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar zindex-bottom">
-        
-    </div>
+    
 <!-- main -->
 <main class="content" id="quarto-document-content" tabindex="-1">
 
@@ -375,77 +382,60 @@ window.Quarto = {
 </header>
 
 
+<p>Short, transparent pieces built from public data. Each one publishes its sources, code and revision history.</p>
 
 
 
 
-<div class="quarto-listing quarto-listing-container-default" id="listing-listing">
-<div class="list quarto-listing-default">
-<div class="quarto-post image-right" data-index="0" data-categories="cGFwZXIlMjBzdW1tYXJ5JTJDZ3Jvd3RoJTJDaW5ub3ZhdGlvbg==" data-listing-date-sort="1797638400000" data-listing-file-modified-sort="1797783105896" data-listing-date-modified-sort="1797783105000" data-listing-reading-time-sort="2" data-listing-word-count-sort="201">
-<div class="body">
-<h3 class="no-anchor listing-title">
-<a href="../investigations/jones-2022-growth-model/index.html" class="no-external-icon">Jones (2022), animated: how new ideas drive long-run growth</a>
-</h3>
-<div class="listing-subtitle">
-<a href="../investigations/jones-2022-growth-model/index.html" class="no-external-icon">A video summary of Charles I. Jones, “The Past and Future of Economic Growth: A Semi-Endogenous Perspective”</a>
-</div>
-<div class="listing-categories">
+<div class="quarto-listing quarto-listing-container-table" id="listing-listing">
+<table class="quarto-listing-table table">
+<thead>
+<tr>
 
-<div class="listing-category" onclick="window.quartoListingCategory('cGFwZXIlMjBzdW1tYXJ5'); return false;">paper summary</div>
+<th>
+Date
+</th>
 
-<div class="listing-category" onclick="window.quartoListingCategory('Z3Jvd3Ro'); return false;">growth</div>
+<th>
+Investigation
+</th>
 
-<div class="listing-category" onclick="window.quartoListingCategory('aW5ub3ZhdGlvbg=='); return false;">innovation</div>
+<th>
+Topics
+</th>
 
-</div>
-<div class="listing-description">
-<a href="../investigations/jones-2022-growth-model/index.html" class="no-external-icon">
-Everything in this video comes from Charles I. Jones, “The Past and Future of Economic Growth: A Semi-Endogenous Perspective”, <em>Annual Review of Economics</em> (2022). The model…
-</a>
-</div>
-</div>
-<div class="metadata">
-<a href="../investigations/jones-2022-growth-model/index.html" class="no-external-icon">
-<div class="listing-date">
-Dec 19, 2026
-</div>
-</a>
-</div>
-</div>
-<div class="quarto-post image-right" data-index="1" data-categories="ZnVsbHklMjByZXByb2R1Y2libGUlMkNSJTI2RCUyMGxhYm9yJTIwZm9yY2UlMkNpbm5vdmF0aW9uJTJDZ3Jvd3Ro" data-listing-date-sort="1790640000000" data-listing-file-modified-sort="1797783105903" data-listing-date-modified-sort="1797783105000" data-listing-reading-time-sort="28" data-listing-word-count-sort="5510">
-<div class="body">
-<h3 class="no-anchor listing-title">
-<a href="../investigations/oecd-rd-workforce/index.html" class="no-external-icon">What fraction of the workforce does research?</a>
-</h3>
-<div class="listing-subtitle">
-<a href="../investigations/oecd-rd-workforce/index.html" class="no-external-icon">Researchers and R&amp;D staff as a share of employment, country by country, from OECD data</a>
-</div>
-<div class="listing-categories">
+</tr>
+</thead>
+<tbody class="list">
 
-<div class="listing-category" onclick="window.quartoListingCategory('ZnVsbHklMjByZXByb2R1Y2libGU='); return false;">fully reproducible</div>
+<tr data-index="0" data-categories="cGFwZXIlMjBzdW1tYXJ5JTJDZ3Jvd3RoJTJDaW5ub3ZhdGlvbg==" data-listing-date-sort="1797638400000" data-listing-file-modified-sort="1797789868696" data-listing-date-modified-sort="1797789868000" data-listing-reading-time-sort="2" data-listing-word-count-sort="201" data-listing-title-sort="Jones (2022), animated: how new ideas drive long-run growth" data-listing-filename-sort="index.qmd">
+<td>
+<span class="listing-date">Dec 19, 2026</span>
+</td>
+<td>
+<a href="../investigations/jones-2022-growth-model/index.html" class="title listing-title">Jones (2022), animated: how new ideas drive long-run growth</a>
+</td>
+<td>
+<span class="listing-categories">paper summary, growth, innovation</span>
+</td>
 
-<div class="listing-category" onclick="window.quartoListingCategory('UiUyNkQlMjBsYWJvciUyMGZvcmNl'); return false;">R&amp;D labor force</div>
+</tr>
 
-<div class="listing-category" onclick="window.quartoListingCategory('aW5ub3ZhdGlvbg=='); return false;">innovation</div>
+<tr data-index="1" data-categories="ZnVsbHklMjByZXByb2R1Y2libGUlMkNSJTI2RCUyMGxhYm9yJTIwZm9yY2UlMkNpbm5vdmF0aW9uJTJDZ3Jvd3Ro" data-listing-date-sort="1790640000000" data-listing-file-modified-sort="1797789868703" data-listing-date-modified-sort="1797789868000" data-listing-reading-time-sort="28" data-listing-word-count-sort="5510" data-listing-title-sort="What fraction of the workforce does research?" data-listing-filename-sort="index.qmd">
+<td>
+<span class="listing-date">Sep 29, 2026</span>
+</td>
+<td>
+<a href="../investigations/oecd-rd-workforce/index.html" class="title listing-title">What fraction of the workforce does research?</a>
+</td>
+<td>
+<span class="listing-categories">fully reproducible, R&amp;D labor force, innovation, growth</span>
+</td>
 
-<div class="listing-category" onclick="window.quartoListingCategory('Z3Jvd3Ro'); return false;">growth</div>
+</tr>
 
-</div>
-<div class="listing-description">
-<a href="../investigations/oecd-rd-workforce/index.html" class="no-external-icon">
-Economic growth ultimately depends on the discovery of new ideas: better technologies, medicines, production methods, and ways of organizing economic activity all raise the…
-</a>
-</div>
-</div>
-<div class="metadata">
-<a href="../investigations/oecd-rd-workforce/index.html" class="no-external-icon">
-<div class="listing-date">
-Sep 29, 2026
-</div>
-</a>
-</div>
-</div>
-</div>
+</tbody>
+</table>
 <div class="listing-no-matching d-none">No matching items</div>
 </div></main> <!-- /main -->
 <script id="quarto-html-after-body" type="application/javascript">

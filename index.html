@@ -36,8 +36,6 @@ ul.task-list li input[type="checkbox"] {
 <script src="site_libs/quarto-search/fuse.min.js"></script>
 <script src="site_libs/quarto-search/quarto-search.js"></script>
 <meta name="quarto:offset" content="./">
-<script src="site_libs/quarto-listing/list.min.js"></script>
-<script src="site_libs/quarto-listing/quarto-listing.js"></script>
 <script src="site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
 <script src="site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
@@ -50,9 +48,9 @@ ul.task-list li input[type="checkbox"] {
 <link href="site_libs/quarto-html/quarto-syntax-highlighting-a25274e1f4d10790e0ba3e859271560c.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-5bf6c62590a4e8a4e5e532b2e381e433.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="site_libs/bootstrap/bootstrap-dark-6182cfe79d517ce094182aaa8d4f45cb.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="site_libs/bootstrap/bootstrap-5bf6c62590a4e8a4e5e532b2e381e433.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-5acb577b2781e8fa9aa346af7cb67a0e.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-dark-9696ff4ddc774ebf85e99cbe2f730a17.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="site_libs/bootstrap/bootstrap-5acb577b2781e8fa9aa346af7cb67a0e.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -80,69 +78,16 @@ ul.task-list li input[type="checkbox"] {
     "search-label": "Search"
   }
 }</script>
-<script>
 
-  window.document.addEventListener("DOMContentLoaded", function (_event) {
-    const listingTargetEl = window.document.querySelector('#listing-listing .list');
-    if (!listingTargetEl) {
-      // No listing discovered, do not attach.
-      return; 
-    }
-
-    const options = {
-      valueNames: ['listing-image','listing-date','listing-title','listing-subtitle','listing-description','listing-categories',{ data: ['index'] },{ data: ['categories'] },{ data: ['listing-date-sort'] },{ data: ['listing-file-modified-sort'] }],
-      
-      searchColumns: ["listing-title","listing-author","listing-date","listing-image","listing-description"],
-    };
-
-    window['quarto-listings'] = window['quarto-listings'] || {};
-    window['quarto-listings']['listing-listing'] = new List('listing-listing', options);
-
-    if (window['quarto-listing-loaded']) {
-      window['quarto-listing-loaded']();
-    }
-  });
-  </script>
-
-  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
-  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
-
-<script type="text/javascript">
-const typesetMath = (el) => {
-  if (window.MathJax) {
-    // MathJax Typeset
-    window.MathJax.typeset([el]);
-  } else if (window.katex) {
-    // KaTeX Render
-    var mathElements = el.getElementsByClassName("math");
-    var macros = [];
-    for (var i = 0; i < mathElements.length; i++) {
-      var texText = mathElements[i].firstChild;
-      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
-        window.katex.render(texText.data, mathElements[i], {
-          displayMode: mathElements[i].classList.contains('display'),
-          throwOnError: false,
-          macros: macros,
-          fleqn: false
-        });
-      }
-    }
-  }
-}
-window.Quarto = {
-  typesetMath
-};
-</script>
 
 <link rel="stylesheet" href="styles.css">
 <meta property="og:title" content="Paul J. Hamilton">
-<meta property="og:image" content="https://paul-j-hamilton.github.io/investigations/jones-2022-growth-model/poster.jpg">
+<meta property="og:image" content="https://paul-j-hamilton.github.io/assets/images/portrait.webp">
 <meta property="og:site_name" content="Paul J. Hamilton">
-<meta property="og:image:height" content="1080">
-<meta property="og:image:width" content="1920">
+<meta property="og:image:alt" content="Illustrated portrait of Paul J. Hamilton">
 </head>
 
-<body class="nav-fixed quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a><script id="quarto-html-before-body" type="application/javascript">
+<body class="nav-fixed fullcontent quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a><script id="quarto-html-before-body" type="application/javascript">
     const toggleBodyColorMode = (bsSheetEl) => {
       const mode = bsSheetEl.getAttribute("data-mode");
       const bodyEl = window.document.querySelector("body");
@@ -330,6 +275,14 @@ window.Quarto = {
             <ul class="navbar-nav navbar-nav-scroll me-auto">
   <li class="nav-item">
     <a class="nav-link active" href="./index.html" aria-current="page"> 
+<span class="menu-text">About</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="./teaching.html"> 
+<span class="menu-text">Teaching</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="./investigations/index.html"> 
 <span class="menu-text">Investigations</span></a>
   </li>  
 </ul>
@@ -349,97 +302,45 @@ window.Quarto = {
     </nav>
 </header>
 <!-- content -->
-<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-full page-navbar">
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
 <!-- sidebar -->
 <!-- margin-sidebar -->
     
 <!-- main -->
-<main class="content column-page" id="quarto-document-content" tabindex="-1"><header id="title-block-header" class="quarto-title-block"></header>
+<main class="content" id="quarto-document-content" tabindex="-1"><header id="title-block-header" class="quarto-title-block"><h1 class="unnumbered unlisted title display-7">Paul J. Hamilton</h1></header>
 
 
 
 
 
-<section id="latest-investigations" class="level2">
-<h2 class="anchored" data-anchor-id="latest-investigations">Latest investigations</h2>
+<div class="profile">
+<div class="profile-portrait">
+<p><img src="assets/images/portrait.webp" class="img-fluid" alt="Illustrated portrait of Paul J. Hamilton"></p>
+</div>
+<div class="profile-body">
+<section id="paul-j.-hamilton" class="level1 unnumbered unlisted profile-head">
 
-
-
+<p><span class="profile-role">PhD Candidate</span> <span class="profile-role">Harvard Business School</span></p>
+<p><a href="mailto:phamilton@hbs.edu" class="profile-email">phamilton@hbs.edu</a></p>
 </section>
+<section id="research-interests" class="level2">
+<h2 class="anchored" data-anchor-id="research-interests">Research interests</h2>
+<p>Innovation, entrepreneurship, R&amp;D and information technology.</p>
+</section>
+<section id="affiliations" class="level2">
+<h2 class="anchored" data-anchor-id="affiliations">Affiliations</h2>
+<ul>
+<li>Visiting Researcher, <a href="https://openai.com/economic-research-collaborators/">OpenAI Economic Research</a></li>
+<li>Member, <a href="https://lish.harvard.edu/">Laboratory for Innovation Science at Harvard</a> (LISH)</li>
+<li>Member, <a href="https://aiinstitute.hbs.edu/labs/data-science-and-ai-operations-lab/">Data Science and AI Operations Lab</a>, Harvard Business School</li>
+</ul>
+</section>
+</div>
+</div>
 
-<div class="quarto-listing quarto-listing-container-grid" id="listing-listing">
-<div class="list grid quarto-listing-cols-2">
-<div class="g-col-1" data-index="0" data-categories="cGFwZXIlMjBzdW1tYXJ5JTJDZ3Jvd3RoJTJDaW5ub3ZhdGlvbg==" data-listing-date-sort="1797638400000" data-listing-file-modified-sort="1797783105896" data-listing-date-modified-sort="1797783105000" data-listing-reading-time-sort="2" data-listing-word-count-sort="201">
-<a href="./investigations/jones-2022-growth-model/index.html" class="quarto-grid-link no-external-icon">
-<div class="quarto-grid-item card h-100 card-left">
-<p class="card-img-top">
-<img loading="lazy" src="./investigations/jones-2022-growth-model/poster.jpg" class="thumbnail-image card-img" style="height: 220px;">
-</p>
-<div class="card-body post-contents">
-<h5 class="no-anchor card-title listing-title">
-Jones (2022), animated: how new ideas drive long-run growth
-</h5>
-<div class="card-subtitle listing-subtitle">
-A video summary of Charles I. Jones, “The Past and Future of Economic Growth: A Semi-Endogenous Perspective”
-</div>
-<div class="listing-categories">
 
-<div class="listing-category" onclick="window.quartoListingCategory('cGFwZXIlMjBzdW1tYXJ5'); return false;">paper summary</div>
 
-<div class="listing-category" onclick="window.quartoListingCategory('Z3Jvd3Ro'); return false;">growth</div>
-
-<div class="listing-category" onclick="window.quartoListingCategory('aW5ub3ZhdGlvbg=='); return false;">innovation</div>
-
-</div>
-<div class="card-text listing-description">
-Everything in this video comes from Charles I. Jones, “The Past and Future of Economic Growth: A Semi-Endogenous Perspective”, <em>Annual Review of Economics</em> (2022). The model…
-</div>
-<div class="card-attribution card-text-small end">
-<div class="listing-date">
-Dec 19, 2026
-</div>
-</div>
-</div>
-</div></a>
-</div>
-<div class="g-col-1" data-index="1" data-categories="ZnVsbHklMjByZXByb2R1Y2libGUlMkNSJTI2RCUyMGxhYm9yJTIwZm9yY2UlMkNpbm5vdmF0aW9uJTJDZ3Jvd3Ro" data-listing-date-sort="1790640000000" data-listing-file-modified-sort="1797783105903" data-listing-date-modified-sort="1797783105000" data-listing-reading-time-sort="28" data-listing-word-count-sort="5510">
-<a href="./investigations/oecd-rd-workforce/index.html" class="quarto-grid-link no-external-icon">
-<div class="quarto-grid-item card h-100 card-left">
-<p class="card-img-top">
-<img loading="lazy" src="./investigations/oecd-rd-workforce/rd-workforce.svg" class="thumbnail-image card-img" style="height: 220px;">
-</p>
-<div class="card-body post-contents">
-<h5 class="no-anchor card-title listing-title">
-What fraction of the workforce does research?
-</h5>
-<div class="card-subtitle listing-subtitle">
-Researchers and R&amp;D staff as a share of employment, country by country, from OECD data
-</div>
-<div class="listing-categories">
-
-<div class="listing-category" onclick="window.quartoListingCategory('ZnVsbHklMjByZXByb2R1Y2libGU='); return false;">fully reproducible</div>
-
-<div class="listing-category" onclick="window.quartoListingCategory('UiUyNkQlMjBsYWJvciUyMGZvcmNl'); return false;">R&amp;D labor force</div>
-
-<div class="listing-category" onclick="window.quartoListingCategory('aW5ub3ZhdGlvbg=='); return false;">innovation</div>
-
-<div class="listing-category" onclick="window.quartoListingCategory('Z3Jvd3Ro'); return false;">growth</div>
-
-</div>
-<div class="card-text listing-description">
-Economic growth ultimately depends on the discovery of new ideas: better technologies, medicines, production methods, and ways of organizing economic activity all raise the…
-</div>
-<div class="card-attribution card-text-small end">
-<div class="listing-date">
-Sep 29, 2026
-</div>
-</div>
-</div>
-</div></a>
-</div>
-</div>
-<div class="listing-no-matching d-none">No matching items</div>
-</div></main> <!-- /main -->
+</main> <!-- /main -->
 <script id="quarto-html-after-body" type="application/javascript">
   window.document.addEventListener("DOMContentLoaded", function (event) {
     // Ensure there is a toggle, if there isn't float one in the top right

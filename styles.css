@@ -552,3 +552,143 @@ main form[class*="oi-"] input {
   font-family: var(--hc-utility-font);
   font-size: 0.86rem;
 }
+
+/* ---------- Profile home page ---------- */
+
+.profile {
+  display: flex;
+  gap: 3rem;
+  align-items: flex-start;
+  margin-top: 2rem;
+}
+
+.profile-portrait {
+  flex: 0 0 240px;
+}
+
+.profile-portrait p {
+  margin: 0;
+}
+
+.profile-portrait img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--rule);
+}
+
+.profile-body {
+  flex: 1 1 0;
+  min-width: 0;
+}
+
+.profile-body .profile-head {
+  margin-top: 0;
+}
+
+.profile-body h2 {
+  margin-top: 1.75rem;
+  font-size: 1.5rem;
+}
+
+@media (max-width: 700px) {
+  .profile {
+    flex-direction: column;
+    gap: 1.5rem;
+  }
+
+  .profile-portrait {
+    flex-basis: auto;
+    width: 180px;
+  }
+}
+
+.profile-head {
+  margin: 1.5rem 0 2rem;
+  padding-bottom: 1.25rem;
+  border-bottom: 1px solid var(--rule);
+}
+
+.profile-head h1 {
+  margin: 0 0 0.6rem;
+  font-size: clamp(2.8rem, 6vw, 4.5rem);
+  line-height: 1.02;
+}
+
+.profile-head p {
+  margin: 0;
+}
+
+.profile-email {
+  display: inline-block;
+  margin-top: 0.6rem;
+  font-family: var(--hc-data-font);
+  font-size: 0.85rem;
+}
+
+.profile-role {
+  display: block;
+  font-family: var(--hc-utility-font);
+  font-size: 0.78rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+/* Investigations table */
+.quarto-listing-table td.listing-date,
+.quarto-listing-table td:first-child {
+  white-space: nowrap;
+}
+
+.quarto-listing-table td.listing-title {
+  font-family: var(--hc-reading-font);
+  font-size: 1rem;
+}
+
+.quarto-listing-table td.listing-title a {
+  text-decoration: underline;
+  text-decoration-color: var(--hc-aged-brass);
+  text-underline-offset: 0.18em;
+}
+
+/* ---------- Teaching and publication lists ---------- */
+
+.teaching-table td:first-child {
+  font-family: var(--hc-data-font);
+  font-size: 0.82rem;
+  white-space: nowrap;
+}
+
+.pub {
+  margin: 0 0 1.35rem;
+}
+
+.pub p {
+  margin: 0;
+}
+
+.pub-title,
+.pub-authors,
+.pub-meta {
+  display: block;
+}
+
+.pub-title {
+  font-family: var(--hc-reading-font);
+  font-size: 1.08rem;
+  font-weight: 700;
+  line-height: 1.35;
+}
+
+.pub-authors {
+  font-size: 0.95rem;
+  line-height: 1.45;
+}
+
+.pub-meta {
+  margin-top: 0.15rem;
+  font-family: var(--hc-utility-font);
+  font-size: 0.74rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
