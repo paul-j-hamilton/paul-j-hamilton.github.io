@@ -640,12 +640,16 @@ main form[class*="oi-"] input {
   white-space: nowrap;
 }
 
-.quarto-listing-table td.listing-title {
+/* The large display title is for cards; in a table the title is ordinary reading text. */
+.quarto-listing-table .listing-title {
   font-family: var(--hc-reading-font);
   font-size: 1rem;
+  font-weight: 400;
+  line-height: 1.5;
 }
 
-.quarto-listing-table td.listing-title a {
+.quarto-listing-table .listing-title a,
+.quarto-listing-table a.listing-title {
   text-decoration: underline;
   text-decoration-color: var(--hc-aged-brass);
   text-underline-offset: 0.18em;
