@@ -3,7 +3,7 @@ title: "Jones (2022), animated: how new ideas drive long-run growth"
 subtitle: "A video summary of Charles I. Jones, \"The Past and Future of Economic Growth: A Semi-Endogenous Perspective\""
 date: 2026-12-19
 date-modified: last-modified
-categories: [paper summary, growth, innovation]
+categories: [growth, innovation]
 image: poster.jpg
 page-layout: article
 toc: false

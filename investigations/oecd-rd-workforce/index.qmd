@@ -3,7 +3,7 @@ title: "What fraction of the workforce does research?"
 subtitle: "Researchers and R&D staff as a share of employment, country by country, from OECD data"
 date: 2026-09-29
 date-modified: last-modified
-categories: [fully reproducible, R&D labor force, innovation, growth]
+categories: [R&D labor force, innovation, growth]
 image: rd-workforce.svg
 page-layout: article
 toc: true
