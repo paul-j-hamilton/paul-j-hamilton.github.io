@@ -33,18 +33,18 @@ def main() -> None:
 
     parts = [
         f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {WIDTH} {HEIGHT}" '
-        'font-family="system-ui, sans-serif" font-size="15">',
-        f'<rect width="{WIDTH}" height="{HEIGHT}" fill="#f7f5f0"/>',
+        'font-family="Inter, Arial, sans-serif" font-size="15">',
+        f'<rect width="{WIDTH}" height="{HEIGHT}" fill="#F4F0E7"/>',
     ]
     for i, row in enumerate(rows):
         y = TOP + i * (BAR_H + GAP)
         value = float(row["researchers_per_1000"])
-        fill = "#8c8c8c" if row["is_aggregate"] == "true" else "#136f63"
+        fill = "#71858B" if row["is_aggregate"] == "true" else "#18223C"
         name = row["country"].replace("&", "&amp;")
         parts += [
-            f'<text x="{LABEL_W - 10}" y="{y + BAR_H * 0.7:.1f}" text-anchor="end" fill="#18302d">{name}</text>',
+            f'<text x="{LABEL_W - 10}" y="{y + BAR_H * 0.7:.1f}" text-anchor="end" fill="#18223C">{name}</text>',
             f'<rect x="{LABEL_W}" y="{y}" width="{value * scale:.1f}" height="{BAR_H}" rx="3" fill="{fill}"/>',
-            f'<text x="{LABEL_W + value * scale + 8:.1f}" y="{y + BAR_H * 0.7:.1f}" fill="#52615e">{value:.1f}</text>',
+            f'<text x="{LABEL_W + value * scale + 8:.1f}" y="{y + BAR_H * 0.7:.1f}" fill="#18223C">{value:.1f}</text>',
         ]
     parts.append("</svg>")
     OUTPUT.write_text("\n".join(parts) + "\n", encoding="utf-8")
