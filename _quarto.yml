@@ -10,7 +10,7 @@ project:
 website:
   title: "Paul J. Hamilton"
   description: "Transparent investigations built from public data."
-  site-url: https://paul-j-hamilton.github.io/public-data-investigations
+  site-url: https://paul-j-hamilton.github.io
   open-graph: true
   page-navigation: true
   navbar:
@@ -19,7 +19,7 @@ website:
         text: Investigations
     right:
       - icon: github
-        href: https://github.com/paul-j-hamilton/public-data-investigations
+        href: https://github.com/paul-j-hamilton/paul-j-hamilton.github.io
         aria-label: Source repository
   page-footer:
     left: "Reporting and analysis are published with sources, code, and revision history."
@@ -27,7 +27,7 @@ website:
       <span class="pjh-mark" role="img" aria-label="PJH monogram"></span>
     right:
       - text: "Source code"
-        href: https://github.com/paul-j-hamilton/public-data-investigations
+        href: https://github.com/paul-j-hamilton/paul-j-hamilton.github.io
 
 format:
   html:
