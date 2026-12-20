@@ -1,0 +1,39 @@
+/* Harbor Charter, light: midnight blue on warm ivory.
+   Values copy style_guide/01_Foundations/brand_tokens.json. Shared rules are in styles.css. */
+
+/*-- scss:defaults --*/
+$hc-midnight-blue: #18223C;
+$hc-warm-ivory: #F4F0E7;
+$hc-aged-brass: #A8834D;
+$hc-harbor-slate: #71858B;
+
+$body-bg: $hc-warm-ivory;
+$body-color: $hc-midnight-blue;
+$link-color: $hc-midnight-blue;
+$primary: $hc-midnight-blue;
+$secondary: $hc-harbor-slate;
+$border-color: rgba($hc-aged-brass, 0.45);
+
+$font-family-sans-serif: Inter, Arial, sans-serif;
+$font-family-serif: "Source Serif Pro", Georgia, serif;
+$font-family-base: $font-family-serif;
+$font-family-monospace: "DM Mono", monospace;
+$headings-font-family: "Cormorant Garamond", serif;
+$headings-font-weight: 700;
+$headings-color: $hc-midnight-blue;
+
+$navbar-bg: $hc-warm-ivory;
+$navbar-fg: $hc-midnight-blue;
+$navbar-hl: $hc-midnight-blue;
+$footer-bg: $hc-warm-ivory;
+$footer-fg: $hc-midnight-blue;
+
+$code-color: $hc-midnight-blue;
+$code-bg: rgba($hc-midnight-blue, 0.06);
+$code-block-bg: rgba($hc-midnight-blue, 0.045);
+
+$callout-color-note: $hc-harbor-slate;
+$callout-color-tip: $hc-harbor-slate;
+$callout-color-warning: $hc-aged-brass;
+$callout-color-caution: $hc-aged-brass;
+$callout-color-important: $hc-midnight-blue;

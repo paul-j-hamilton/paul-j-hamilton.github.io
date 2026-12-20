@@ -1,5 +1,6 @@
 ---
 page-layout: full
+toc: false
 listing:
   contents: "investigations/*/index.qmd"
   sort: "date desc"

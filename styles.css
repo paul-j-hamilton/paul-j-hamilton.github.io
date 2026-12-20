@@ -1,89 +1,447 @@
-:root {
-  --ink: #18302d;
-  --teal: #136f63;
-  --amber: #d9903d;
-  --rule: #d9d3c8;
+/* Harbor Charter identity. Colours and type roles follow the style guide
+   (style_guide/00_Guide, tokens in 01_Foundations/brand_tokens.json).
+   Bootstrap variables are set in _theme/*.scss; this file holds the shared rules. */
+
+/* ---------- Fonts (bundled with the style guide; licences in assets/fonts) ---------- */
+
+@font-face {
+  font-family: "Cormorant Garamond";
+  src: url("assets/fonts/CormorantGaramond_400Regular.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
 }
+
+@font-face {
+  font-family: "Cormorant Garamond";
+  src: url("assets/fonts/CormorantGaramond_700Bold.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Source Serif Pro";
+  src: url("assets/fonts/SourceSerifPro-Regular.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Source Serif Pro";
+  src: url("assets/fonts/SourceSerifPro-It.woff2") format("woff2");
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Source Serif Pro";
+  src: url("assets/fonts/SourceSerifPro-Bold.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Source Serif Pro";
+  src: url("assets/fonts/SourceSerifPro-BoldIt.woff2") format("woff2");
+  font-weight: 700;
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: Inter;
+  src: url("assets/fonts/Inter_400Regular.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "DM Mono";
+  src: url("assets/fonts/DMMono_400Regular.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* ---------- Tokens ---------- */
+
+:root {
+  --hc-midnight-blue: #18223C;
+  --hc-warm-ivory: #F4F0E7;
+  --hc-aged-brass: #A8834D;
+  --hc-harbor-slate: #71858B;
+  --hc-display-font: "Cormorant Garamond", serif;
+  --hc-reading-font: "Source Serif Pro", Georgia, serif;
+  --hc-utility-font: Inter, Arial, sans-serif;
+  --hc-data-font: "DM Mono", monospace;
+
+  /* Roles. Essential text is always --ink on --ground; brass and slate are
+     for rules, borders, shapes and large labels only. */
+  --ink: var(--hc-midnight-blue);
+  --ground: var(--hc-warm-ivory);
+  --rule: rgba(168, 131, 77, 0.45);
+  --panel: rgba(24, 34, 60, 0.045);
+}
+
+body.quarto-dark {
+  --ink: var(--hc-warm-ivory);
+  --ground: var(--hc-midnight-blue);
+  --rule: rgba(168, 131, 77, 0.6);
+  --panel: rgba(244, 240, 231, 0.07);
+}
+
+/* ---------- Reading text ---------- */
 
 body {
-  background: var(--bs-body-bg);
+  background: var(--ground);
+  color: var(--ink);
+  font-family: var(--hc-reading-font);
+  font-size: 1.0625rem;
+  line-height: 1.65;
 }
 
-.navbar {
-  border-bottom: 1px solid var(--rule);
+/* Links: ink text with a brass underline, so the accent stays decorative. */
+main a,
+.nav-footer a {
+  color: var(--ink);
+  text-decoration: underline;
+  text-decoration-color: var(--hc-aged-brass);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.18em;
 }
 
-.navbar-brand,
+main a:hover,
+.nav-footer a:hover {
+  color: var(--ink);
+  text-decoration-thickness: 2px;
+}
+
+blockquote,
+.blockquote {
+  border-left: 2px solid var(--hc-aged-brass);
+  color: var(--ink);
+  font-style: italic;
+}
+
+hr {
+  border-top: 1px solid var(--rule);
+  opacity: 1;
+}
+
+/* ---------- Display type ---------- */
+
 h1,
 h2,
+h3,
+h4 {
+  font-family: var(--hc-display-font);
+  color: var(--ink);
+  letter-spacing: 0;
+}
+
+h1 {
+  font-weight: 400;
+}
+
+h2,
+h3,
+h4 {
+  font-weight: 700;
+}
+
+h2 {
+  font-size: 2rem;
+  border-bottom: none;
+}
+
 h3 {
-  letter-spacing: -0.025em;
+  font-size: 1.6rem;
+}
+
+h4 {
+  font-size: 1.3rem;
 }
 
 h1.title {
-  max-width: 18ch;
-  font-size: clamp(2.4rem, 6vw, 5rem);
-  line-height: 0.98;
+  max-width: 22ch;
+  font-size: clamp(2.5rem, 5.5vw, 4.25rem);
+  font-weight: 400;
+  line-height: 1.04;
 }
 
 .quarto-title .subtitle {
   max-width: 44rem;
-  font-size: 1.35rem;
-  color: #52615e;
+  font-family: var(--hc-reading-font);
+  font-size: 1.3rem;
+  line-height: 1.4;
+  color: var(--ink);
 }
 
-.investigation-meta {
-  margin: 1.5rem 0 2.5rem;
-  padding: 1rem 1.25rem;
-  border-left: 5px solid var(--teal);
-  background: #e8f0ed;
-  font-size: 0.93rem;
+/* ---------- Utility type: navigation, labels, captions, tables ---------- */
+
+.navbar {
+  border-bottom: 1px solid var(--rule);
+  font-family: var(--hc-utility-font);
 }
+
+.navbar-brand,
+.navbar-title {
+  font-family: var(--hc-display-font);
+  font-size: 1.65rem;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+
+.navbar .nav-link,
+.navbar .menu-text {
+  font-size: 0.78rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+footer.footer,
+.nav-footer {
+  font-family: var(--hc-utility-font);
+  font-size: 0.8rem;
+}
+
+.nav-footer {
+  border-top: 1px solid var(--rule);
+  align-items: end;
+}
+
+/* The PJH monogram, drawn in the current ink so it reverses on dark grounds.
+   The guide's minimum on-screen width for the full mark is 64px. */
+.pjh-mark {
+  display: inline-block;
+  width: 64px;
+  aspect-ratio: 667 / 798;
+  background-color: var(--ink);
+  -webkit-mask: url("assets/marks/pjh_monogram.svg") center / contain no-repeat;
+  mask: url("assets/marks/pjh_monogram.svg") center / contain no-repeat;
+}
+
+.sidebar,
+#TOC,
+.quarto-title-meta,
+.quarto-title-breadcrumbs,
+figcaption,
+.figure-caption,
+.table-caption,
+caption,
+table,
+.btn,
+.code-fold summary,
+details > summary,
+.callout-title,
+.listing-date,
+.listing-categories,
+.quarto-categories,
+.quarto-listing .listing-actions-group,
+.quarto-listing .metadata-value,
+.page-navigation {
+  font-family: var(--hc-utility-font);
+}
+
+.sidebar nav[role="doc-toc"] ul > li > a,
+.sidebar nav[role="doc-toc"] ul > li > a.active {
+  color: var(--ink);
+}
+
+.sidebar nav[role="doc-toc"] ul > li > a.active {
+  border-left-color: var(--hc-aged-brass);
+}
+
+#toc-title,
+.quarto-title-meta-heading {
+  font-family: var(--hc-utility-font);
+  font-size: 0.72rem;
+  font-weight: 400;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.quarto-title-meta-contents,
+.listing-date {
+  font-family: var(--hc-data-font);
+  font-size: 0.82rem;
+}
+
+figcaption,
+.figure-caption,
+.table-caption,
+caption {
+  color: var(--ink);
+  font-size: 0.82rem;
+}
+
+table {
+  font-size: 0.88rem;
+}
+
+.table {
+  --bs-table-color: var(--ink);
+  --bs-table-bg: transparent;
+  --bs-table-border-color: var(--rule);
+  color: var(--ink);
+}
+
+.table > thead {
+  border-bottom: 1px solid var(--ink);
+}
+
+.table th {
+  font-size: 0.74rem;
+  font-weight: 400;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+/* Charts (Observable Plot) take the utility face for labels and ticks. */
+main [class*="plot-"] {
+  font-family: var(--hc-utility-font);
+}
+
+/* ---------- Data type: code ---------- */
+
+code,
+pre,
+kbd {
+  font-family: var(--hc-data-font);
+}
+
+code {
+  color: var(--ink);
+}
+
+div.sourceCode,
+pre.sourceCode {
+  border: 1px solid var(--rule);
+  border-radius: 0;
+  background: var(--panel);
+}
+
+/* ---------- Category labels ---------- */
+
+.quarto-title .quarto-categories .quarto-category,
+.quarto-categories .quarto-category,
+.listing-categories .listing-category {
+  border: 1px solid var(--hc-harbor-slate);
+  border-radius: 0;
+  color: var(--ink);
+  font-size: 0.68rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  opacity: 1;
+}
+
+/* The first category tag on each article (in its header and on listing cards)
+   is its primary topic: shown reversed, ground on ink. */
+.quarto-categories .quarto-category:first-child,
+.listing-categories .listing-category:first-child {
+  border-color: var(--ink);
+  background: var(--ink);
+  color: var(--ground);
+}
+
+/* ---------- Listing cards ---------- */
 
 .card {
   border: 1px solid var(--rule);
   border-radius: 0;
-  background: var(--bs-body-bg);
+  background: var(--ground);
+  color: var(--ink);
 }
 
-.card-title {
-  font-size: 1.35rem;
-}
-
-table {
-  font-size: 0.93rem;
-}
-
-code {
-  color: #8b3e19;
-}
-
-.page-footer {
-  border-top: 1px solid var(--rule);
-}
-
-.quarto-dark .investigation-meta {
-  background: #18332e;
-  color: #ecf2ef;
-}
-
-/* The first category tag on each article (in its header and on listing cards)
-   is its primary topic: shown bold and red. Other tags keep the default style. */
-.quarto-categories .quarto-category:first-child,
-.listing-categories .listing-category:first-child {
-  color: #b3261e;
-  border-color: #b3261e;
+.card-title,
+.quarto-listing .listing-title {
+  font-family: var(--hc-display-font);
+  font-size: 1.6rem;
   font-weight: 700;
+  line-height: 1.15;
 }
 
-.quarto-dark .quarto-categories .quarto-category:first-child,
-.quarto-dark .listing-categories .listing-category:first-child {
-  color: #ff8a80;
-  border-color: #ff8a80;
+.card .listing-subtitle,
+.card .card-subtitle {
+  line-height: 1.35;
 }
 
-/* Logic chain: a vertical sequence of boxed steps (.chain-step) joined by
-   connectors (.chain-link) that state the reasoning from one step to the next. */
+.card .card-text,
+.card .listing-subtitle,
+.quarto-listing .listing-subtitle,
+.quarto-listing .listing-description {
+  font-family: var(--hc-reading-font);
+  color: var(--ink);
+}
+
+.quarto-listing a,
+.card a {
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.card .card-attribution,
+.card .card-file-modified,
+.card-footer {
+  border-top-color: var(--rule);
+  background: transparent;
+  color: var(--ink);
+}
+
+/* ---------- Callouts ---------- */
+
+.callout {
+  border-radius: 0;
+  color: var(--ink);
+}
+
+.callout .callout-title-container {
+  font-family: var(--hc-utility-font);
+  font-size: 0.74rem;
+  font-weight: 400;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink);
+}
+
+.callout .callout-title-container code {
+  text-transform: none;
+  letter-spacing: 0;
+}
+
+.callout .callout-body {
+  font-size: 0.95rem;
+}
+
+/* ---------- Data card at the top of an investigation ---------- */
+
+.investigation-meta {
+  margin: 1.5rem 0 2.5rem;
+  padding: 1rem 1.25rem;
+  border-left: 3px solid var(--hc-aged-brass);
+  background: var(--panel);
+  font-family: var(--hc-utility-font);
+  font-size: 0.86rem;
+}
+
+.investigation-meta h2 {
+  margin-top: 0;
+  font-family: var(--hc-utility-font);
+  font-size: 0.72rem;
+  font-weight: 400;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+/* ---------- Logic chain ----------
+   A vertical sequence of boxed steps (.chain-step) joined by connectors
+   (.chain-link) that state the reasoning from one step to the next. */
+
 .logic-chain {
   max-width: 42rem;
   margin: 2rem 0 2.5rem;
@@ -92,8 +450,8 @@ code {
 .chain-step {
   padding: 0.7rem 1rem;
   border: 1px solid var(--rule);
-  border-left: 4px solid var(--teal);
-  background: var(--bs-body-bg);
+  border-left: 4px solid var(--ink);
+  background: var(--ground);
 }
 
 .chain-step p,
@@ -115,10 +473,10 @@ code {
   height: 1.6rem;
   margin-right: 0.5rem;
   border-radius: 50%;
-  background: var(--teal);
-  color: #fff;
-  font-size: 0.85rem;
-  font-weight: 700;
+  background: var(--ink);
+  color: var(--ground);
+  font-family: var(--hc-data-font);
+  font-size: 0.8rem;
   vertical-align: 0.05em;
   text-indent: 0;  /* don't inherit the step's hanging indent */
 }
@@ -127,8 +485,8 @@ code {
   position: relative;
   margin-left: calc(4px + 1.8rem - 1px);  /* centred under the number badges */
   padding: 0.65rem 0 0.85rem 1.4rem;
-  border-left: 2px solid var(--rule);
-  color: #52615e;
+  border-left: 2px solid var(--hc-harbor-slate);
+  color: var(--ink);
   font-size: 0.92rem;
   font-style: italic;
 }
@@ -141,52 +499,56 @@ code {
   bottom: 0;
   border-left: 6px solid transparent;
   border-right: 6px solid transparent;
-  border-top: 8px solid var(--rule);
+  border-top: 8px solid var(--hc-harbor-slate);
 }
 
 .chain-label {
   display: inline-block;
   margin-right: 0.4rem;
   padding: 0 0.5rem;
-  border: 1px solid var(--teal);
-  border-radius: 999px;
-  font-size: 0.78rem;
+  border: 1px solid var(--hc-harbor-slate);
+  font-family: var(--hc-utility-font);
+  font-size: 0.7rem;
   font-style: normal;
-  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
 }
 
 .chain-label a {
-  color: var(--teal);
+  color: var(--ink);
   text-decoration: none;
 }
 
 .chain-given {
-  border-left-color: var(--amber);
-  background: #fbf3e8;
+  border-left-color: var(--hc-aged-brass);
+  background: var(--panel);
 }
 
 .chain-goal {
-  border: 2px solid var(--teal);
+  border: 2px solid var(--ink);
   border-left-width: 4px;
-  background: #e8f0ed;
+  background: var(--panel);
 }
 
-.quarto-dark .chain-link {
-  color: #a9b8b4;
+/* ---------- Media ---------- */
+
+main video {
+  display: block;
+  margin-bottom: 2rem;
 }
 
-.quarto-dark .chain-given {
-  background: #2e2619;
+/* ---------- Code folds and chart controls ---------- */
+
+details > summary,
+.code-fold summary {
+  color: var(--ink);
+  font-size: 0.82rem;
 }
 
-.quarto-dark .chain-goal {
-  background: #18332e;
-}
-
-.quarto-dark .chain-label a {
-  color: #6fc3b5;
-}
-
-.quarto-dark .chain-label {
-  border-color: #6fc3b5;
+main form[class*="oi-"],
+main form[class*="oi-"] label,
+main form[class*="oi-"] select,
+main form[class*="oi-"] input {
+  font-family: var(--hc-utility-font);
+  font-size: 0.86rem;
 }

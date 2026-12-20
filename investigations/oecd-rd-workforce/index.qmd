@@ -238,7 +238,7 @@ chinaName = aggSeries[1]
 chinaShiftedName = aggSeries[2]
 allName = aggSeries[3]
 chinaColor = "#eb6834"
-aggColor = new Map([[exChinaName, "#136f63"], [chinaName, chinaColor], [chinaShiftedName, chinaColor], [allName, "#2a78d6"]])
+aggColor = new Map([[exChinaName, "var(--ink, #18223C)"], [chinaName, chinaColor], [chinaShiftedName, chinaColor], [allName, "#2a78d6"]])
 // Direct labels at the right-hand end of the three main lines.
 aggLast = [exChinaName, chinaName, allName]
   .map(s => d3.greatest(aggregate.filter(d => d.series === s), d => d.year))
@@ -513,7 +513,7 @@ Plot.plot({
       x: "value",
       y: "country",
       // Aggregates are grey so they read as benchmarks, not competitors.
-      fill: d => d.is_aggregate ? "#8c8c8c" : "#136f63",
+      fill: d => d.is_aggregate ? "#71858B" : "var(--ink, #18223C)",
       insetTop: 1.5, insetBottom: 1.5
     }),
     Plot.text(ranked, {
@@ -619,7 +619,7 @@ Plot.plot({
   marks: [
     // The same least-squares line analyze.py fits, with a 95% confidence band.
     Plot.linearRegressionY(sectorFit, {x: "business_share_pct", y: "researchers_per_1000", stroke: "#2a78d6", fill: "#2a78d6", ci: 0.95}),
-    Plot.dot(sectorFit, {x: "business_share_pct", y: "researchers_per_1000", fill: "#136f63", r: 4.5, stroke: "var(--bs-body-bg, white)", strokeWidth: 0.75}),
+    Plot.dot(sectorFit, {x: "business_share_pct", y: "researchers_per_1000", fill: "var(--ink, #18223C)", r: 4.5, stroke: "var(--bs-body-bg, white)", strokeWidth: 0.75}),
     Plot.text(sectorFit.filter(d => labelled.has(d.country_code)), {
       x: "business_share_pct", y: "researchers_per_1000", text: "country",
       dx: 7, textAnchor: "start", fontSize: 10, fill: "currentColor"

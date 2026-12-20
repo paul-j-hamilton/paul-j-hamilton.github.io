@@ -2,6 +2,7 @@ project:
   type: website
   output-dir: _site
   resources:
+    - assets/**
     - investigations/**/data/**
     - investigations/**/scripts/**
     - investigations/**/sources.yml
@@ -22,15 +23,18 @@ website:
         aria-label: Source repository
   page-footer:
     left: "Reporting and analysis are published with sources, code, and revision history."
+    center: |
+      <span class="pjh-mark" role="img" aria-label="PJH monogram"></span>
     right:
       - text: "Source code"
         href: https://github.com/paul-j-hamilton/public-data-investigations
 
 format:
   html:
+    # Harbor Charter identity (see style_guide): tokens in _theme/, rules in styles.css.
     theme:
-      light: cosmo
-      dark: darkly
+      light: [default, _theme/harbor-charter-light.scss]
+      dark: [default, _theme/harbor-charter-dark.scss]
     css: styles.css
     toc: true
     toc-depth: 3
