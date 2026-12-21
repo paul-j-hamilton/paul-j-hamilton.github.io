@@ -1,0 +1,554 @@
+---
+title: "Are more people suing without a lawyer?"
+subtitle: "Pro se filings in U.S. federal district courts, 2005–2026"
+date: 2026-12-20
+date-modified: last-modified
+categories: [law, generative AI]
+image: pro-se-filings.svg
+page-layout: article
+toc: true
+metadata-files: [data/processed/facts.yml]
+---
+
+::: {.investigation-meta}
+## Data card {.unlisted}
++ *Source:* Federal Judicial Center, [Integrated Database](https://www.fjc.gov/research/idb/civil-cases-filed-terminated-and-pending-sy-1988-present) (IDB), civil cases cumulative file.\
++ *Data accessed:* December 20, 2026 (file dated November 24, 2026).\
++ *Population:* every civil case filed in the 94 U.S. district courts from October 2004 to September 2026: {{< meta facts.window_records >}} cases.
+:::
+
+A person who goes to court without a lawyer is said to appear *pro se*, "for oneself". Writing a federal complaint has always been the hard first step: the filer has to find a cause of action, state facts that support it, and follow the court's rules on form. Large language models (LLMs) such as ChatGPT will now draft that document for anyone who asks. If that has changed who sues, it should show up in the courts' own records.
+
+This article asks two main questions:
+
+1. How have pro se filings changed?
+2. Where is the increase concentrated: in which kinds of case and which courts?
+
+The short answers: new non-prisoner cases filed by pro se plaintiffs ran at about {{< meta facts.head_baseline >}} a year before ChatGPT and reached {{< meta facts.head_latest >}} in fiscal year {{< meta facts.latest_year >}}. The increase is spread across nearly every district. It is concentrated in civil rights, employment and consumer credit cases. Three comparison groups did not rise in the same way.
+
+These are descriptive patterns, and they cannot definitively prove that LLMs *caused* the increase. Overall, though, I find the collective set of facts laid out here difficult to explain any other way.
+
+# Preparing the data
+
+The Federal Judicial Center (FJC) is the research agency of the federal courts. Its Integrated Database has one record for every civil case, built from the reports that each district court's clerk sends to the Administrative Office of the U.S. Courts. Four fields in each record do most of the work here:
+
+| Field | What it records |
+|---|---|
+| `PROSE` | Whether a plaintiff, a defendant, both or neither has no lawyer |
+| `NOS` | The "nature of suit": one of about 100 case types, chosen when the case is opened |
+| `ORIGIN` | How the case reached the court: filed there, removed from a state court, reopened, transferred and so on |
+| `FILEDATE` | The date the case was filed |
+
+
+<details>
+<summary>[click for more details on data processing]</summary>
+
+The source file holds {{< meta facts.source_records >}} records and is about 2 GB of text, which is too large to keep in this repository. `fetch_data.py` reads it once and saves three tables of counts. Everything after that step uses only those tables.
+
+::: {.callout-warning}
+## Data Processing Decision: the committed "raw" data is an extract
+
+For other investigations on this site, the file the publisher served is committed unchanged. Here that is not practical. What is committed under `data/raw/` is a set of counts: cases by month, case type, origin, jurisdiction and pro se status; and the same by district and fiscal year. `manifest.json` records the checksum of the FJC file the counts came from, so anyone who downloads the same file can confirm they get the same extract. No individual case and no party name is stored.
+
+{{< meta facts.malformed_records >}} of the {{< meta facts.source_records >}} records could not be read, because a stray tab character shifts their columns. They are counted and left out.
+:::
+
+::: {.callout-note collapse="true"}
+## Code: the source file and the window of cases kept
+
+```{.python include="scripts/fetch_data.py" snippet="request"}
+```
+:::
+
+::: {.callout-note collapse="true"}
+## Code: reading the case file and counting
+
+```{.python include="scripts/fetch_data.py" snippet="extract"}
+```
+:::
+
+</details>
+
+## Processing decisions
+
+The following assumptions and decisions affect which cases are included in the analyses presented in subsequent sections.
+
+::: {.callout-warning}
+## Assumption: a "pro se plaintiff" case
+
+I count a case as pro se if at least one plaintiff is self-represented (`PROSE` codes 1 and 3). Cases in which only a defendant is self-represented (code 2) are excluded. 
+:::
+
+::: {.callout-warning}
+## Assumption: a "new" case
+
+Only original proceedings are counted (`ORIGIN` code 1). That leaves out cases removed from state court, where the defendant chose the federal court, and cases that were reopened, remanded or transferred, which were already counted once. It also leaves out multidistrict litigation.
+:::
+
+::: {.callout-warning}
+## Data Processing Decision: prisoner petitions are a separate group
+
+Case types 510 to 560 are petitions from people in prisons and jails: habeas corpus, motions to vacate a sentence, and civil rights and prison-condition suits. Most were filed pro se even before the release of modern AI tools; in the baseline years there were more than twice as many of them as all other pro se cases put together. I analyze these separately from other types of cases.
+:::
+
+::: {.callout-warning}
+## Data Processing Decision: immigration detention is a separate group
+
+Case type 463 is "Habeas Corpus - Alien Detainee": a petition by someone held in immigration detention. In the five baseline years these averaged {{< meta facts.detention_all_baseline >}} new cases a year. In fiscal year {{< meta facts.latest_year >}} there were {{< meta facts.detention_all_latest >}}, of which {{< meta facts.detention_pro_se_latest >}} were pro se. I report them separately and leave them out of the headline series, because the cause is a change in detention, not a change in how complaints get written. Leaving them in would make the pro se increase look far larger: {{< meta facts.with_detention_ratio >}} times the baseline instead of {{< meta facts.head_ratio >}}.
+:::
+
+<details>
+<summary>[click to see the code]</summary>
+Years are federal fiscal years, which run from October to September. Fiscal year {{< meta facts.latest_year >}} ended on September 30, {{< meta facts.latest_year >}}, the last day the file covers. The *baseline* is the average of fiscal years {{< meta facts.baseline_first >}} to {{< meta facts.baseline_last >}}, the five years that ended before ChatGPT was released on November 30, 2022.
+
+::: {.callout-note collapse="true"}
+## Code: the analytical decisions, as constants
+
+```{.python include="scripts/analyze.py" snippet="decisions"}
+```
+:::
+
+::: {.callout-note collapse="true"}
+## Code: sorting cases into groups
+
+```{.python include="scripts/analyze.py" snippet="classify"}
+```
+:::
+
+```{ojs}
+//| echo: false
+monthly = FileAttachment("data/processed/monthly_filings.csv").csv({typed: true})
+annual = FileAttachment("data/processed/annual_groups.csv").csv({typed: true})
+caseTypes = FileAttachment("data/processed/case_types.csv").csv({typed: true})
+districts = FileAttachment("data/processed/districts.csv").csv({typed: true})
+
+// Shared colours and helpers.
+ink = "var(--ink, #18223C)"
+accent = "#eb6834"
+blue = "#2a78d6"
+grey = "#71858B"
+chatgpt = new Date("2022-11-30")
+num = d3.format(",")
+monthName = d3.utcFormat("%B %Y")
+```
+
+</details>
+
+# How filings changed
+
+The chart shows the headline series month by month: new non-prisoner cases in which a plaintiff has no lawyer. The thin line is the monthly count and the thick line is a smoothed trend. The shaded band captures the pre-AI baseline period I use for comparison (fiscal years {{< meta facts.baseline_first >}} to {{< meta facts.baseline_last >}}).
+
+```{ojs}
+//| echo: false
+// The chart is drawn by filingsChart(), defined in the "Creating the chart" cell inside the toggle below.
+filingsChart(width)
+```
+
+<details>
+<summary>[click to see details and code for the chart]</summary>
+
+::: {.callout-note collapse="true"}
+## Code: sorting cases into groups
+
+```{.python include="scripts/analyze.py" snippet="classify"}
+```
+::: 
+
+::: {.callout-note .code-only collapse="true"}
+## Code: creating the chart
+
+```{ojs}
+//| code-fold: false
+
+baselineMonths = monthly.filter(d => d.fiscal_year >= 2018 && d.fiscal_year <= 2022)
+// The baseline period: October 2017 to the end of September 2022.
+baselineSpan = [{x1: d3.min(baselineMonths, d => d.month), x2: d3.utcMonth.offset(d3.max(baselineMonths, d => d.month), 1)}]
+
+filingsChart = (width) => Plot.plot({
+  width,
+  height: 400,
+  x: {label: null},
+  y: {grid: true, zero: true, label: "↑ New pro se cases per month (non-prisoner)"},
+  marks: [
+    // The baseline period, shaded.
+    Plot.rectX(baselineSpan, {x1: "x1", x2: "x2", fill: "currentColor", fillOpacity: 0.08}),
+    Plot.text(baselineSpan, {
+      x: "x1", frameAnchor: "bottom", dy: -6, dx: 4, textAnchor: "start", fontSize: 10,
+      text: () => "Baseline period", fill: "currentColor", fillOpacity: 0.7
+    }),
+    Plot.ruleY([0]),
+    Plot.ruleX([chatgpt], {stroke: "currentColor", strokeOpacity: 0.35, strokeDasharray: "2,3"}),
+    Plot.text([chatgpt], {
+      x: d => d, frameAnchor: "top", dy: 4, dx: -4, textAnchor: "end", fontSize: 10,
+      text: () => "ChatGPT released\n30 November 2022", fill: "currentColor", fillOpacity: 0.7
+    }),
+    // Monthly counts: thin. HP trend: thick.
+    Plot.line(monthly, {x: "month", y: "pro_se_other", stroke: accent, strokeWidth: 1.25, strokeOpacity: 0.6}),
+    Plot.line(monthly, {x: "month", y: "pro_se_other_trend", stroke: accent, strokeWidth: 3}),
+    Plot.tip(monthly, Plot.pointerX({
+      x: "month", y: "pro_se_other",
+      title: d => [
+        monthName(d.month),
+        `${num(d.pro_se_other)} new pro se cases`,
+        `HP trend: ${num(Math.round(d.pro_se_other_trend))}`,
+        `${d.pro_se_share_pct.toFixed(1)}% of new non-prisoner cases`
+      ].join("\n")
+    }))
+  ]
+})
+```
+:::
+
+::: {.callout-warning}
+## Data Processing Decision: smoothing the monthly series
+
+The thick line is the trend from a [Hodrick-Prescott (HP) filter](https://en.wikipedia.org/wiki/Hodrick%E2%80%93Prescott_filter), fitted to the monthly counts. The filter trades off closeness to the data against how sharply the trend is allowed to bend, and one parameter, $\lambda$, sets that trade-off. I use $\lambda = 129{,}600$, the standard value for monthly data (Ravn and Uhlig, 2002). Like any two-sided filter, the HP trend is least reliable at the start and end of the sample, and the end is where this series changes most. The last year of the trend should be read cautiously, and it will move when new months are added. The filter also uses the months after each point as well as the months before, so the trend starts to turn upward a little before the monthly counts do. The trend is a guide to the eye, not a way to date when the rise began.
+:::
+
+::: {.callout-note collapse="true"}
+## Code: the HP filter
+
+```{.python include="scripts/analyze.py" snippet="hp-filter"}
+```
+:::
+
+::: {.callout-note collapse="true"}
+## Code: building the monthly and annual series
+
+```{.python include="scripts/analyze.py" snippet="groups"}
+```
+:::
+
+</details>
+
+For eighteen years the series stayed in a narrow band. From fiscal year {{< meta facts.first_year >}} to {{< meta facts.baseline_last >}}, the annual total was never below {{< meta facts.pre_min >}} or above {{< meta facts.pre_peak >}}. The high point was {{< meta facts.pre_peak_year >}}, after a rise of {{< meta facts.recession_rise_pct >}}% over the four years that followed the 2008 financial crisis. Then the series left the band:
+
+| Fiscal year | New pro se cases (non-prisoner) | Change from baseline period |
+|---|---|---|
+| Baseline average, {{< meta facts.baseline_first >}}–{{< meta facts.baseline_last >}} | {{< meta facts.head_baseline >}} | |
+| 2022 | {{< meta facts.head_2022 >}} | {{< meta facts.head_vs_baseline_2022 >}}% |
+| 2023 | {{< meta facts.head_2023 >}} | {{< meta facts.head_vs_baseline_2023 >}}% |
+| 2024 | {{< meta facts.head_2024 >}} | {{< meta facts.head_vs_baseline_2024 >}}% |
+| 2025 | {{< meta facts.head_2025 >}} | {{< meta facts.head_vs_baseline_2025 >}}% |
+| 2026 | {{< meta facts.head_2026 >}} | {{< meta facts.head_vs_baseline_2026 >}}% |
+
+Fiscal year {{< meta facts.latest_year >}} had {{< meta facts.head_ratio >}} times as many of these cases as the baseline: about {{< meta facts.head_monthly_latest >}} a month, up from {{< meta facts.head_monthly_baseline >}}. As a share of all new non-prisoner cases, pro se plaintiffs went from {{< meta facts.share_baseline >}}% to {{< meta facts.share_latest >}}%.
+
+
+## Three comparison groups
+
+The next chart sets the headline series beside three others, each as an index with its own baseline average equal to 100:
+
+- *Prisoner petitions filed pro se.* People in prisons and jails generally have little or no access to consumer LLM products. That makes them a useful comparison group. If something other than LLMs had made it easier or more attractive to file pro se after 2022, their filings should have risen too. A flat series here points away from that kind of explanation.
+- *Non-prisoner cases in which the plaintiff has a lawyer.* These are the same kinds of dispute, brought to the same courts, but a lawyer writes the complaint. Anything that raises litigation in general, such as economic factors, new laws or changes in court procedures, should raise these filings too. 
+- *Non-prisoner cases in which only a defendant is pro se.*  These people are in court without a lawyer, but they did not choose to file. If the rise came from lawyers becoming harder to afford, or from courts recording more cases as pro se, this group would rise too.
+
+```{ojs}
+//| echo: false
+// Drawn by comparisonChart(), defined in the "Creating the chart" cell inside the toggle below.
+comparisonChart(width)
+```
+
+<details>
+<summary>[click to see details and code for the chart]</summary>
+
+::: {.callout-note .code-only collapse="true"}
+## Code: creating the chart
+
+```{ojs}
+//| code-fold: false
+
+indexSeries = ["pro_se_other", "represented_other", "pro_se_prisoner", "pro_se_defendant_only"]
+indexColor = new Map([
+  ["pro_se_other", accent], ["represented_other", ink],
+  ["pro_se_prisoner", grey], ["pro_se_defendant_only", blue]
+])
+indexLabel = new Map([
+  ["pro_se_other", "Pro se plaintiffs,\nnon-prisoner"], ["represented_other", "Plaintiffs with lawyers"],
+  ["pro_se_prisoner", "Pro se prisoners"], ["pro_se_defendant_only", "Pro se defendants only"]
+])
+indexed = annual.filter(d => indexSeries.includes(d.series))
+indexedEnd = indexSeries.map(s => d3.greatest(indexed.filter(d => d.series === s), d => d.fiscal_year))
+
+comparisonChart = (width) => Plot.plot({
+  width,
+  height: 420,
+  marginRight: 150,
+  x: {label: "Fiscal year", tickFormat: d => String(d)},
+  y: {grid: true, zero: true, label: "↑ New cases (baseline average = 100)"},
+  marks: [
+    Plot.ruleY([0]),
+    Plot.ruleY([100], {stroke: "currentColor", strokeOpacity: 0.5, strokeDasharray: "5,4"}),
+    // Fiscal year 2023 began two months before ChatGPT's release.
+    Plot.ruleX([2022.5], {stroke: "currentColor", strokeOpacity: 0.35, strokeDasharray: "2,3"}),
+    Plot.text([2022.5], {
+      x: d => d, frameAnchor: "top", dy: 4, dx: -4, textAnchor: "end", fontSize: 10,
+      text: () => "ChatGPT released", fill: "currentColor", fillOpacity: 0.7
+    }),
+    Plot.line(indexed, {
+      x: "fiscal_year", y: "index", z: "series", stroke: d => indexColor.get(d.series),
+      strokeWidth: d => d.series === "pro_se_other" ? 3 : 2
+    }),
+    Plot.text(indexedEnd, {
+      x: "fiscal_year", y: "index", text: d => indexLabel.get(d.series),
+      dx: 6, textAnchor: "start", fill: d => indexColor.get(d.series), fontWeight: 600, lineHeight: 1.1
+    }),
+    Plot.tip(indexed, Plot.pointer({
+      x: "fiscal_year", y: "index", stroke: d => indexColor.get(d.series),
+      title: d => [`${d.label}, fiscal year ${d.fiscal_year}`, `${num(d.cases)} new cases`, `Index: ${d.index.toFixed(0)}`].join("\n")
+    }))
+  ]
+})
+```
+:::
+
+</details>
+
+| Series | Baseline average | Fiscal year {{< meta facts.latest_year >}} | Change |
+|---|---|---|---|
+| Pro se plaintiffs, non-prisoner cases | {{< meta facts.head_baseline >}} | {{< meta facts.head_latest >}} | {{< meta facts.head_change_pct >}}% |
+| Plaintiffs with lawyers, non-prisoner cases | {{< meta facts.represented_baseline >}} | {{< meta facts.represented_latest >}} | {{< meta facts.represented_change_pct >}}% |
+| Pro se plaintiffs, prisoner petitions | {{< meta facts.prisoner_baseline >}} | {{< meta facts.prisoner_latest >}} | {{< meta facts.prisoner_change_pct >}}% |
+| Pro se defendants only, non-prisoner cases | {{< meta facts.defendant_only_baseline >}} | {{< meta facts.defendant_only_latest >}} | {{< meta facts.defendant_only_change_pct >}}% |
+
+Prisoner petitions and pro se defendants are at or below their baselines. Cases filed by lawyers did rise slightly in fiscal year {{< meta facts.latest_year >}}, but that rise is a small fraction of the rise in pro se cases.
+
+## Why immigration detention cases are left out
+
+The headline series leaves out one kind of case: habeas petitions from people held in immigration detention. Including them would make the increase look far larger, {{< meta facts.with_detention_ratio >}} times the baseline instead of {{< meta facts.head_ratio >}}, for a reason unrelated to how complaints get written. The chart shows why. It starts at the beginning of the baseline period, in October 2017.
+
+```{ojs}
+//| echo: false
+// Drawn by detentionChart(), defined in the "Creating the chart" cell inside the toggle below.
+detentionChart(width)
+```
+
+<details>
+<summary>[click to see details and code for the chart]</summary>
+
+::: {.callout-note .code-only collapse="true"}
+## Code: creating the chart
+
+```{ojs}
+//| code-fold: false
+
+// From the start of the baseline period (fiscal year 2018), so the flat years before the surge are visible.
+recent = monthly.filter(d => d.month >= new Date("2017-10-01"))
+detentionEnd = recent[recent.length - 1]
+
+detentionChart = (width) => Plot.plot({
+  width,
+  height: 340,
+  marginRight: 150,
+  x: {label: null},
+  y: {grid: true, zero: true, label: "↑ New pro se cases per month"},
+  marks: [
+    Plot.ruleY([0]),
+    Plot.line(recent, {x: "month", y: "pro_se_other", stroke: accent, strokeWidth: 2.5}),
+    Plot.line(recent, {x: "month", y: "pro_se_immigration_detention", stroke: blue, strokeWidth: 2.5}),
+    Plot.text([detentionEnd], {
+      x: "month", y: "pro_se_other", text: () => "All other\nnon-prisoner cases",
+      dx: 6, textAnchor: "start", fill: accent, fontWeight: 600, lineHeight: 1.1
+    }),
+    Plot.text([detentionEnd], {
+      x: "month", y: "pro_se_immigration_detention", text: () => "Immigration\ndetention habeas",
+      dx: 6, textAnchor: "start", fill: blue, fontWeight: 600, lineHeight: 1.1
+    }),
+    Plot.tip(recent, Plot.pointerX({
+      x: "month", y: "pro_se_immigration_detention",
+      title: d => [
+        monthName(d.month),
+        `Immigration detention: ${num(d.pro_se_immigration_detention)} pro se cases`,
+        `All other non-prisoner: ${num(d.pro_se_other)} pro se cases`
+      ].join("\n")
+    }))
+  ]
+})
+```
+:::
+
+</details>
+
+For years these petitions were rare: pro se detainees filed about {{< meta facts.detention_pro_se_baseline >}} a year in the baseline period. They began to rise in late 2025, and by August 2026 there were more of them each month than of all other non-prisoner pro se cases. Fiscal year {{< meta facts.latest_year >}} had {{< meta facts.detention_pro_se_latest >}}.
+
+The timing points to detention policy. In July 2025 [ICE stopped offering bond hearings](https://immpolicytracking.org/policies/ice-issues-memo-eliminating-bond-hearings-for-undocumented-immigrants/) to people who had entered the country without inspection, and in September 2025 the Board of Immigration Appeals held, in *Matter of Yajure Hurtado*, that immigration judges have no authority to grant them bond. A habeas petition in federal district court became the main way for these detainees to ask for release.
+
+Two things show that this is a different phenomenon from the one this piece is about. The surge began three years after ChatGPT was released. And only {{< meta facts.detention_pro_se_share >}}% of these petitions in fiscal year {{< meta facts.latest_year >}} were pro se; most were filed by lawyers, so what grew was the number of people detained, not the tendency to go without a lawyer. Counting them would put the year's total of non-prisoner pro se cases at {{< meta facts.with_detention_latest >}} instead of {{< meta facts.head_latest >}}.
+
+# Where the increase is concentrated
+
+## By type of case
+
+Each row below is one nature-of-suit code. The hollow circle is the baseline average and the filled circle is fiscal year {{< meta facts.latest_year >}}. The chart shows the {{< meta facts.top_case_types >}} case types with the largest increases, which together make up {{< meta facts.top_case_types_share >}}% of the total.
+
+```{ojs}
+//| echo: false
+// Drawn by caseTypeChart(), defined in the "Creating the chart" cell inside the toggle below.
+caseTypeChart(width)
+```
+
+<details>
+<summary>[click to see details and code for the chart]</summary>
+
+::: {.callout-note .code-only collapse="true"}
+## Code: creating the chart
+
+```{ojs}
+//| code-fold: false
+
+topTypes = caseTypes.filter(d => d.in_chart)
+
+caseTypeChart = (width) => Plot.plot({
+  width,
+  height: 30 * topTypes.length + 50,
+  marginLeft: 270,
+  marginRight: 30,
+  x: {grid: true, label: "New pro se cases per year (non-prisoner) →"},
+  y: {label: null, domain: topTypes.map(d => d.case_type)},
+  marks: [
+    Plot.link(topTypes, {
+      x1: "pro_se_baseline", x2: "pro_se_latest", y1: "case_type", y2: "case_type",
+      stroke: accent, strokeWidth: 2, markerEnd: "arrow"
+    }),
+    Plot.dot(topTypes, {x: "pro_se_baseline", y: "case_type", stroke: accent, fill: "var(--bs-body-bg, white)", r: 4.5}),
+    Plot.dot(topTypes, {x: "pro_se_latest", y: "case_type", fill: accent, r: 4.5}),
+    Plot.tip(topTypes, Plot.pointerY({
+      x: "pro_se_latest", y: "case_type",
+      title: d => [
+        `${d.case_type} (code ${d.nos})`,
+        `Baseline average: ${num(Math.round(d.pro_se_baseline))} pro se cases a year`,
+        `Latest year: ${num(d.pro_se_latest)} (${d.ratio}× the baseline)`,
+        `${d.share_of_increase_pct}% of the total increase`,
+        `Pro se share of this case type: ${d.pro_se_share_baseline_pct}% → ${d.pro_se_share_latest_pct}%`
+      ].join("\n")
+    }))
+  ]
+})
+```
+:::
+
+::: {.callout-note collapse="true"}
+## Code: comparing case types
+
+```{.python include="scripts/analyze.py" snippet="case-types"}
+```
+:::
+
+</details>
+
+"Other civil rights" is the largest by a wide margin. It is the code for civil rights claims that are not about employment, voting, housing or disability, and most suits against police and local officials fall under it. It went from {{< meta facts.civil_rights_baseline >}} to {{< meta facts.civil_rights_latest >}} pro se cases a year, which is {{< meta facts.civil_rights_share_of_increase >}}% of the whole increase. The civil rights codes together account for {{< meta facts.civil_rights_family_share >}}%.
+
+::: {.callout-important}
+## Issue: "other" codes hide what the cases are about
+
+Three of the five largest rows are catch-all codes: other civil rights, other immigration actions and other statutory actions. The nature-of-suit code is picked from a short list when the case is opened, often by the filer on the civil cover sheet. It says little about the claim, and a self-represented filer may pick a different code from the one a lawyer or a clerk would.
+:::
+
+The table below provides filing counts and percentage changes for all case types.
+
+```{ojs}
+//| echo: false
+// Drawn by caseTypeTable(), defined in the "Creating the table" cell inside the toggle below.
+caseTypeTable()
+```
+
+<details>
+<summary>[click to see details and code for the table]</summary>
+
+::: {.callout-note .code-only collapse="true"}
+## Code: creating the table
+
+```{ojs}
+//| code-fold: false
+caseTypeTable = () => Inputs.table(caseTypes, {
+  columns: ["case_type", "nos", "pro_se_baseline", "pro_se_latest", "change", "share_of_increase_pct", "pro_se_share_baseline_pct", "pro_se_share_latest_pct"],
+  header: {
+    case_type: "Case type", nos: "Code", pro_se_baseline: "Baseline average", pro_se_latest: "Latest year",
+    change: "Change", share_of_increase_pct: "% of increase",
+    pro_se_share_baseline_pct: "Pro se share, baseline (%)", pro_se_share_latest_pct: "Pro se share, latest (%)"
+  },
+  rows: 12
+})
+```
+:::
+
+</details>
+
+## By court
+
+In the figure below, each dot is one of the {{< meta facts.districts_total >}} district courts. A dot on the lower line had as many pro se cases in fiscal year {{< meta facts.latest_year >}} as in its baseline; a dot on the upper line had twice as many. If the total national increase came from a few courts, most dots would sit on the lower line and a handful would sit far above it; that is not the pattern. Nearly every dot is above the lower line, and most cluster around the upper one, in small courts and large courts alike. Whatever is driving the increase is happening in all courts, across the country. This rules out explanations tied to one place, such as a single court changing its filing rules or a local event producing a wave of suits. It is what we would expect if LLMs are the cause: ChatGPT became available to anyone with an internet connection on the same day, in every district at once.
+
+```{ojs}
+//| echo: false
+// Drawn by districtChart(), defined in the "Creating the chart" cell inside the toggle below.
+districtChart(width)
+```
+
+<details>
+<summary>[click to see details and code for the chart]</summary>
+
+::: {.callout-note .code-only collapse="true"}
+## Code: creating the chart
+
+```{ojs}
+//| code-fold: false
+
+districtRange = [5, 2500]
+
+districtChart = (width) => Plot.plot({
+  width,
+  height: 460,
+  x: {type: "log", domain: districtRange, grid: true, label: "Baseline average, new pro se cases per year →"},
+  y: {type: "log", domain: districtRange, grid: true, label: "↑ Fiscal year 2026"},
+  marks: [
+    Plot.line([[5, 5], [2500, 2500]], {x: d => d[0], y: d => d[1], stroke: "currentColor", strokeOpacity: 0.5}),
+    Plot.line([[5, 10], [1250, 2500]], {x: d => d[0], y: d => d[1], stroke: "currentColor", strokeOpacity: 0.5, strokeDasharray: "5,4"}),
+    Plot.text([[1250, 2500]], {x: d => d[0], y: d => d[1], text: () => "Twice the baseline", dx: -8, dy: 6, textAnchor: "end", fontSize: 10, fillOpacity: 0.7}),
+    Plot.text([[2500, 2500]], {x: d => d[0], y: d => d[1], text: () => "No change", dx: 2, dy: 22, textAnchor: "end", fontSize: 10, fillOpacity: 0.7}),
+    Plot.dot(districts, {x: "pro_se_baseline", y: d => Math.max(d.pro_se_latest, 5), fill: accent, fillOpacity: 0.75, r: 4}),
+    Plot.tip(districts, Plot.pointer({
+      x: "pro_se_baseline", y: d => Math.max(d.pro_se_latest, 5),
+      title: d => [
+        d.district,
+        `Baseline average: ${num(Math.round(d.pro_se_baseline))} pro se cases a year`,
+        `Fiscal year 2026: ${num(d.pro_se_latest)} (${d.ratio}× the baseline)`
+      ].join("\n")
+    }))
+  ]
+})
+```
+:::
+
+::: {.callout-note collapse="true"}
+## Code: comparing districts
+
+```{.python include="scripts/analyze.py" snippet="districts"}
+```
+:::
+
+</details>
+
+::: {.callout-important}
+## Issue: one district's baseline contains a one-off batch
+
+The districts that did not rise are {{< meta facts.districts_not_rising >}}. Two are very small courts. Louisiana Western is different: its baseline includes {{< meta facts.lawd_insurance_2022 >}} insurance cases recorded as pro se in fiscal year 2022, against {{< meta facts.lawd_insurance_2021 >}} the year before. That batch is the spike in August 2022 in the first chart. Batches like this are a reminder that a single filer or a single event can move these counts.
+:::
+
+
+# Conclusion
+
+The descriptive analyses presented here cannot definitively prove that LLMs caused the increase in pro se filings. Nothing in a case record says how a complaint was written, and LLMs became available to everyone at once, so there is no true control group. Other changes over the same years, such as courts opening electronic filing to self-represented litigants, could account for part of the rise.
+
+Nevertheless, the patterns taken together are convincing enough to me. Filings were flat from fiscal year {{< meta facts.first_year >}} to {{< meta facts.baseline_last >}} and rose sharply just after ChatGPT was released. The rise appears in {{< meta facts.districts_rising >}} of {{< meta facts.districts_total >}} districts, so it is not a local event. And there was no increase among people we would expect not to have access to LLMs: prisoners who file without a lawyer.
+
+Two questions are left open. The first is whether the new cases come from people suing for the first time. The FJC file records most plaintiffs by surname only, so it cannot say. The second is what the complaints themselves show. Shah and Levy (2026) and Cohen-Sasson (2026) test the text of complaints for signs of LLM drafting, and both report a rise after 2022.
+
+# References
+
+Cohen-Sasson, O. (2026). The New Pro Se: Generative AI and the Surge in Federal Civil Self-Representation. Poster, AI for Law Workshop, International Conference on Machine Learning (ICML 2026). <https://icml.cc/virtual/2026/80615>. I have read only the abstract.
+
+Federal Judicial Center. *Integrated Database: Civil cases filed, terminated, and pending from SY 1988 to present*, cumulative file `cv88on_0.zip`, dated November 24, 2026. Retrieved December 20, 2026 from <https://www.fjc.gov/research/idb/civil-cases-filed-terminated-and-pending-sy-1988-present>. Field definitions are from the FJC's [civil codebook](https://www.fjc.gov/sites/default/files/idb/codebooks/Civil%20Codebook%201988%20Forward%2010252023.pdf).
+
+Ravn, M. O., & Uhlig, H. (2002). On Adjusting the Hodrick-Prescott Filter for the Frequency of Observations. *Review of Economics and Statistics*, 84(2), 371–376.
+
+Shah, A. V., & Levy, J. Y. (2026). Access to Justice in the Age of AI: Evidence from U.S. Federal Courts. Working paper, March 2026. <https://avshah1.github.io/assets/pdf/papers/pro-se/Pro_Se_Automation.pdf>.

@@ -10,10 +10,13 @@ render: reproduce
 reproduce:
 	python3 investigations/oecd-rd-workforce/scripts/analyze.py
 	python3 investigations/oecd-rd-workforce/scripts/make_thumbnail.py
+	python3 investigations/pro-se-filings/scripts/analyze.py
+	python3 investigations/pro-se-filings/scripts/make_thumbnail.py
 
 # Deliberately download new raw snapshots, then rebuild. Review and commit the changes.
 refresh-data:
 	python3 investigations/oecd-rd-workforce/scripts/fetch_data.py
+	python3 investigations/pro-se-filings/scripts/fetch_data.py
 	$(MAKE) reproduce
 
 # Export the Shiny apps in demos/_source so they run in the browser (needs R and the shinylive package).

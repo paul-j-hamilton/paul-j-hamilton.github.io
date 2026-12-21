@@ -1,0 +1,8 @@
+definition,baseline_average,latest,ratio
+"Headline: new cases, a plaintiff is pro se, no prisoner or immigration-detention cases",16587,36896,2.22
+"Also count removed, reopened and transferred cases (everything except multidistrict litigation)",20328,43945,2.16
+Also leave out 'other immigration actions' (code 465),16430,35073,2.13
+Leave out all civil rights cases (codes 440-448),7555,16148,2.14
+Only cases against the U.S. government (jurisdiction code 2),2391,5206,2.18
+Only cases not against the U.S. government,14196,31690,2.23
+Add back immigration detention (code 463),17170,61037,3.55
