@@ -307,6 +307,11 @@ main [class*="plot-"] {
   font-family: var(--hc-utility-font);
 }
 
+/* A chart with a legend is wrapped in a figure, and its svg then gets Plot's default white ground. */
+main figure[class*="plot-"] svg {
+  background: transparent !important;
+}
+
 /* ---------- Data type: code ---------- */
 
 code,
