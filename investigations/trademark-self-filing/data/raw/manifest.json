@@ -1,0 +1,91 @@
+{
+  "retrieved_at_utc": "2026-12-21T02:58:04+00:00",
+  "source": {
+    "mirror": "https://huggingface.co/datasets/illeatmyhat/uspto-trademarks",
+    "revision": "8ebca96fccb92622b2892676620a444ede336f57",
+    "files": [
+      {
+        "path": "data/case_file/data_0.parquet",
+        "sha256": "ee2ffda8b3e6d2ce9f428ea20ce2ad114afea2975c98829093c7158baf4b6d08",
+        "bytes": 384322185
+      },
+      {
+        "path": "data/owner/data_0.parquet",
+        "sha256": "d453feefcecbebcb319186f706bdbbdcba1d36c3ca3ad872055e30b50384ab34",
+        "bytes": 395916262
+      },
+      {
+        "path": "data/owner/data_1.parquet",
+        "sha256": "4c701de5465bd25b6ed5dcf29d8224d200c2514e16ed8bfaef5b02ce6649d066",
+        "bytes": 289741835
+      },
+      {
+        "path": "data/event/data_0.parquet",
+        "sha256": "663fc9a35a90022a97dc0531b992c15fe90af4945dc49913e6577dc218ad5811",
+        "bytes": 402757369
+      },
+      {
+        "path": "data/event/data_1.parquet",
+        "sha256": "96821b2b66b92ddc59a3d6a0f2116b103ccd152d32564ff2487ccd8671b9387f",
+        "bytes": 397189101
+      },
+      {
+        "path": "data/event/data_2.parquet",
+        "sha256": "79dfe98ca68a3140d76269eaeba8c1ebf1ea117ef67f419508e160692a28ea00",
+        "bytes": 229328221
+      },
+      {
+        "path": "data/intl_class/data_0.parquet",
+        "sha256": "44fc544638fd775398ca04a56e3bd3b196e3c4823cfda8f61628c49473856691",
+        "bytes": 45476025
+      },
+      {
+        "path": "data/case_file/data_2.parquet",
+        "sha256": "ac7635f94c7c716affb9d74d97bc69b99622ff40283539809454a690879f3572",
+        "bytes": 297178478
+      }
+    ]
+  },
+  "window": {
+    "first_filing_date": "2009-10-01",
+    "last_filing_date": "2026-11-30"
+  },
+  "source_records": {
+    "applications_in_window": 8144676,
+    "applications_with_applicant": 8144149,
+    "applications_us": 5706679,
+    "applications_without_applicant": 527
+  },
+  "files": [
+    {
+      "path": "tm-applications-by-month.csv",
+      "sha256": "8cce7a4d9bce31071a186845938db67aea04fa56e439b4f8f3c8f05c301be5ac",
+      "bytes": 83795,
+      "rows": 3380
+    },
+    {
+      "path": "tm-applications-by-state.csv",
+      "sha256": "b80744d0f5f12b27c5f8848ea49b8c0f8def74eb5a8397fc210761d34fcedc4f",
+      "bytes": 20864,
+      "rows": 1454
+    },
+    {
+      "path": "tm-applications-by-class.csv",
+      "sha256": "6248cd1d20f996d948cc51ed47387a7d526bfda011383d23db60dd38b741ed2c",
+      "bytes": 18336,
+      "rows": 1170
+    },
+    {
+      "path": "tm-outcomes-by-quarter.csv",
+      "sha256": "ec4aa6e3757b8af2297f59b3ec48b0bdebff314a56700bee47c7157075d0dc2f",
+      "bytes": 4358,
+      "rows": 98
+    },
+    {
+      "path": "tm-attorney-status-changes.csv",
+      "sha256": "ed312057d23b3de4838cea68fc141a3197c57f2a0cf9dcad3eda14dff0da8bf9",
+      "bytes": 1681,
+      "rows": 49
+    }
+  ]
+}

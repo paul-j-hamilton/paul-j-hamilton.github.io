@@ -1,0 +1,36 @@
+- id: uspto-trademarks-rebuild
+  publisher: "illeatmyhat (Hugging Face), from U.S. Patent and Trademark Office bulk data"
+  title: "USPTO Trademark Case Files: analysis-ready Parquet"
+  file: "Parquet tables case_file, owner, event and intl_class, revision 8ebca96fccb92622b2892676620a444ede336f57"
+  original_url: "https://huggingface.co/datasets/illeatmyhat/uspto-trademarks/tree/8ebca96fccb92622b2892676620a444ede336f57"
+  landing_url: "https://huggingface.co/datasets/illeatmyhat/uspto-trademarks"
+  retrieved_at: "2026-12-20"
+  geographic_scope: "All applications filed with the USPTO; the article uses applicants with a U.S. address"
+  temporal_scope: "Applications from 1884 through November 30, 2026 (annual file to December 31, 2025, then daily files). The article uses applications filed October 2009 - November 2026."
+  format: "Parquet, one row per application, owner, class or prosecution event (about 2.5 GB for the tables used)"
+  fields_used:
+    filing_dt: Filing date
+    attorney_name: "Attorney of record (only whether it is blank; the name is not stored)"
+    registration_dt: Registration date
+    abandon_dt: Abandonment date
+    own_type_cd: "Party type (10 = original applicant)"
+    own_addr_country_cd: "Country of the applicant's address"
+    own_addr_state_cd: "State of the applicant's address"
+    own_entity_cd: "Legal form of the applicant"
+    event_cd: "Prosecution event code (office actions and approvals)"
+    event_dt: Date of the event
+    intl_class_cd: International class
+  notes: "A third party's rebuild of USPTO Open Data Portal products TRTYRAP (annual applications XML) and TRTDXFAP (daily applications XML), using the table and column names of the USPTO Trademark Case Files Dataset. The USPTO portal has required a signed-in account since June 18, 2026, and the USPTO's own research dataset stops at March 2024. Not yet checked against the official research dataset. The source tables are too large to commit. scripts/fetch_data.py reads them once and commits five tables of counts under data/raw, with each source file's checksum in data/raw/manifest.json. No application-level record, applicant name or attorney name is stored. The repository also contains two case_file files from an earlier build (cut off September 30, 2026); one of them is used only to measure how often the attorney field changes."
+
+- id: uspto-trademark-case-files
+  publisher: "U.S. Patent and Trademark Office, Office of the Chief Economist"
+  title: "Trademark Case Files Dataset (2023 update)"
+  landing_url: "https://www.uspto.gov/ip-policy/economic-research/research-datasets/trademark-case-files-dataset"
+  retrieved_at: "2026-12-20"
+  notes: "Not downloaded. The official research dataset whose schema the rebuild follows; it covers applications through March 2024. Planned use: checking the rebuild for the years the two overlap."
+
+- id: pro-se-filings-annual
+  publisher: "This site"
+  title: "Pro se filings investigation, processed annual series"
+  file: "investigations/pro-se-filings/data/processed/annual_groups.csv"
+  notes: "The court series in the comparison chart is read from the earlier investigation's processed table (source: Federal Judicial Center Integrated Database)."

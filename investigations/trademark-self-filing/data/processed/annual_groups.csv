@@ -1,0 +1,52 @@
+fiscal_year,series,label,count,index
+2010,unrepresented,"Trademark applications, no attorney",73660,63.0
+2011,unrepresented,"Trademark applications, no attorney",76843,65.7
+2012,unrepresented,"Trademark applications, no attorney",76071,65.1
+2013,unrepresented,"Trademark applications, no attorney",75528,64.6
+2014,unrepresented,"Trademark applications, no attorney",77742,66.5
+2015,unrepresented,"Trademark applications, no attorney",85178,72.8
+2016,unrepresented,"Trademark applications, no attorney",90542,77.4
+2017,unrepresented,"Trademark applications, no attorney",98457,84.2
+2018,unrepresented,"Trademark applications, no attorney",106288,90.9
+2019,unrepresented,"Trademark applications, no attorney",108788,93.0
+2020,unrepresented,"Trademark applications, no attorney",132961,113.7
+2021,unrepresented,"Trademark applications, no attorney",136703,116.9
+2022,unrepresented,"Trademark applications, no attorney",99914,85.4
+2023,unrepresented,"Trademark applications, no attorney",98415,84.2
+2024,unrepresented,"Trademark applications, no attorney",109079,93.3
+2025,unrepresented,"Trademark applications, no attorney",129488,110.7
+2026,unrepresented,"Trademark applications, no attorney",187560,160.4
+2010,represented,"Trademark applications, with an attorney",161457,62.7
+2011,represented,"Trademark applications, with an attorney",176391,68.4
+2012,represented,"Trademark applications, with an attorney",185525,72.0
+2013,represented,"Trademark applications, with an attorney",190464,73.9
+2014,represented,"Trademark applications, with an attorney",202227,78.5
+2015,represented,"Trademark applications, with an attorney",214091,83.1
+2016,represented,"Trademark applications, with an attorney",213987,83.0
+2017,represented,"Trademark applications, with an attorney",221348,85.9
+2018,represented,"Trademark applications, with an attorney",235823,91.5
+2019,represented,"Trademark applications, with an attorney",241278,93.6
+2020,represented,"Trademark applications, with an attorney",253729,98.5
+2021,represented,"Trademark applications, with an attorney",291557,113.1
+2022,represented,"Trademark applications, with an attorney",266088,103.3
+2023,represented,"Trademark applications, with an attorney",252983,98.2
+2024,represented,"Trademark applications, with an attorney",250126,97.1
+2025,represented,"Trademark applications, with an attorney",253930,98.5
+2026,represented,"Trademark applications, with an attorney",260003,100.9
+2010,pro_se_civil,"Federal civil cases, pro se plaintiff (non-prisoner)",16202,97.7
+2011,pro_se_civil,"Federal civil cases, pro se plaintiff (non-prisoner)",17545,105.8
+2012,pro_se_civil,"Federal civil cases, pro se plaintiff (non-prisoner)",18338,110.6
+2013,pro_se_civil,"Federal civil cases, pro se plaintiff (non-prisoner)",17029,102.7
+2014,pro_se_civil,"Federal civil cases, pro se plaintiff (non-prisoner)",16358,98.6
+2015,pro_se_civil,"Federal civil cases, pro se plaintiff (non-prisoner)",17192,103.6
+2016,pro_se_civil,"Federal civil cases, pro se plaintiff (non-prisoner)",16722,100.8
+2017,pro_se_civil,"Federal civil cases, pro se plaintiff (non-prisoner)",17038,102.7
+2018,pro_se_civil,"Federal civil cases, pro se plaintiff (non-prisoner)",17720,106.8
+2019,pro_se_civil,"Federal civil cases, pro se plaintiff (non-prisoner)",17059,102.8
+2020,pro_se_civil,"Federal civil cases, pro se plaintiff (non-prisoner)",15300,92.2
+2021,pro_se_civil,"Federal civil cases, pro se plaintiff (non-prisoner)",15359,92.6
+2022,pro_se_civil,"Federal civil cases, pro se plaintiff (non-prisoner)",17499,105.5
+2023,pro_se_civil,"Federal civil cases, pro se plaintiff (non-prisoner)",20530,123.8
+2024,pro_se_civil,"Federal civil cases, pro se plaintiff (non-prisoner)",23919,144.2
+2025,pro_se_civil,"Federal civil cases, pro se plaintiff (non-prisoner)",31923,192.5
+2026,pro_se_civil,"Federal civil cases, pro se plaintiff (non-prisoner)",36896,222.4
