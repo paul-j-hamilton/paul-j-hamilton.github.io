@@ -1,0 +1,611 @@
+---
+title: "Are more people filing trademarks without a lawyer?"
+subtitle: "U.S. trademark applications with no attorney of record, 2010–2026"
+date: 2026-12-20
+date-modified: last-modified
+categories: [law, generative AI]
+image: trademark-self-filing.svg
+page-layout: article
+toc: true
+metadata-files: [data/processed/facts.yml]
+---
+
+::: {.investigation-meta}
+## Data card {.unlisted}
++ *Source:* U.S. Patent and Trademark Office (USPTO) trademark application records, read from a [public rebuild](https://huggingface.co/datasets/illeatmyhat/uspto-trademarks) of the USPTO's bulk XML files.\
++ *Data accessed:* December 20, 2026 (records current through November 30, 2026).\
++ *Population:* every trademark application filed from October 2009 to November 2026: {{< meta facts.window_records >}} applications, of which {{< meta facts.us_records >}} are from applicants with a U.S. address.
+:::
+
+An [earlier article](../pro-se-filings/index.qmd) found that federal civil cases filed by people without a lawyer roughly doubled after ChatGPT was released. A lawsuit is adversarial: there is an opponent and a judge. A trademark application is a different kind of legal work. The applicant fills in a form, describes the goods or services the mark will be used for, and an examiner at the USPTO decides whether the mark can be registered. Nobody is on the other side. It is the closest thing in public data to transactional legal work done by ordinary people.
+
+This article asks two questions:
+
+1. Are more people filing trademark applications without an attorney?
+2. Are those applications any better or worse than before?
+
+The short answers: applicants in the United States filed about {{< meta facts.head_baseline >}} applications a year without an attorney before ChatGPT and {{< meta facts.head_latest >}} in fiscal year {{< meta facts.latest_year >}}. Applications filed through an attorney did not change. The rise comes from individuals and small companies, in every state. The examiner's first response to these applications is no worse than it was before the rise.
+
+These are descriptive patterns, and they cannot definitively prove that LLMs *caused* the increase. The evidence is also weaker here than in the courts: the rise begins later, and the USPTO changed its fees and its filing system in the middle of it.
+
+# Preparing the data
+
+The USPTO publishes a record of every trademark application, with its owners and the history of what the examiner did. Four pieces of each record do most of the work here:
+
+| Field | What it records |
+|---|---|
+| Attorney of record | The name of the attorney representing the applicant, if there is one |
+| Filing date | The date the application was filed |
+| Applicant | Address and legal form (individual, corporation, limited liability company and so on) |
+| Prosecution history | Each dated step in the examination: office actions, approval, abandonment, registration |
+
+<details>
+<summary>[click for more details on data processing]</summary>
+
+Since June 2026 the USPTO's Open Data Portal has required a signed-in account to download files. The tables used here come from a public rebuild of the USPTO's bulk XML files, which follows the table and column names of the USPTO's own [Trademark Case Files Dataset](https://www.uspto.gov/ip-policy/economic-research/research-datasets/trademark-case-files-dataset) (Graham, Marco and Miller, 2013). The USPTO's research dataset stops at March 2024; the rebuild runs to November 30, 2026.
+
+::: {.callout-important}
+## Issue: the data come from a third-party rebuild, not from the USPTO directly
+
+The rebuild is one person's processing of public USPTO files. I have not yet compared it with the USPTO's own research dataset for the years the two overlap. Until that check is done, the numbers here should be treated as provisional.
+:::
+
+::: {.callout-warning}
+## Data Processing Decision: the committed "raw" data is an extract
+
+The source tables are about 2.5 GB, which is too large to keep in this repository. `fetch_data.py` reads them once and saves five tables of counts under `data/raw/`. `manifest.json` records the checksum of every source file and the exact revision of the rebuild, so anyone who downloads the same files can confirm they get the same extract. No application, applicant name or attorney name is stored.
+
+{{< meta facts.without_applicant >}} of the {{< meta facts.window_records >}} applications have no applicant record and are left out.
+:::
+
+::: {.callout-note collapse="true"}
+## Code: the source files and the window of applications kept
+
+```{.python include="scripts/fetch_data.py" snippet="request"}
+```
+:::
+
+::: {.callout-note collapse="true"}
+## Code: one row per application
+
+```{.python include="scripts/fetch_data.py" snippet="extract"}
+```
+:::
+
+</details>
+
+## Processing decisions
+
+::: {.callout-warning}
+## Assumption: "without an attorney"
+
+I count an application as unrepresented if no attorney of record is listed on it. This is not the same as "written by the applicant". Online filing services prepare applications for a fee and many of them list no attorney, so some unrepresented applications were drafted by a paid service.
+
+The data cannot tell the two apart. An application filed through a service carries the applicant's own name and address, exactly as one the applicant wrote alone. So a rise in unrepresented applications has two possible readings: individuals are using LLMs to draft applications themselves, or filing services are using LLMs to serve more customers at lower cost. Both mean that more trademark work is being done without an attorney, but only the first means that people are doing it on their own.
+:::
+
+::: {.callout-warning}
+## Data Processing Decision: applicants with a U.S. address only
+
+Since August 3, 2019, an applicant whose home is outside the United States must be represented by an attorney licensed in the U.S. The rule changed the unrepresented share of foreign applications mechanically: it was {{< meta facts.foreign_share_2018 >}}% in fiscal year 2018 and {{< meta facts.foreign_share_latest >}}% in {{< meta facts.latest_year >}}. I therefore keep only applications whose first-listed applicant has an address in the United States.
+:::
+
+::: {.callout-warning}
+## Assumption: the attorney field describes the application today, not on the day it was filed
+
+Each application appears once in the data, in its latest state. If someone filed alone and hired an attorney after a refusal, the record now shows an attorney. Older applications have had longer for that to happen, which could make recent applications look more unrepresented than old ones even if nothing had changed.
+
+I checked how large this is. The source holds two builds of the same table, cut off two months apart. Among applications in both, at most {{< meta facts.change_gained_max >}}% of the unrepresented applications from any filing quarter gained an attorney over the two months, and at most {{< meta facts.change_lost_max >}}% of the represented ones lost theirs. The unrepresented share of a filing quarter never moved by more than {{< meta facts.change_share_move_max >}} percentage points. The field changes too rarely to produce the pattern below.
+:::
+
+<details>
+<summary>[click to see the code]</summary>
+Years are federal fiscal years, which run from October to September and which the USPTO also uses. Fiscal year {{< meta facts.latest_year >}} ended on September 30, {{< meta facts.latest_year >}}. The *baseline* is the average of fiscal years {{< meta facts.baseline_first >}} to {{< meta facts.baseline_last >}}, the five years that ended before ChatGPT was released on November 30, 2022. These are the same years used in the pro se filings article.
+
+::: {.callout-note collapse="true"}
+## Code: the analytical decisions, as constants
+
+```{.python include="scripts/analyze.py" snippet="decisions"}
+```
+:::
+
+::: {.callout-note collapse="true"}
+## Code: measuring how often the attorney field changes
+
+```{.python include="scripts/fetch_data.py" snippet="status-changes"}
+```
+:::
+
+```{ojs}
+//| echo: false
+monthly = FileAttachment("data/processed/monthly_filings.csv").csv({typed: true})
+annual = FileAttachment("data/processed/annual_groups.csv").csv({typed: true})
+kinds = FileAttachment("data/processed/applicant_kinds.csv").csv({typed: true})
+states = FileAttachment("data/processed/states.csv").csv({typed: true})
+classes = FileAttachment("data/processed/classes.csv").csv({typed: true})
+outcomes = FileAttachment("data/processed/outcomes.csv").csv({typed: true})
+
+// Shared colours and helpers.
+ink = "var(--ink, #18223C)"
+accent = "#eb6834"
+blue = "#2a78d6"
+grey = "#71858B"
+chatgpt = new Date("2022-11-30")
+feeChange = new Date("2025-01-18")
+num = d3.format(",")
+monthName = d3.utcFormat("%B %Y")
+quarterName = d => `${d3.utcFormat("%B")(d)} to ${d3.utcFormat("%B %Y")(d3.utcMonth.offset(d, 2))}`
+```
+
+</details>
+
+# How filings changed
+
+The chart shows the headline series month by month: applications from U.S. applicants with no attorney of record. The thin line is the monthly count and the thick line is a smoothed trend. The shaded band is the baseline period (fiscal years {{< meta facts.baseline_first >}} to {{< meta facts.baseline_last >}}).
+
+```{ojs}
+//| echo: false
+// Drawn by filingsChart(), defined in the "Code: creating the chart" box inside the toggle below.
+filingsChart(width)
+```
+
+<details>
+<summary>[click to see details and code for the chart]</summary>
+
+::: {.callout-note .code-only collapse="true"}
+## Code: creating the chart
+
+```{ojs}
+//| code-fold: false
+
+baselineMonths = monthly.filter(d => d.fiscal_year >= 2018 && d.fiscal_year <= 2022)
+// The baseline period: October 2017 to the end of September 2022.
+baselineSpan = [{x1: d3.min(baselineMonths, d => d.month), x2: d3.utcMonth.offset(d3.max(baselineMonths, d => d.month), 1)}]
+
+// The two dated events marked on every monthly chart.
+eventMarks = () => [
+  Plot.ruleX([chatgpt, feeChange], {stroke: "currentColor", strokeOpacity: 0.35, strokeDasharray: "2,3"}),
+  Plot.text([chatgpt], {
+    x: d => d, frameAnchor: "top", dy: 4, dx: -4, textAnchor: "end", fontSize: 10,
+    text: () => "ChatGPT released\n30 November 2022", fill: "currentColor", fillOpacity: 0.7
+  }),
+  Plot.text([feeChange], {
+    x: d => d, frameAnchor: "top", dy: 4, dx: -4, textAnchor: "end", fontSize: 10,
+    text: () => "New fees and\nfiling system\n18 January 2025", fill: "currentColor", fillOpacity: 0.7
+  })
+]
+
+filingsChart = (width) => Plot.plot({
+  width,
+  height: 400,
+  marginLeft: 56,
+  x: {label: null},
+  y: {grid: true, zero: true, label: "↑ Applications per month with no attorney (U.S. applicants)"},
+  marks: [
+    Plot.rectX(baselineSpan, {x1: "x1", x2: "x2", fill: "currentColor", fillOpacity: 0.08}),
+    Plot.text(baselineSpan, {
+      x: "x1", frameAnchor: "bottom", dy: -6, dx: 4, textAnchor: "start", fontSize: 10,
+      text: () => "Baseline period", fill: "currentColor", fillOpacity: 0.7
+    }),
+    Plot.ruleY([0]),
+    ...eventMarks(),
+    // Monthly counts: thin. HP trend: thick.
+    Plot.line(monthly, {x: "month", y: "unrepresented", stroke: accent, strokeWidth: 1.25, strokeOpacity: 0.6}),
+    Plot.line(monthly, {x: "month", y: "unrepresented_trend", stroke: accent, strokeWidth: 3}),
+    Plot.tip(monthly, Plot.pointerX({
+      x: "month", y: "unrepresented",
+      title: d => [
+        monthName(d.month),
+        `${num(d.unrepresented)} applications with no attorney`,
+        `HP trend: ${num(Math.round(d.unrepresented_trend))}`,
+        `${d.unrepresented_share_pct.toFixed(1)}% of applications from U.S. applicants`
+      ].join("\n")
+    }))
+  ]
+})
+```
+:::
+
+::: {.callout-warning}
+## Data Processing Decision: smoothing the monthly series
+
+The thick line is the trend from a [Hodrick-Prescott (HP) filter](https://en.wikipedia.org/wiki/Hodrick%E2%80%93Prescott_filter), fitted to the monthly counts with $\lambda = 129{,}600$, the standard value for monthly data (Ravn and Uhlig, 2002). Like any two-sided filter, the HP trend is least reliable at the end of the sample, which is where this series changes most. The filter also uses the months after each point as well as the months before, so the trend starts to turn upward a little before the monthly counts do. The trend is a guide to the eye, not a way to date when the rise began.
+:::
+
+::: {.callout-note collapse="true"}
+## Code: the HP filter
+
+```{.python include="scripts/analyze.py" snippet="hp-filter"}
+```
+:::
+
+::: {.callout-note collapse="true"}
+## Code: building the monthly and annual series
+
+```{.python include="scripts/analyze.py" snippet="groups"}
+```
+:::
+
+</details>
+
+Unlike the court series, this one was not flat before 2022. Unrepresented applications climbed through the 2010s and jumped during the pandemic, to {{< meta facts.pre_peak >}} in fiscal year {{< meta facts.pre_peak_year >}}. They then fell back, and for two years after ChatGPT's release they stayed below the baseline. The rise came later:
+
+| Fiscal year | Applications with no attorney | Change from baseline period | Share of all U.S. applications |
+|---|---|---|---|
+| Baseline average, {{< meta facts.baseline_first >}}–{{< meta facts.baseline_last >}} | {{< meta facts.head_baseline >}} | | {{< meta facts.share_baseline >}}% |
+| 2022 | {{< meta facts.head_2022 >}} | {{< meta facts.head_vs_baseline_2022 >}}% | {{< meta facts.share_2022 >}}% |
+| 2023 | {{< meta facts.head_2023 >}} | {{< meta facts.head_vs_baseline_2023 >}}% | {{< meta facts.share_2023 >}}% |
+| 2024 | {{< meta facts.head_2024 >}} | {{< meta facts.head_vs_baseline_2024 >}}% | {{< meta facts.share_2024 >}}% |
+| 2025 | {{< meta facts.head_2025 >}} | {{< meta facts.head_vs_baseline_2025 >}}% | {{< meta facts.share_2025 >}}% |
+| 2026 | {{< meta facts.head_2026 >}} | {{< meta facts.head_vs_baseline_2026 >}}% | {{< meta facts.share_2026 >}}% |
+
+Fiscal year {{< meta facts.latest_year >}} had {{< meta facts.head_ratio >}} times as many unrepresented applications as the baseline: about {{< meta facts.head_monthly_latest >}} a month, up from {{< meta facts.head_monthly_baseline >}}.
+
+## The share of applications filed without an attorney
+
+A count can rise because more people are applying for trademarks at all. The share of applications with no attorney removes that. It fell to {{< meta facts.share_low_month_pct >}}% in its lowest month, in 2022, and was {{< meta facts.last_month_share >}}% in November 2026.
+
+```{ojs}
+//| echo: false
+// Drawn by shareChart(), defined in the "Code: creating the chart" box inside the toggle below.
+shareChart(width)
+```
+
+<details>
+<summary>[click to see details and code for the chart]</summary>
+
+::: {.callout-note .code-only collapse="true"}
+## Code: creating the chart
+
+```{ojs}
+//| code-fold: false
+
+shareChart = (width) => Plot.plot({
+  width,
+  height: 360,
+  x: {label: null},
+  y: {grid: true, zero: true, label: "↑ Share of U.S. applications with no attorney (%)"},
+  marks: [
+    Plot.rectX(baselineSpan, {x1: "x1", x2: "x2", fill: "currentColor", fillOpacity: 0.08}),
+    Plot.ruleY([0]),
+    ...eventMarks(),
+    Plot.line(monthly, {x: "month", y: "unrepresented_share_pct", stroke: accent, strokeWidth: 1.25, strokeOpacity: 0.6}),
+    Plot.line(monthly, {x: "month", y: "unrepresented_share_pct_trend", stroke: accent, strokeWidth: 3}),
+    Plot.tip(monthly, Plot.pointerX({
+      x: "month", y: "unrepresented_share_pct",
+      title: d => [
+        monthName(d.month),
+        `${d.unrepresented_share_pct.toFixed(1)}% with no attorney`,
+        `${num(d.unrepresented)} of ${num(d.unrepresented + d.represented)} applications`
+      ].join("\n")
+    }))
+  ]
+})
+```
+:::
+
+</details>
+
+## Two comparisons
+
+The next chart puts three series on one scale. Each is set to 100 at its own baseline average.
+
+- *Trademark applications filed through an attorney.* If something made everyone want more trademarks, such as a boom in new businesses, these would rise too. They did not: {{< meta facts.rep_latest >}} in fiscal year {{< meta facts.latest_year >}} against a baseline of {{< meta facts.rep_baseline >}} ({{< meta facts.rep_change_pct >}}%).
+- *Federal civil cases filed by pro se plaintiffs*, the headline series of the earlier article. It reached {{< meta facts.court_ratio >}} times its baseline in fiscal year {{< meta facts.latest_year >}}.
+
+```{ojs}
+//| echo: false
+// Drawn by comparisonChart(), defined in the "Code: creating the chart" box inside the toggle below.
+comparisonChart(width)
+```
+
+<details>
+<summary>[click to see details and code for the chart]</summary>
+
+::: {.callout-note .code-only collapse="true"}
+## Code: creating the chart
+
+```{ojs}
+//| code-fold: false
+
+indexColor = new Map([["unrepresented", accent], ["represented", ink], ["pro_se_civil", blue]])
+indexLabel = new Map([
+  ["unrepresented", "Trademarks,\nno attorney"], ["represented", "Trademarks,\nwith an attorney"],
+  ["pro_se_civil", "Civil cases,\npro se plaintiff"]
+])
+indexedEnd = [...indexColor.keys()].map(s => d3.greatest(annual.filter(d => d.series === s), d => d.fiscal_year))
+
+comparisonChart = (width) => Plot.plot({
+  width,
+  height: 420,
+  marginRight: 130,
+  x: {label: "Fiscal year", tickFormat: d => String(d)},
+  y: {grid: true, zero: true, label: "↑ Filings (baseline average = 100)"},
+  marks: [
+    Plot.ruleY([0]),
+    Plot.ruleY([100], {stroke: "currentColor", strokeOpacity: 0.5, strokeDasharray: "5,4"}),
+    // Fiscal year 2023 began two months before ChatGPT's release.
+    Plot.ruleX([2022.5], {stroke: "currentColor", strokeOpacity: 0.35, strokeDasharray: "2,3"}),
+    Plot.text([2022.5], {
+      x: d => d, frameAnchor: "top", dy: 4, dx: -4, textAnchor: "end", fontSize: 10,
+      text: () => "ChatGPT released", fill: "currentColor", fillOpacity: 0.7
+    }),
+    Plot.line(annual, {
+      x: "fiscal_year", y: "index", z: "series", stroke: d => indexColor.get(d.series),
+      strokeWidth: d => d.series === "unrepresented" ? 3 : 2
+    }),
+    Plot.text(indexedEnd, {
+      x: "fiscal_year", y: "index", text: d => indexLabel.get(d.series),
+      dx: 6, textAnchor: "start", fill: d => indexColor.get(d.series), fontWeight: 600, lineHeight: 1.1
+    }),
+    Plot.tip(annual, Plot.pointer({
+      x: "fiscal_year", y: "index", stroke: d => indexColor.get(d.series),
+      title: d => [`${d.label}, fiscal year ${d.fiscal_year}`, `${num(d.count)} filings`, `Index: ${d.index.toFixed(0)}`].join("\n")
+    }))
+  ]
+})
+```
+:::
+
+</details>
+
+The two unrepresented series end up in a similar place, but they did not move together. Pro se court filings began to rise in fiscal year 2023 and climbed every year. Unrepresented trademark applications were still below their baseline in 2024 and made most of their gain in fiscal year {{< meta facts.latest_year >}}.
+
+::: {.callout-important}
+## Issue: the USPTO changed its fees and its filing system on January 18, 2025
+
+On that date the USPTO replaced its two application forms with a single one, moved all new applications to a new online system called Trademark Center, and raised the base fee to \$350 per class, with surcharges for applications that describe their goods in free text instead of choosing from the USPTO's list. The rise in unrepresented filings gathers pace in the months after this change. A simpler form could, on its own, lead more people to file without help. The data cannot separate that from the effect of LLMs.
+:::
+
+# Who the new filers are
+
+## By kind of applicant
+
+An application records the applicant's legal form. Almost all of the increase comes from individuals and limited liability companies. Corporations filed no more unrepresented applications than before.
+
+```{ojs}
+//| echo: false
+// Drawn by kindTable(), defined in the "Code: creating the table" box inside the toggle below.
+kindTable()
+```
+
+<details>
+<summary>[click to see details and code for the table]</summary>
+
+::: {.callout-note .code-only collapse="true"}
+## Code: creating the table
+
+```{ojs}
+//| code-fold: false
+kindTable = () => Inputs.table(kinds, {
+  columns: ["label", "baseline", "latest", "ratio", "share_of_increase_pct"],
+  header: {
+    label: "Applicant", baseline: "Baseline average", latest: "Fiscal year 2026",
+    ratio: "Ratio", share_of_increase_pct: "% of increase"
+  },
+  sort: "share_of_increase_pct", reverse: true
+})
+```
+:::
+
+::: {.callout-note collapse="true"}
+## Code: comparing kinds of applicant
+
+```{.python include="scripts/analyze.py" snippet="kinds"}
+```
+:::
+
+</details>
+
+## By state
+
+In the figure below, each dot is a state or the District of Columbia. A dot on the lower line had as many unrepresented applications in fiscal year {{< meta facts.latest_year >}} as in its baseline; a dot on the upper line had twice as many. All {{< meta facts.states_total >}} are above the lower line, and the typical state is at {{< meta facts.state_median_ratio >}} times its baseline. The increase is not the work of one region or one filing operation at a single address.
+
+```{ojs}
+//| echo: false
+// Drawn by stateChart(), defined in the "Code: creating the chart" box inside the toggle below.
+stateChart(width)
+```
+
+<details>
+<summary>[click to see details and code for the chart]</summary>
+
+::: {.callout-note .code-only collapse="true"}
+## Code: creating the chart
+
+```{ojs}
+//| code-fold: false
+
+stateRange = [80, 40000]
+
+stateChart = (width) => Plot.plot({
+  width,
+  height: 460,
+  x: {type: "log", domain: stateRange, grid: true, label: "Baseline average, unrepresented applications per year →"},
+  y: {type: "log", domain: stateRange, grid: true, label: "↑ Fiscal year 2026"},
+  marks: [
+    Plot.line([[80, 80], [40000, 40000]], {x: d => d[0], y: d => d[1], stroke: "currentColor", strokeOpacity: 0.5}),
+    Plot.line([[80, 160], [20000, 40000]], {x: d => d[0], y: d => d[1], stroke: "currentColor", strokeOpacity: 0.5, strokeDasharray: "5,4"}),
+    Plot.text([[20000, 40000]], {x: d => d[0], y: d => d[1], text: () => "Twice the baseline", dx: -8, dy: 6, textAnchor: "end", fontSize: 10, fillOpacity: 0.7}),
+    Plot.text([[40000, 40000]], {x: d => d[0], y: d => d[1], text: () => "No change", dx: 2, dy: 22, textAnchor: "end", fontSize: 10, fillOpacity: 0.7}),
+    Plot.text(states, {x: "unrepresented_baseline", y: "unrepresented_latest", text: "state", fill: accent, fontSize: 10, fontWeight: 600}),
+    Plot.tip(states, Plot.pointer({
+      x: "unrepresented_baseline", y: "unrepresented_latest",
+      title: d => [
+        d.state,
+        `Baseline average: ${num(Math.round(d.unrepresented_baseline))} unrepresented applications a year`,
+        `Fiscal year 2026: ${num(d.unrepresented_latest)} (${d.ratio}× the baseline)`,
+        `With an attorney: ${d.represented_ratio}× the baseline`
+      ].join("\n")
+    }))
+  ]
+})
+```
+:::
+
+::: {.callout-note collapse="true"}
+## Code: comparing states and classes
+
+```{.python include="scripts/analyze.py" snippet="breakdowns"}
+```
+:::
+
+</details>
+
+::: {.callout-important}
+## Issue: a U.S. address is not proof of a U.S. applicant
+
+Wyoming is the outlier, at {{< meta facts.state_max_ratio >}} times its baseline. Wyoming is a common home for companies formed through registered-agent services, including by people who live abroad. An applicant who gives such an address appears here as a U.S. applicant and escapes the 2019 attorney rule. The USPTO has sanctioned filers for false addresses in the past. Wyoming is too small to drive the national total, but the same thing may be happening in other states at a scale I cannot see.
+:::
+
+## By class of goods or services
+
+Every application names at least one of 45 international classes. The table uses the first class listed on each application. Three classes account for {{< meta facts.class_top3_share >}}% of the increase: {{< meta facts.class_top3 >}}. These are the classes for online content, apps and software.
+
+```{ojs}
+//| echo: false
+// Drawn by classTable(), defined in the "Code: creating the table" box inside the toggle below.
+classTable()
+```
+
+<details>
+<summary>[click to see details and code for the table]</summary>
+
+::: {.callout-note .code-only collapse="true"}
+## Code: creating the table
+
+```{ojs}
+//| code-fold: false
+classTable = () => Inputs.table(classes, {
+  columns: ["label", "unrepresented_baseline", "unrepresented_latest", "ratio", "share_of_increase_pct", "represented_ratio"],
+  header: {
+    label: "Class", unrepresented_baseline: "Baseline average",
+    unrepresented_latest: "Fiscal year 2026", ratio: "Ratio", share_of_increase_pct: "% of increase",
+    represented_ratio: "Ratio, with an attorney"
+  },
+  format: {unrepresented_baseline: d => num(Math.round(d))},
+  layout: "auto",
+  rows: 12
+})
+```
+:::
+
+</details>
+
+# Are the applications any better or worse?
+
+An examiner reads every application. The first response is either an approval or an *office action*: a letter that refuses registration or requires a change. An office action is not the end, since the applicant can answer it, but an application that draws one was not ready as filed.
+
+The chart shows, for each quarter of filings, the share of examined applications whose first response was an office action.
+
+```{ojs}
+//| echo: false
+// Drawn by outcomeChart(), defined in the "Code: creating the chart" box inside the toggle below.
+outcomeChart(width)
+```
+
+<details>
+<summary>[click to see details and code for the chart]</summary>
+
+::: {.callout-note .code-only collapse="true"}
+## Code: creating the chart
+
+```{ojs}
+//| code-fold: false
+
+examined = outcomes.filter(d => d.office_action_pct !== null)
+outcomeColor = new Map([["unrepresented", accent], ["represented", ink]])
+outcomeLabel = new Map([["unrepresented", "No attorney"], ["represented", "With an attorney"]])
+outcomeEnd = [...outcomeColor.keys()].map(g => d3.greatest(examined.filter(d => d.group === g), d => d.filing_quarter))
+
+outcomeChart = (width) => Plot.plot({
+  width,
+  height: 400,
+  marginRight: 110,
+  x: {label: "Quarter the application was filed in"},
+  y: {grid: true, domain: [0, 100], label: "↑ First response was an office action (% of examined applications)"},
+  marks: [
+    Plot.ruleY([0]),
+    ...eventMarks(),
+    Plot.line(examined, {x: "filing_quarter", y: "office_action_pct", z: "group", stroke: d => outcomeColor.get(d.group), strokeWidth: 2.5}),
+    Plot.text(outcomeEnd, {
+      x: "filing_quarter", y: "office_action_pct", text: d => outcomeLabel.get(d.group),
+      dx: 6, textAnchor: "start", fill: d => outcomeColor.get(d.group), fontWeight: 600
+    }),
+    Plot.tip(examined, Plot.pointer({
+      x: "filing_quarter", y: "office_action_pct", stroke: d => outcomeColor.get(d.group),
+      title: d => [
+        `${outcomeLabel.get(d.group)}, filed ${quarterName(d.filing_quarter)}`,
+        `${d.office_action_pct}% drew an office action first`,
+        `${num(d.applications)} applications, ${d.examined_pct}% examined`,
+        `Median wait for the first response: ${d.median_days_to_first_action} days`
+      ].join("\n")
+    }))
+  ]
+})
+```
+:::
+
+::: {.callout-warning}
+## Data Processing Decision: where the outcome series stop
+
+The first response arrives four to ten months after filing, so the chart stops at applications filed in January to March 2026. Registration takes longer. The 24-month figures in the table below stop at applications filed by September 2024, the last quarter for which two full years have passed.
+:::
+
+::: {.callout-note collapse="true"}
+## Code: finding the examiner's first decision
+
+```{.python include="scripts/fetch_data.py" snippet="events"}
+```
+:::
+
+::: {.callout-note collapse="true"}
+## Code: outcomes by filing quarter
+
+```{.python include="scripts/fetch_data.py" snippet="outcomes"}
+```
+:::
+
+::: {.callout-note collapse="true"}
+## Code: outcome rates and their cut-offs
+
+```{.python include="scripts/analyze.py" snippet="outcomes"}
+```
+:::
+
+</details>
+
+Unrepresented applications have always drawn more office actions than represented ones. The rate for unrepresented applications climbed from {{< meta facts.oa_u_baseline >}}% in the baseline years to {{< meta facts.oa_u_2024 >}}% for applications filed in fiscal year 2024. For the most recent four quarters of filings it is {{< meta facts.oa_u_recent >}}%. Over the same period the rate for represented applications went from {{< meta facts.oa_r_baseline >}}% to {{< meta facts.oa_r_2024 >}}% to {{< meta facts.oa_r_recent >}}%.
+
+So the applications filed during the rise are not worse on this measure. They draw office actions slightly less often than those filed just before it, and about as often as in the baseline years. Two things limit what this says. The rate fell for represented applications too, which points to something that affected everyone, most likely the 2025 surcharge that pushes applicants to pick their goods from the USPTO's list. And the first response is an early signal, not the final result.
+
+The final result is known only for older filings:
+
+| Applications filed in | No attorney: registered within 24 months | No attorney: abandoned within 24 months | With an attorney: registered within 24 months | With an attorney: abandoned within 24 months |
+|---|---|---|---|---|
+| Baseline years, {{< meta facts.baseline_first >}}–{{< meta facts.baseline_last >}} | {{< meta facts.reg_u_baseline >}}% | {{< meta facts.abn_u_baseline >}}% | {{< meta facts.reg_r_baseline >}}% | {{< meta facts.abn_r_baseline >}}% |
+| Fiscal year 2024 | {{< meta facts.reg_u_2024 >}}% | {{< meta facts.abn_u_2024 >}}% | {{< meta facts.reg_r_2024 >}}% | {{< meta facts.abn_r_2024 >}}% |
+
+More than half of unrepresented applications are abandoned within two years, about twice the rate for represented ones. Whether the applications filed in 2025 and 2026 do any better will not be known until 2027 and 2028.
+
+# Conclusion
+
+The descriptive analyses presented here cannot definitively prove that LLMs caused the increase in unrepresented trademark applications. Nothing in an application says how it was written, or by whom: the data cannot distinguish an individual who used an LLM to draft an application from a filing service that used one to serve more customers. The USPTO also changed its form, its filing system and its fees while the increase was under way.
+
+What the data do show is a clear shift. U.S. applicants filed {{< meta facts.head_ratio >}} times as many applications without an attorney in fiscal year {{< meta facts.latest_year >}} as in the baseline years, and the unrepresented share went from {{< meta facts.share_baseline >}}% to {{< meta facts.share_latest >}}%. Applications filed through attorneys did not change. The increase comes from individuals and small companies in every state, and so far the examiner's first response to these applications is no worse than before.
+
+Set beside the courts, the picture is mixed. In both places, more legal work is being done without a lawyer. But pro se lawsuits began to rise within months of ChatGPT's release, and unrepresented trademark applications did not rise until about two years later. That gap needs an explanation before the two can be read as one story.
+
+Three questions are left open. The first is how the rebuilt data compare with the USPTO's own research dataset. The second is how much of the increase is filed through online services; that would need information from outside these records. The third is the final outcome of the 2025 and 2026 applications.
+
+# References
+
+Graham, S. J. H., Marco, A. C., & Miller, R. (2013). The USPTO Trademark Case Files Dataset: Descriptions, Lessons, and Insights. *Journal of Economics & Management Strategy*, 22(4), 669–705. <https://doi.org/10.1111/jems.12035>.
+
+illeatmyhat. *USPTO Trademark Case Files: analysis-ready Parquet*, revision `8ebca96`, built December 2, 2026 from USPTO Open Data Portal products TRTYRAP and TRTDXFAP. Retrieved December 20, 2026 from <https://huggingface.co/datasets/illeatmyhat/uspto-trademarks>.
+
+Ravn, M. O., & Uhlig, H. (2002). On Adjusting the Hodrick-Prescott Filter for the Frequency of Observations. *Review of Economics and Statistics*, 84(2), 371–376.
+
+U.S. Patent and Trademark Office (2019). Requirement of U.S. Licensed Attorney for Foreign Trademark Applicants and Registrants. *Federal Register*, 84 FR 31498. Effective August 3, 2019.
+
+U.S. Patent and Trademark Office (2024). Setting and Adjusting Trademark Fees During Fiscal Year 2025. *Federal Register*, November 18, 2024. Effective January 18, 2025. <https://www.federalregister.gov/documents/2024/11/18/2024-26644/setting-and-adjusting-trademark-fees-during-fiscal-year-2025>.

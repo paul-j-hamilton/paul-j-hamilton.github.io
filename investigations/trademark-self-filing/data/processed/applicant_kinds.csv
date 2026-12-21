@@ -1,0 +1,5 @@
+kind,label,baseline,latest,change,ratio,share_of_increase_pct
+individual,Individual,43757,82886,39129,1.89,55.4
+llc,Limited liability company,44827,77707,32880,1.73,46.6
+corporation,Corporation,22912,22581,-331,0.99,-0.5
+other,"Other (partnerships, trusts, associations, ...)",5435,4386,-1049,0.81,-1.5
