@@ -1,0 +1,38 @@
+{
+  "retrieved_at_utc": "2026-12-20T23:37:58+00:00",
+  "source": {
+    "source_url": "https://www.fjc.gov/sites/default/files/idb/textfiles/cv88on_0.zip",
+    "sha256": "ff1b429a6e7ed1d3bae15e917debff529c6ab1a41fe2b7149286cbc938dd4e33",
+    "bytes": 332825766,
+    "last_modified": "Tue, 24 Nov 2026 13:05:21 GMT"
+  },
+  "window": {
+    "first_filing_month": "2004-10",
+    "last_filing_month": "2026-09"
+  },
+  "source_records": {
+    "records_kept": 6596786,
+    "records_malformed": 638,
+    "records_read": 11071506
+  },
+  "files": [
+    {
+      "path": "idb-civil-filings-by-month.csv",
+      "sha256": "0c407c350225289c2853304aec078652374f687bc1239f84d8968cc2ceed1a28",
+      "bytes": 4695104,
+      "rows": 231272
+    },
+    {
+      "path": "idb-civil-filings-by-district.csv",
+      "sha256": "a722d12ee480b55e4c19a160ea32e8379815bc107b27c43711aef4737d8e4bdd",
+      "bytes": 4094596,
+      "rows": 224618
+    },
+    {
+      "path": "idb-civil-codebook.pdf",
+      "source_url": "https://www.fjc.gov/sites/default/files/idb/codebooks/Civil%20Codebook%201988%20Forward%2010252023.pdf",
+      "sha256": "57c1ab722420e3e680fabf02865fca3d49b3939261f380c04ba7873979c81adf",
+      "bytes": 172315
+    }
+  ]
+}

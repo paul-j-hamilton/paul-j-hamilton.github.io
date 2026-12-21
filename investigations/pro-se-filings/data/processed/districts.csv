@@ -1,0 +1,95 @@
+district_code,district,pro_se_baseline,pro_se_latest,change,ratio
+73,California Central,785.8,1871,1085.2,2.38
+3E,Georgia Northern,481.0,1389,908.0,2.89
+90,District of Columbia,496.8,1330,833.2,2.68
+3A,Florida Middle,533.4,1355,821.6,2.54
+52,Illinois Northern,548.8,1276,727.2,2.33
+41,Texas Southern,302.4,1008,705.6,3.33
+3C,Florida Southern,466.0,1106,640.0,2.37
+12,New Jersey,447.2,1016,568.8,2.27
+71,California Northern,390.4,941,550.6,2.41
+01,Massachusetts,245.0,780,535.0,3.18
+39,Texas Northern,403.2,917,513.8,2.27
+08,New York Southern,926.8,1438,511.2,1.55
+45,Michigan Eastern,271.6,781,509.4,2.88
+42,Texas Western,251.0,735,484.0,2.93
+22,Virginia Eastern,382.6,847,464.4,2.21
+16,Maryland,393.6,810,416.4,2.06
+13,Pennsylvania Eastern,367.4,765,397.6,2.08
+81,Washington Western,245.2,611,365.8,2.49
+82,Colorado,349.6,685,335.4,1.96
+78,Nevada,362.6,668,305.4,1.84
+72,California Eastern,331.6,628,296.4,1.89
+70,Arizona,256.0,537,281.0,2.1
+40,Texas Eastern,162.4,440,277.6,2.71
+50,Tennessee Middle,113.6,368,254.4,3.24
+19,North Carolina Western,141.0,393,252.0,2.79
+07,New York Eastern,484.8,736,251.2,1.52
+17,North Carolina Eastern,141.0,381,240.0,2.7
+64,Minnesota,172.0,410,238.0,2.38
+48,Ohio Southern,162.2,386,223.8,2.38
+66,Missouri Western,117.8,337,219.2,2.86
+20,South Carolina,186.0,401,215.0,2.16
+14,Pennsylvania Middle,188.0,397,209.0,2.11
+15,Pennsylvania Western,150.0,349,199.0,2.33
+65,Missouri Eastern,122.0,319,197.0,2.61
+26,Alabama Northern,161.2,355,193.8,2.2
+79,Oregon,175.0,367,192.0,2.1
+60,Arkansas Eastern,106.4,293,186.6,2.75
+46,Michigan Western,110.6,288,177.4,2.6
+06,New York Northern,187.6,362,174.4,1.93
+18,North Carolina Middle,79.6,251,171.4,3.15
+83,Kansas,97.2,257,159.8,2.64
+05,Connecticut,235.6,390,154.4,1.66
+74,California Southern,222.6,376,153.4,1.69
+51,Tennessee Western,105.6,258,152.4,2.44
+55,Indiana Northern,127.8,274,146.2,2.14
+27,Alabama Middle,69.6,214,144.4,3.07
+87,Oklahoma Western,65.4,208,142.6,3.18
+88,Utah,92.2,232,139.8,2.52
+56,Indiana Southern,231.6,363,131.4,1.57
+47,Ohio Northern,174.0,304,130.0,1.75
+3G,Georgia Middle,99.0,224,125.0,2.26
+57,Wisconsin Eastern,170.6,292,121.4,1.71
+29,Florida Northern,139.6,259,119.4,1.86
+3J,Georgia Southern,89.8,209,119.2,2.33
+11,Delaware,104.6,219,114.4,2.09
+23,Virginia Western,69.0,182,113.0,2.64
+58,Wisconsin Western,73.6,184,110.4,2.5
+49,Tennessee Eastern,97.0,201,104.0,2.07
+02,New Hampshire,54.6,157,102.4,2.88
+53,Illinois Central,101.0,203,102.0,2.01
+43,Kentucky Eastern,51.4,147,95.6,2.86
+44,Kentucky Western,85.2,177,91.8,2.08
+7-,Alaska,75.6,165,89.4,2.18
+75,Hawaii,94.0,182,88.0,1.94
+85,Oklahoma Northern,39.8,125,85.2,3.14
+80,Washington Eastern,37.4,117,79.6,3.13
+61,Arkansas Western,33.8,113,79.2,3.34
+37,Mississippi Northern,44.4,120,75.6,2.7
+67,Nebraska,73.6,145,71.4,1.97
+68,North Dakota,28.2,97,68.8,3.44
+10,Vermont,33.4,100,66.6,2.99
+38,Mississippi Southern,105.6,164,58.4,1.55
+76,Idaho,47.4,105,57.6,2.22
+25,West Virginia Southern,32.4,83,50.6,2.56
+54,Illinois Southern,53.6,104,50.4,1.94
+84,New Mexico,85.2,132,46.8,1.55
+28,Alabama Southern,47.6,94,46.4,1.97
+77,Montana,41.8,88,46.2,2.11
+03,Rhode Island,61.0,107,46.0,1.75
+3N,Louisiana Middle,45.2,90,44.8,1.99
+09,New York Western,126.2,169,42.8,1.34
+62,Iowa Northern,24.6,66,41.4,2.68
+69,South Dakota,42.4,82,39.6,1.93
+63,Iowa Southern,40.4,77,36.6,1.91
+00,Maine,41.0,76,35.0,1.85
+04,Puerto Rico,36.6,70,33.4,1.91
+89,Wyoming,24.6,58,33.4,2.36
+3L,Louisiana Eastern,167.6,198,30.4,1.18
+24,West Virginia Northern,39.4,63,23.6,1.6
+86,Oklahoma Eastern,23.4,40,16.6,1.71
+93,Guam,9.4,18,8.6,1.91
+91,Virgin Islands,23.6,22,-1.6,0.93
+94,Northern Mariana Islands,7.8,4,-3.8,0.51
+36,Louisiana Western,244.2,165,-79.2,0.68

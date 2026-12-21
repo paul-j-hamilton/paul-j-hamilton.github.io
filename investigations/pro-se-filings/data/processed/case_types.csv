@@ -1,0 +1,99 @@
+nos,case_type,pro_se_baseline,pro_se_latest,change,ratio,share_of_increase_pct,all_cases_baseline,all_cases_latest,pro_se_share_baseline_pct,pro_se_share_latest_pct,rank,in_chart
+440,Other civil rights,6435.0,14284,7849.0,2.22,38.6,12070.4,20361,53.3,70.2,1,true
+442,Civil rights: employment,1651.8,4190,2538.2,2.54,12.5,8378.6,12275,19.7,34.1,2,true
+480,Consumer credit,432.6,2476,2043.4,5.72,10.1,8451.2,11097,5.1,22.3,3,true
+465,Other immigration actions,157.2,1823,1665.8,11.6,8.2,3294.8,10024,4.8,18.2,4,true
+890,Other statutory actions,910.6,2013,1102.4,2.21,5.4,5689.2,5819,16.0,34.6,5,true
+445,Americans with Disabilities Act: employment,314.2,1014,699.8,3.23,3.4,2044.2,3751,15.4,27.0,6,true
+190,Other contract,518.8,941,422.2,1.81,2.1,6874.2,8601,7.5,10.9,7,true
+470,Civil RICO,156.2,554,397.8,3.55,2.0,779.2,1078,20.0,51.4,8,true
+422,Bankruptcy appeals,559.2,929,369.8,1.66,1.8,1681.4,1728,33.3,53.8,9,true
+360,Other personal injury,556.4,869,312.6,1.56,1.5,3446.8,5708,16.1,15.2,10,true
+899,Administrative Procedure Act review,102.8,412,309.2,4.01,1.5,878.4,1889,11.7,21.8,11,true
+446,Americans with Disabilities Act: other,370.6,657,286.4,1.77,1.4,10795.8,9917,3.4,6.6,12,true
+443,Civil rights: accommodations,152.0,408,256.0,2.68,1.3,745.0,1043,20.4,39.1,13,false
+370,Other fraud,306.0,518,212.0,1.69,1.0,1580.4,2032,19.4,25.5,14,false
+485,Telephone Consumer Protection Act,69.0,278,209.0,4.03,1.0,522.4,2555,13.2,10.9,15,false
+820,Copyright,90.8,293,202.2,3.23,1.0,4512.6,7558,2.0,3.9,16,false
+895,Freedom of Information Act,86.8,235,148.2,2.71,0.7,758.6,1095,11.4,21.5,17,false
+320,"Assault, libel and slander",188.8,306,117.2,1.62,0.6,420.0,558,45.0,54.8,18,false
+791,ERISA,42.4,150,107.6,3.54,0.5,4789.2,4282,0.9,3.5,19,false
+462,Naturalization,26.0,111,85.0,4.27,0.4,350.8,575,7.4,19.3,20,false
+720,Labor Management Relations Act,19.0,89,70.0,,0.3,372.0,368,5.1,24.2,21,false
+448,Education,74.6,143,68.4,1.92,0.3,676.2,963,11.0,14.8,22,false
+790,Other labor litigation,50.4,117,66.6,2.32,0.3,668.8,701,7.5,16.7,23,false
+751,Family and Medical Leave Act,27.6,94,66.4,3.41,0.3,862.8,897,3.2,10.5,24,false
+365,Personal injury: product liability,87.8,153,65.2,1.74,0.3,2339.6,2581,3.8,5.9,25,false
+840,Trademark,49.6,110,60.4,2.22,0.3,2955.4,4412,1.7,2.5,26,false
+380,Other personal property damage,95.8,155,59.2,1.62,0.3,758.8,1250,12.6,12.4,27,false
+710,Fair Labor Standards Act,151.4,210,58.6,1.39,0.3,5974.6,11135,2.5,1.9,28,false
+371,Truth in Lending,50.6,105,54.4,2.08,0.3,135.6,210,37.3,50.0,29,false
+290,Other real property,183.4,236,52.6,1.29,0.3,588.8,636,31.1,37.1,30,false
+430,Banks and banking,42.2,88,45.8,2.09,0.2,104.0,147,40.6,59.9,31,false
+230,"Rent, lease, ejectment",59.8,102,42.2,1.71,0.2,169.2,192,35.3,53.1,32,false
+375,False Claims Act,46.6,85,38.4,1.82,0.2,321.6,513,14.5,16.6,33,false
+896,Arbitration,42.6,79,36.4,1.85,0.2,734.4,1027,5.8,7.7,34,false
+376,Qui tam False Claims Act,70.0,104,34.0,1.49,0.2,497.8,1532,14.1,6.8,35,false
+362,Medical malpractice,168.0,201,33.0,1.2,0.2,776.2,648,21.6,31.0,36,false
+410,Antitrust,28.4,61,32.6,2.15,0.2,354.4,429,8.0,14.2,37,false
+423,Bankruptcy withdrawal,21.8,49,27.2,2.25,0.1,215.0,167,10.1,29.3,38,false
+880,Defend Trade Secrets Act,10.8,38,27.2,,0.1,236.0,828,4.6,4.6,39,false
+140,Negotiable instruments,25.6,48,22.4,1.88,0.1,285.8,327,9.0,14.7,40,false
+870,Tax suits,65.8,86,20.2,1.31,0.1,538.0,447,12.2,19.2,41,false
+850,"Securities, commodities, exchange",51.0,69,18.0,1.35,0.1,1772.0,962,2.9,7.2,42,false
+240,Torts to land,30.2,48,17.8,1.59,0.1,141.6,180,21.3,26.7,43,false
+441,Civil rights: voting,34.4,52,17.6,1.51,0.1,140.4,136,24.5,38.2,44,false
+340,Marine personal injury,14.8,31,16.2,,0.1,1027.4,1140,1.4,2.7,45,false
+865,Social Security: retirement (RSI),16.2,31,14.8,,0.1,783.8,678,2.1,4.6,46,false
+150,Overpayments and enforcement of judgments,21.0,35,14.0,1.67,0.1,314.8,349,6.7,10.0,47,false
+330,Federal Employers' Liability,17.2,28,10.8,,0.1,349.6,229,4.9,12.2,48,false
+861,Social Security: HIA,11.6,21,9.4,,0.0,81.2,113,14.3,18.6,49,false
+830,Patent,49.8,59,9.2,1.18,0.0,3282.4,3581,1.5,1.6,50,false
+385,Property damage: product liability,11.0,20,9.0,,0.0,227.8,180,4.8,11.1,51,false
+864,Social Security: SSI,514.0,523,9.0,1.02,0.0,7272.8,8402,7.1,6.2,52,false
+195,Contract product liability,10.4,18,7.6,,0.0,159.4,152,6.5,11.8,53,false
+245,Real property product liability,11.6,19,7.4,,0.0,207.0,121,5.6,15.7,54,false
+450,Interstate commerce,10.6,18,7.4,,0.0,89.8,96,11.8,18.8,55,false
+120,Marine contract,9.8,17,7.2,,0.0,622.8,491,1.6,3.5,56,false
+310,Airplane personal injury,6.4,13,6.6,,0.0,103.2,220,6.2,5.9,57,false
+740,Railway Labor Act,3.8,9,5.2,,0.0,43.2,38,8.8,23.7,58,false
+490,Cable / satellite TV,3.0,7,4.0,,0.0,373.6,251,0.8,2.8,59,false
+220,Foreclosure,216.2,220,3.8,1.02,0.0,1146.0,1128,18.9,19.5,60,false
+196,Franchise,2.4,6,3.6,,0.0,199.0,265,1.2,2.3,61,false
+151,Overpayments under the Medicare Act,7.6,9,1.4,,0.0,128.8,139,5.9,6.5,62,false
+891,Agricultural acts,2.6,4,1.4,,0.0,163.6,190,1.6,2.1,63,false
+130,Miller Act,2.4,3,0.6,,0.0,208.2,160,1.2,1.9,64,false
+345,Marine product liability,0.4,1,0.6,,0.0,8.0,7,5.0,14.3,65,false
+153,Recovery of overpayments of veterans' benefits,1.6,2,0.4,,0.0,2.4,4,66.7,50.0,66,false
+862,Social Security: black lung,0.6,1,0.4,,0.0,4.4,3,13.6,33.3,67,false
+835,Patent: abbreviated new drug application,0.8,1,0.2,,0.0,277.6,282,0.3,0.4,68,false
+210,Land condemnation,8.0,8,0.0,,0.0,312.2,234,2.6,3.4,69,false
+444,Code 444 (not in the current codebook),0.0,0,0.0,,0.0,0.0,0,,,70,false
+610,Code 610 (not in the current codebook),0.0,0,0.0,,0.0,0.0,0,,,71,false
+620,Code 620 (not in the current codebook),0.0,0,0.0,,0.0,0.0,0,,,72,false
+630,Code 630 (not in the current codebook),0.0,0,0.0,,0.0,0.0,0,,,73,false
+650,Code 650 (not in the current codebook),0.0,0,0.0,,0.0,0.0,0,,,74,false
+660,Code 660 (not in the current codebook),0.0,0,0.0,,0.0,0.0,0,,,75,false
+730,Code 730 (not in the current codebook),0.0,0,0.0,,0.0,0.0,0,,,76,false
+810,Code 810 (not in the current codebook),0.0,0,0.0,,0.0,0.0,0,,,77,false
+875,Code 875 (not in the current codebook),0.0,0,0.0,,0.0,0.0,0,,,78,false
+892,Code 892 (not in the current codebook),0.0,0,0.0,,0.0,0.0,0,,,79,false
+894,Code 894 (not in the current codebook),0.0,0,0.0,,0.0,0.0,0,,,80,false
+900,Code 900 (not in the current codebook),0.0,0,0.0,,0.0,0.0,0,,,81,false
+990,Code 990 (not in the current codebook),0.0,0,0.0,,0.0,0.0,0,,,82,false
+400,State reapportionment,3.4,3,-0.4,,-0.0,5.2,5,65.4,60.0,83,false
+160,Stockholders' suits,10.8,10,-0.8,,-0.0,245.4,307,4.4,3.3,84,false
+368,Asbestos personal injury,3.0,2,-1.0,,-0.0,48.4,20,6.2,10.0,85,false
+152,Recovery of defaulted student loans,6.4,5,-1.4,,-0.0,150.8,16,4.2,31.2,86,false
+315,Airplane product liability,2.4,1,-1.4,,-0.0,56.8,9,4.2,11.1,87,false
+871,IRS third-party suits,6.6,5,-1.6,,-0.0,33.8,22,19.5,22.7,88,false
+460,Deportation,4.8,2,-2.8,,-0.0,11.4,34,42.1,5.9,89,false
+625,Drug-related seizure of property,7.2,2,-5.2,,-0.0,543.6,196,1.3,1.0,90,false
+950,Constitutionality of state statutes,105.8,99,-6.8,0.94,-0.0,304.0,410,34.8,24.1,91,false
+350,Motor vehicle personal injury,75.6,68,-7.6,0.9,-0.0,2315.2,2753,3.3,2.5,92,false
+355,Motor vehicle product liability,28.6,21,-7.6,0.73,-0.0,169.0,102,16.9,20.6,93,false
+367,Health care / pharmaceutical,61.2,51,-10.2,0.83,-0.1,2137.0,387,2.9,13.2,94,false
+690,Other forfeiture and penalty,24.6,14,-10.6,0.57,-0.1,504.0,488,4.9,2.9,95,false
+863,Social Security: disability (DIWC/DIWW),371.4,330,-41.4,0.89,-0.2,9222.2,11029,4.0,3.0,96,false
+893,Environmental matters,64.2,13,-51.2,0.2,-0.3,715.8,409,9.0,3.2,97,false
+110,Insurance,243.0,183,-60.0,0.75,-0.3,6562.4,5166,3.7,3.5,98,false

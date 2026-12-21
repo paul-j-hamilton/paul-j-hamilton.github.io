@@ -1,0 +1,27 @@
+- id: fjc-idb-civil
+  publisher: Federal Judicial Center
+  title: "Integrated Database (IDB): civil cases filed, terminated, and pending from SY 1988 to present"
+  file: "Civil Cases Cumulative File, tab-delimited text (cv88on_0.zip)"
+  original_url: "https://www.fjc.gov/sites/default/files/idb/textfiles/cv88on_0.zip"
+  landing_url: "https://www.fjc.gov/research/idb/civil-cases-filed-terminated-and-pending-sy-1988-present"
+  retrieved_at: "2026-12-20"
+  source_sha256: "ff1b429a6e7ed1d3bae15e917debff529c6ab1a41fe2b7149286cbc938dd4e33"
+  geographic_scope: "All 94 U.S. district courts"
+  temporal_scope: "Cases terminated in statistical year 1988 through fiscal year 2026, and cases pending on September 30, 2026. The article uses cases filed October 2004 - September 2026."
+  format: "Tab-delimited text, one row per case (about 11.1 million rows, 2 GB)"
+  fields_used:
+    DISTRICT: District court
+    ORIGIN: "How the case reached the court (1 = original proceeding)"
+    FILEDATE: Filing date
+    JURIS: Basis of jurisdiction
+    NOS: Nature of suit
+    PROSE: "Whether a plaintiff, a defendant or both are self-represented"
+  notes: "The source file is too large to commit. scripts/fetch_data.py streams it once and commits two tables of counts under data/raw, with the source file's checksum in data/raw/manifest.json. No case-level record or party name is read or stored. The FJC replaces the file every quarter, so a later download will differ."
+
+- id: fjc-idb-civil-codebook
+  publisher: Federal Judicial Center
+  title: "Integrated Data Base civil documentation: field descriptions (Civil Codebook 1988 Forward)"
+  original_url: "https://www.fjc.gov/sites/default/files/idb/codebooks/Civil%20Codebook%201988%20Forward%2010252023.pdf"
+  retrieved_at: "2026-12-20"
+  format: PDF
+  notes: "Committed as data/raw/idb-civil-codebook.pdf. Source of every code definition and label used in the article."

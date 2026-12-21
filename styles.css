@@ -696,3 +696,9 @@ main form[class*="oi-"] input {
   letter-spacing: 0.06em;
   text-transform: uppercase;
 }
+
+/* A code cell whose result is shown elsewhere on the page: keep its code, hide its own output. */
+.code-only .cell-output,
+.code-only .cell-output-display {
+  display: none;
+}
