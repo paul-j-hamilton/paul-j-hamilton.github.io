@@ -1,0 +1,176 @@
+year,sector,label,pct,jobs
+1990,academe,Academe,51.5,7848
+1990,industry,Industry or business,21.9,3337
+1990,government,Government,8.8,1341
+1990,nonprofit,Nonprofit,6.7,1021
+1990,other,Other or unknown,11.1,1692
+1991,academe,Academe,52.1,8057
+1991,industry,Industry or business,21.1,3263
+1991,government,Government,8.6,1330
+1991,nonprofit,Nonprofit,6.7,1036
+1991,other,Other or unknown,11.4,1763
+1992,academe,Academe,51.7,8082
+1992,industry,Industry or business,20.9,3267
+1992,government,Government,8.9,1391
+1992,nonprofit,Nonprofit,6.8,1063
+1992,other,Other or unknown,11.8,1845
+1993,academe,Academe,51.7,7770
+1993,industry,Industry or business,20.3,3051
+1993,government,Government,9.1,1368
+1993,nonprofit,Nonprofit,6.0,902
+1993,other,Other or unknown,12.9,1939
+1994,academe,Academe,51.2,7752
+1994,industry,Industry or business,21.1,3195
+1994,government,Government,8.6,1302
+1994,nonprofit,Nonprofit,6.5,984
+1994,other,Other or unknown,12.5,1893
+1995,academe,Academe,52.4,8019
+1995,industry,Industry or business,21.7,3321
+1995,government,Government,8.1,1240
+1995,nonprofit,Nonprofit,6.3,964
+1995,other,Other or unknown,11.4,1745
+1996,academe,Academe,48.8,7941
+1996,industry,Industry or business,25.9,4215
+1996,government,Government,7.9,1286
+1996,nonprofit,Nonprofit,6.1,993
+1996,other,Other or unknown,11.2,1823
+1997,academe,Academe,45.8,7358
+1997,industry,Industry or business,26.7,4289
+1997,government,Government,7.3,1173
+1997,nonprofit,Nonprofit,5.6,900
+1997,other,Other or unknown,14.5,2329
+1998,academe,Academe,45.7,7588
+1998,industry,Industry or business,28.7,4765
+1998,government,Government,7.1,1179
+1998,nonprofit,Nonprofit,5.3,880
+1998,other,Other or unknown,13.1,2175
+1999,academe,Academe,48.8,7938
+1999,industry,Industry or business,27.5,4473
+1999,government,Government,7.5,1220
+1999,nonprofit,Nonprofit,5.4,878
+1999,other,Other or unknown,10.8,1757
+2000,academe,Academe,48.6,8383
+2000,industry,Industry or business,26.0,4484
+2000,government,Government,7.4,1276
+2000,nonprofit,Nonprofit,5.9,1018
+2000,other,Other or unknown,12.0,2070
+2001,academe,Academe,48.4,8375
+2001,industry,Industry or business,29.4,5087
+2001,government,Government,6.5,1125
+2001,nonprofit,Nonprofit,5.3,917
+2001,other,Other or unknown,10.4,1800
+2002,academe,Academe,52.3,8518
+2002,industry,Industry or business,24.0,3909
+2002,government,Government,7.3,1189
+2002,nonprofit,Nonprofit,5.7,928
+2002,other,Other or unknown,10.6,1726
+2003,academe,Academe,54.4,8506
+2003,industry,Industry or business,20.8,3252
+2003,government,Government,7.5,1173
+2003,nonprofit,Nonprofit,6.0,938
+2003,other,Other or unknown,11.4,1783
+2004,academe,Academe,56.1,8342
+2004,industry,Industry or business,18.9,2810
+2004,government,Government,7.4,1100
+2004,nonprofit,Nonprofit,5.7,848
+2004,other,Other or unknown,11.9,1770
+2005,academe,Academe,54.3,8502
+2005,industry,Industry or business,22.8,3570
+2005,government,Government,6.9,1080
+2005,nonprofit,Nonprofit,5.3,830
+2005,other,Other or unknown,10.7,1675
+2006,academe,Academe,51.1,9035
+2006,industry,Industry or business,25.0,4420
+2006,government,Government,6.0,1061
+2006,nonprofit,Nonprofit,4.5,796
+2006,other,Other or unknown,13.4,2369
+2007,academe,Academe,51.1,8682
+2007,industry,Industry or business,27.1,4604
+2007,government,Government,6.0,1019
+2007,nonprofit,Nonprofit,4.4,748
+2007,other,Other or unknown,11.4,1937
+2008,academe,Academe,51.1,8827
+2008,industry,Industry or business,27.0,4664
+2008,government,Government,6.2,1071
+2008,nonprofit,Nonprofit,4.7,812
+2008,other,Other or unknown,11.0,1900
+2009,academe,Academe,51.8,8899
+2009,industry,Industry or business,25.7,4415
+2009,government,Government,6.7,1151
+2009,nonprofit,Nonprofit,4.7,807
+2009,other,Other or unknown,11.1,1907
+2010,academe,Academe,52.6,7735
+2010,industry,Industry or business,23.3,3426
+2010,government,Government,8.9,1309
+2010,nonprofit,Nonprofit,5.2,765
+2010,other,Other or unknown,10.0,1471
+2011,academe,Academe,51.8,7339
+2011,industry,Industry or business,26.9,3811
+2011,government,Government,8.0,1133
+2011,nonprofit,Nonprofit,5.7,808
+2011,other,Other or unknown,7.7,1091
+2012,academe,Academe,50.5,7765
+2012,industry,Industry or business,29.1,4474
+2012,government,Government,7.3,1122
+2012,nonprofit,Nonprofit,5.6,861
+2012,other,Other or unknown,7.5,1153
+2013,academe,Academe,50.2,7547
+2013,industry,Industry or business,30.1,4525
+2013,government,Government,7.5,1127
+2013,nonprofit,Nonprofit,5.6,842
+2013,other,Other or unknown,6.6,992
+2014,academe,Academe,49.2,7283
+2014,industry,Industry or business,32.2,4766
+2014,government,Government,7.3,1081
+2014,nonprofit,Nonprofit,5.4,799
+2014,other,Other or unknown,5.9,873
+2015,academe,Academe,48.5,7356
+2015,industry,Industry or business,32.4,4914
+2015,government,Government,7.1,1077
+2015,nonprofit,Nonprofit,6.1,925
+2015,other,Other or unknown,5.8,880
+2016,academe,Academe,44.6,7271
+2016,industry,Industry or business,34.6,5641
+2016,government,Government,7.3,1190
+2016,nonprofit,Nonprofit,5.7,929
+2016,other,Other or unknown,7.8,1272
+2017,academe,Academe,46.5,8255
+2017,industry,Industry or business,34.7,6160
+2017,government,Government,7.2,1278
+2017,nonprofit,Nonprofit,6.3,1118
+2017,other,Other or unknown,5.4,959
+2018,academe,Academe,43.2,8168
+2018,industry,Industry or business,36.8,6958
+2018,government,Government,6.8,1286
+2018,nonprofit,Nonprofit,6.4,1210
+2018,other,Other or unknown,6.8,1286
+2019,academe,Academe,41.3,8018
+2019,industry,Industry or business,38.5,7474
+2019,government,Government,7.2,1398
+2019,nonprofit,Nonprofit,6.4,1242
+2019,other,Other or unknown,6.7,1301
+2020,academe,Academe,39.6,7744
+2020,industry,Industry or business,40.0,7822
+2020,government,Government,7.7,1506
+2020,nonprofit,Nonprofit,6.0,1173
+2020,other,Other or unknown,6.6,1291
+2021,academe,Academe,35.9,6248
+2021,industry,Industry or business,43.2,7519
+2021,government,Government,7.7,1340
+2021,nonprofit,Nonprofit,6.7,1166
+2021,other,Other or unknown,6.5,1131
+2022,academe,Academe,32.5,6971
+2022,industry,Industry or business,48.1,10317
+2022,government,Government,6.8,1459
+2022,nonprofit,Nonprofit,6.6,1416
+2022,other,Other or unknown,6.0,1287
+2023,academe,Academe,34.2,7682
+2023,industry,Industry or business,46.7,10490
+2023,government,Government,6.8,1527
+2023,nonprofit,Nonprofit,6.5,1460
+2023,other,Other or unknown,5.8,1303
+2024,academe,Academe,39.6,8106
+2024,industry,Industry or business,40.4,8269
+2024,government,Government,7.6,1556
+2024,nonprofit,Nonprofit,6.5,1330
+2024,other,Other or unknown,6.0,1228
