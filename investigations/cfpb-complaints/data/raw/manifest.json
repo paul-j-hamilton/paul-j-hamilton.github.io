@@ -1,0 +1,32 @@
+{
+  "retrieved_at_utc": "2026-12-22T16:50:05+00:00",
+  "source": {
+    "source_url": "https://files.consumerfinance.gov/ccdb/complaints.csv.zip",
+    "sha256": "9b3d10ccffc9b4648d398f5ee33a82f4d52183438036350a6b9bf27a9a797ba7",
+    "bytes": 381374279,
+    "last_modified": "Tue, 22 Dec 2026 10:16:12 GMT"
+  },
+  "window": {
+    "first_month": "2011-12",
+    "last_month": "2026-11"
+  },
+  "source_records": {
+    "records_after_window": 432672,
+    "records_kept": 19589952,
+    "records_read": 20022624
+  },
+  "files": [
+    {
+      "path": "cfpb-complaints-by-month.csv",
+      "sha256": "c5463577370115be09311e7c43097f7d825156fcf85bec6ece226691de8804d3",
+      "bytes": 4920945,
+      "rows": 59260
+    },
+    {
+      "path": "cfpb-complaints-by-state.csv",
+      "sha256": "06c62ac59962396cf5d8400f5bd57c6fc8ee61a6951099461bb27e84d315634b",
+      "bytes": 544726,
+      "rows": 13006
+    }
+  ]
+}

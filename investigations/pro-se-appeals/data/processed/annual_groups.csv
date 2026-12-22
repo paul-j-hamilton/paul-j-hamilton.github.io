@@ -1,0 +1,69 @@
+fiscal_year,series,label,count,index
+2010,pro_se_other,"Pro se appellants, non-prisoner civil appeals",4910,112.8
+2011,pro_se_other,"Pro se appellants, non-prisoner civil appeals",4764,109.4
+2012,pro_se_other,"Pro se appellants, non-prisoner civil appeals",5185,119.1
+2013,pro_se_other,"Pro se appellants, non-prisoner civil appeals",4896,112.4
+2014,pro_se_other,"Pro se appellants, non-prisoner civil appeals",4665,107.1
+2015,pro_se_other,"Pro se appellants, non-prisoner civil appeals",4963,114.0
+2016,pro_se_other,"Pro se appellants, non-prisoner civil appeals",4645,106.7
+2017,pro_se_other,"Pro se appellants, non-prisoner civil appeals",4631,106.4
+2018,pro_se_other,"Pro se appellants, non-prisoner civil appeals",4722,108.4
+2019,pro_se_other,"Pro se appellants, non-prisoner civil appeals",4821,110.7
+2020,pro_se_other,"Pro se appellants, non-prisoner civil appeals",4328,99.4
+2021,pro_se_other,"Pro se appellants, non-prisoner civil appeals",3764,86.4
+2022,pro_se_other,"Pro se appellants, non-prisoner civil appeals",4137,95.0
+2023,pro_se_other,"Pro se appellants, non-prisoner civil appeals",4395,100.9
+2024,pro_se_other,"Pro se appellants, non-prisoner civil appeals",5115,117.5
+2025,pro_se_other,"Pro se appellants, non-prisoner civil appeals",6367,146.2
+2026,pro_se_other,"Pro se appellants, non-prisoner civil appeals",7086,162.7
+2010,represented_other,"Appellants with a lawyer, non-prisoner civil appeals",9667,112.1
+2011,represented_other,"Appellants with a lawyer, non-prisoner civil appeals",9717,112.7
+2012,represented_other,"Appellants with a lawyer, non-prisoner civil appeals",9518,110.4
+2013,represented_other,"Appellants with a lawyer, non-prisoner civil appeals",9658,112.0
+2014,represented_other,"Appellants with a lawyer, non-prisoner civil appeals",10123,117.4
+2015,represented_other,"Appellants with a lawyer, non-prisoner civil appeals",9170,106.3
+2016,represented_other,"Appellants with a lawyer, non-prisoner civil appeals",9152,106.1
+2017,represented_other,"Appellants with a lawyer, non-prisoner civil appeals",8739,101.3
+2018,represented_other,"Appellants with a lawyer, non-prisoner civil appeals",8960,103.9
+2019,represented_other,"Appellants with a lawyer, non-prisoner civil appeals",8703,100.9
+2020,represented_other,"Appellants with a lawyer, non-prisoner civil appeals",8932,103.6
+2021,represented_other,"Appellants with a lawyer, non-prisoner civil appeals",8360,97.0
+2022,represented_other,"Appellants with a lawyer, non-prisoner civil appeals",8158,94.6
+2023,represented_other,"Appellants with a lawyer, non-prisoner civil appeals",7945,92.1
+2024,represented_other,"Appellants with a lawyer, non-prisoner civil appeals",7284,84.5
+2025,represented_other,"Appellants with a lawyer, non-prisoner civil appeals",7497,86.9
+2026,represented_other,"Appellants with a lawyer, non-prisoner civil appeals",7423,86.1
+2010,pro_se_prisoner,"Pro se appellants, prisoner civil appeals",13535,143.5
+2011,pro_se_prisoner,"Pro se appellants, prisoner civil appeals",13570,143.8
+2012,pro_se_prisoner,"Pro se appellants, prisoner civil appeals",13094,138.8
+2013,pro_se_prisoner,"Pro se appellants, prisoner civil appeals",13053,138.3
+2014,pro_se_prisoner,"Pro se appellants, prisoner civil appeals",13130,139.2
+2015,pro_se_prisoner,"Pro se appellants, prisoner civil appeals",11999,127.2
+2016,pro_se_prisoner,"Pro se appellants, prisoner civil appeals",11473,121.6
+2017,pro_se_prisoner,"Pro se appellants, prisoner civil appeals",11507,122.0
+2018,pro_se_prisoner,"Pro se appellants, prisoner civil appeals",10996,116.5
+2019,pro_se_prisoner,"Pro se appellants, prisoner civil appeals",10237,108.5
+2020,pro_se_prisoner,"Pro se appellants, prisoner civil appeals",9594,101.7
+2021,pro_se_prisoner,"Pro se appellants, prisoner civil appeals",8560,90.7
+2022,pro_se_prisoner,"Pro se appellants, prisoner civil appeals",7788,82.5
+2023,pro_se_prisoner,"Pro se appellants, prisoner civil appeals",7639,81.0
+2024,pro_se_prisoner,"Pro se appellants, prisoner civil appeals",6974,73.9
+2025,pro_se_prisoner,"Pro se appellants, prisoner civil appeals",7002,74.2
+2026,pro_se_prisoner,"Pro se appellants, prisoner civil appeals",6621,70.2
+2010,district_pro_se,"District courts: new pro se cases, non-prisoner",16202,97.7
+2011,district_pro_se,"District courts: new pro se cases, non-prisoner",17545,105.8
+2012,district_pro_se,"District courts: new pro se cases, non-prisoner",18338,110.6
+2013,district_pro_se,"District courts: new pro se cases, non-prisoner",17029,102.7
+2014,district_pro_se,"District courts: new pro se cases, non-prisoner",16358,98.6
+2015,district_pro_se,"District courts: new pro se cases, non-prisoner",17192,103.6
+2016,district_pro_se,"District courts: new pro se cases, non-prisoner",16722,100.8
+2017,district_pro_se,"District courts: new pro se cases, non-prisoner",17038,102.7
+2018,district_pro_se,"District courts: new pro se cases, non-prisoner",17720,106.8
+2019,district_pro_se,"District courts: new pro se cases, non-prisoner",17059,102.8
+2020,district_pro_se,"District courts: new pro se cases, non-prisoner",15300,92.2
+2021,district_pro_se,"District courts: new pro se cases, non-prisoner",15359,92.6
+2022,district_pro_se,"District courts: new pro se cases, non-prisoner",17499,105.5
+2023,district_pro_se,"District courts: new pro se cases, non-prisoner",20530,123.8
+2024,district_pro_se,"District courts: new pro se cases, non-prisoner",23919,144.2
+2025,district_pro_se,"District courts: new pro se cases, non-prisoner",31923,192.5
+2026,district_pro_se,"District courts: new pro se cases, non-prisoner",36896,222.4

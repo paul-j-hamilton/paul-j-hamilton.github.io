@@ -1,6 +1,6 @@
 ---
 title: "Is more legal work being done without a lawyer?"
-subtitle: "Federal lawsuits and trademark applications filed without a lawyer, 2005–2026"
+subtitle: "Lawsuits, appeals, trademark applications and consumer complaints filed without a lawyer, 2005–2026"
 date: 2026-12-22
 date-modified: last-modified
 categories: [law, generative AI]
@@ -12,21 +12,23 @@ metadata-files: [data/processed/facts.yml]
 
 ::: {.investigation-meta}
 ## Data card {.unlisted}
-+ *Sources:* Federal Judicial Center, [Integrated Database](https://www.fjc.gov/research/idb/civil-cases-filed-terminated-and-pending-sy-1988-present) (IDB), civil cases cumulative file; and U.S. Patent and Trademark Office (USPTO) trademark application records, read from a [public rebuild](https://huggingface.co/datasets/illeatmyhat/uspto-trademarks) of the USPTO's bulk XML files.\
-+ *Data accessed:* December 20, 2026 (court file dated November 24, 2026; trademark records current through November 30, 2026).\
-+ *Population:* every civil case filed in the 94 U.S. district courts from October 2004 to September 2026 ({{< meta court.window_records >}} cases), and every trademark application filed from October 2009 to November 2026 ({{< meta tm.window_records >}} applications, of which {{< meta tm.us_records >}} are from applicants with a U.S. address).
++ *Sources:* Federal Judicial Center, Integrated Database (IDB), [civil cases](https://www.fjc.gov/research/idb/civil-cases-filed-terminated-and-pending-sy-1988-present) and [appeals](https://www.fjc.gov/research/idb/appellate-cases-filed-terminated-and-pending-fy-2008-present) cumulative files; U.S. Patent and Trademark Office (USPTO) trademark application records, read from a [public rebuild](https://huggingface.co/datasets/illeatmyhat/uspto-trademarks) of the USPTO's bulk XML files; and the Consumer Financial Protection Bureau (CFPB) [Consumer Complaint Database](https://www.consumerfinance.gov/data-research/consumer-complaints/).\
++ *Data accessed:* December 20 and 22, 2026 (court files dated November 24, 2026; trademark records current through November 30, 2026; complaints received through November 2026).\
++ *Population:* every civil case filed in the 94 U.S. district courts from October 2004 to September 2026 ({{< meta court.window_records >}} cases); every appeal docketed in the twelve regional courts of appeals from October 2009 to September 2026 ({{< meta appeals.window_records >}} appeals); every trademark application filed from October 2009 to November 2026 ({{< meta tm.window_records >}} applications, of which {{< meta tm.us_records >}} are from applicants with a U.S. address); and every complaint published by the CFPB and received from December 2011 to November 2026 ({{< meta cfpb.window_records >}} complaints).
 :::
 
-Large language models (LLMs) such as ChatGPT will draft a legal document for anyone who asks. If that has changed how much legal work people do without a lawyer, it should show up in public records of that work. This article looks at two kinds of record.
+Large language models (LLMs) such as ChatGPT will draft a legal document for anyone who asks. If that has changed how much legal work people do without a lawyer, it should show up in public records of that work. This article looks at four kinds of record.
 
 - [Part 1](#part-1) counts federal lawsuits filed by people with no lawyer.
-- [Part 2](#part-2) counts trademark applications filed with no attorney.
+- [Part 2](#part-2) counts appeals from those lawsuits filed with no lawyer.
+- [Part 3](#part-3) counts trademark applications filed with no attorney.
+- [Part 4](#part-4) counts consumer finance complaints sent to a federal regulator.
 
-The two are different kinds of legal work. A lawsuit is adversarial: there is an opponent and a judge. A trademark application is a form that an examiner reviews, with nobody on the other side. They are handled by different institutions and filed by different people for different reasons.
+These are different kinds of legal work. A lawsuit is adversarial: there is an opponent and a judge. An appeal is a second and harder piece of writing in the same dispute. A trademark application is a form that an examiner reviews, with nobody on the other side. A complaint to a regulator is a short account of what a company did wrong, which nobody needs a lawyer to write. They are handled by different institutions and filed by different people for different reasons.
 
-The short answers: in both places, filings without a lawyer rose well above their level before ChatGPT, while filings through a lawyer changed much less. Pro se lawsuits reached {{< meta court.head_ratio >}} times their baseline and unrepresented trademark applications {{< meta tm.head_ratio >}} times. But the two did not rise at the same time. Lawsuits rose in the first year after ChatGPT's release; trademark applications did not rise until about two years later.
+The short answers: in all four places, filings without a lawyer rose well above their level before ChatGPT. Pro se lawsuits reached {{< meta court.head_ratio >}} times their baseline, pro se appeals {{< meta appeals.head_ratio >}} times, unrepresented trademark applications {{< meta tm.head_ratio >}} times, and consumer complaints (leaving credit reporting aside) {{< meta cfpb.other_ratio >}} times. Where there is a comparison group, it changed much less: lawsuits, appeals and trademark applications filed through a lawyer, and complaints made by phone or post. But the four did not rise at the same time, and they are not equally good evidence. Lawsuits rose in the first year after ChatGPT's release. Appeals followed a year later, as they would if they simply followed the lawsuits. Trademark applications did not rise until about two years later. Complaints were already rising before ChatGPT was released.
 
-Each part has its own data, definitions and caveats, and can be read on its own. The [last section](#the-two-together) sets the two side by side.
+Each part has its own data, definitions and caveats, and can be read on its own. The [last section](#side-by-side) sets the four side by side.
 
 # Part 1: Lawsuits filed without a lawyer {#part-1}
 
@@ -555,7 +557,424 @@ Nevertheless, the patterns taken together are convincing enough to me. Filings w
 
 Two questions are left open. The first is whether the new cases come from people suing for the first time. The FJC file records most plaintiffs by surname only, so it cannot say. The second is what the complaints themselves show. Shah and Levy (2026) and Cohen-Sasson (2026) test the text of complaints for signs of LLM drafting, and both report a rise after 2022.
 
-# Part 2: Trademark applications filed without an attorney {#part-2}
+# Part 2: Appeals filed without a lawyer {#part-2}
+
+Part 1 found that new federal lawsuits filed by people without a lawyer more than doubled after ChatGPT was released. A person who loses in a district court can appeal. An appeal is a second piece of legal writing, and a harder one: the appellant must identify an error in the ruling below and argue it in a brief. If people are using large language models (LLMs) to write complaints, they may be using them to write appeals too.
+
+This part asks two questions:
+
+1. Are more appeals being filed without a lawyer?
+2. Is the increase in step with the increase in the district courts?
+
+The short answers: non-prisoner civil appeals filed by pro se appellants ran at about {{< meta appeals.head_baseline >}} a year before ChatGPT and reached {{< meta appeals.head_latest >}} in fiscal year {{< meta appeals.latest_year >}}. Appeals filed through a lawyer fell over the same years. The rise is smaller than in the district courts and begins about a year later.
+
+These are descriptive patterns, and they cannot prove that LLMs *caused* the increase. More lawsuits produce more appeals on their own, so some of this rise would follow from the district-court rise whatever its cause.
+
+## Preparing the data
+
+The Federal Judicial Center (FJC) keeps one record for every appeal, built from the reports of each court's clerk. Four fields do most of the work here:
+
+| Field | What it records |
+|---|---|
+| `PROSEFLE` | Whether the appellant, the appellee, both or neither had no lawyer when the appeal was docketed |
+| `APPTYPE` | The kind of appeal: civil, criminal, from a federal agency, bankruptcy, or an original proceeding |
+| `NOS` | For civil appeals, the "nature of suit" of the case below |
+| `DKTDATE` | The date the appeal was docketed |
+
+<details>
+<summary>[click for more details on data processing]</summary>
+
+`fetch_data.py` reads the FJC file once and saves a table of counts. Everything after that step uses only that table.
+
+::: {.callout-warning}
+## Data Processing Decision: the committed "raw" data is an extract
+
+What is committed under `data/raw/` is a table of counts: appeals by month, circuit, type of appeal, nature of suit, agency, and pro se status. `manifest.json` records the checksum of the FJC file the counts came from. No individual appeal and no party name is stored.
+:::
+
+::: {.callout-important}
+## Limitation: the file starts with appeals that ended after September 2007
+
+The file holds every appeal terminated since October 2007 and every appeal still pending. An appeal docketed before then and already finished is missing. The series here start in October 2009, by which time nearly every appeal docketed is in the file.
+:::
+
+::: {.callout-note collapse="true"}
+## Code: the source file and the window of appeals kept
+
+```{.python include="../pro-se-appeals/scripts/fetch_data.py" snippet="request"}
+```
+:::
+
+::: {.callout-note collapse="true"}
+## Code: reading the appeals file and counting
+
+```{.python include="../pro-se-appeals/scripts/fetch_data.py" snippet="extract"}
+```
+:::
+
+</details>
+
+### Processing decisions
+
+::: {.callout-warning}
+## Assumption: a "pro se" appeal
+
+I count an appeal as pro se if the appellant, the party who brought it, had no lawyer when it was docketed (`PROSEFLE` codes 1 and 3). Appeals in which only the appellee is self-represented are counted with the represented ones.
+:::
+
+::: {.callout-warning}
+## Data Processing Decision: civil appeals are the headline, and prisoner cases are a separate group
+
+The headline series is civil appeals (`APPTYPE` 3 and 4) that are not prisoner petitions and not immigration-detention habeas cases. These are the appeals that come from the district-court cases counted in Part 1, and the same nature-of-suit codes are used to set prisoner and detention cases apart. Criminal appeals, appeals from agencies, bankruptcy appeals and original proceedings are reported in a table but not in the headline.
+:::
+
+::: {.callout-warning}
+## Assumption: a "new" appeal
+
+Appeals that were reopened, reinstated or sent back by the Supreme Court are left out, because they were already counted once.
+:::
+
+<details>
+<summary>[click to see the code]</summary>
+Years are federal fiscal years, which run from October to September. The *baseline* is the average of fiscal years {{< meta appeals.baseline_first >}} to {{< meta appeals.baseline_last >}}, the five years that ended before ChatGPT was released on November 30, 2022. These are the same years used for the district courts.
+
+::: {.callout-note collapse="true"}
+## Code: the analytical decisions, as constants
+
+```{.python include="../pro-se-appeals/scripts/analyze.py" snippet="decisions"}
+```
+:::
+
+::: {.callout-note collapse="true"}
+## Code: sorting appeals into groups
+
+```{.python include="../pro-se-appeals/scripts/analyze.py" snippet="classify"}
+```
+:::
+
+```{ojs}
+//| echo: false
+apMonthly = FileAttachment("../pro-se-appeals/data/processed/monthly_appeals.csv").csv({typed: true})
+apAnnual = FileAttachment("../pro-se-appeals/data/processed/annual_groups.csv").csv({typed: true})
+apKinds = FileAttachment("../pro-se-appeals/data/processed/appeal_kinds.csv").csv({typed: true})
+apCircuits = FileAttachment("../pro-se-appeals/data/processed/circuits.csv").csv({typed: true})
+apCaseTypes = FileAttachment("../pro-se-appeals/data/processed/case_types.csv").csv({typed: true})
+
+// Colours and helpers are shared with Part 1.
+```
+
+</details>
+
+## How appeals changed
+
+The chart shows the headline series month by month: new non-prisoner civil appeals in which the appellant has no lawyer. The thin line is the monthly count and the thick line is a smoothed trend. The shaded band is the baseline period (fiscal years {{< meta appeals.baseline_first >}} to {{< meta appeals.baseline_last >}}).
+
+```{ojs}
+//| echo: false
+// Drawn by apFilingsChart(), defined in the "Code: creating the chart" box inside the toggle below.
+apFilingsChart(width)
+```
+
+<details>
+<summary>[click to see details and code for the chart]</summary>
+
+::: {.callout-note .code-only collapse="true"}
+## Code: creating the chart
+
+```{ojs}
+//| code-fold: false
+
+apBaselineMonths = apMonthly.filter(d => d.fiscal_year >= 2018 && d.fiscal_year <= 2022)
+// The baseline period: October 2017 to the end of September 2022.
+apBaselineSpan = [{x1: d3.min(apBaselineMonths, d => d.month), x2: d3.utcMonth.offset(d3.max(apBaselineMonths, d => d.month), 1)}]
+
+apFilingsChart = (width) => Plot.plot({
+  width,
+  height: 400,
+  x: {label: null},
+  y: {grid: true, zero: true, label: "↑ New pro se civil appeals per month (non-prisoner)"},
+  marks: [
+    Plot.rectX(apBaselineSpan, {x1: "x1", x2: "x2", fill: "currentColor", fillOpacity: 0.08}),
+    Plot.text(apBaselineSpan, {
+      x: "x1", frameAnchor: "bottom", dy: -6, dx: 4, textAnchor: "start", fontSize: 10,
+      text: () => "Baseline period", fill: "currentColor", fillOpacity: 0.7
+    }),
+    Plot.ruleY([0]),
+    Plot.ruleX([chatgpt], {stroke: "currentColor", strokeOpacity: 0.35, strokeDasharray: "2,3"}),
+    Plot.text([chatgpt], {
+      x: d => d, frameAnchor: "bottom", dy: -22, dx: 4, textAnchor: "start", fontSize: 10,
+      text: () => "ChatGPT released\n30 November 2022", fill: "currentColor", fillOpacity: 0.7
+    }),
+    // Monthly counts: thin. HP trend: thick.
+    Plot.line(apMonthly, {x: "month", y: "pro_se_other", stroke: accent, strokeWidth: 1.25, strokeOpacity: 0.6}),
+    Plot.line(apMonthly, {x: "month", y: "pro_se_other_trend", stroke: accent, strokeWidth: 3}),
+    Plot.tip(apMonthly, Plot.pointerX({
+      x: "month", y: "pro_se_other",
+      title: d => [
+        monthName(d.month),
+        `${num(d.pro_se_other)} new pro se appeals`,
+        `HP trend: ${num(Math.round(d.pro_se_other_trend))}`,
+        `${d.pro_se_share_pct.toFixed(1)}% of new non-prisoner civil appeals`
+      ].join("\n")
+    }))
+  ]
+})
+```
+:::
+
+::: {.callout-warning}
+## Data Processing Decision: smoothing the monthly series
+
+The thick line is the trend from a [Hodrick-Prescott (HP) filter](https://en.wikipedia.org/wiki/Hodrick%E2%80%93Prescott_filter), fitted to the monthly counts with $\lambda = 129{,}600$, the standard value for monthly data (Ravn and Uhlig, 2002). The trend is least reliable in its last year, and because the filter uses the months after each point as well as before, it starts to turn a little before the monthly counts do. It is a guide to the eye, not a way to date when the rise began.
+:::
+
+::: {.callout-note collapse="true"}
+## Code: the HP filter
+
+```{.python include="../pro-se-appeals/scripts/analyze.py" snippet="hp-filter"}
+```
+:::
+
+::: {.callout-note collapse="true"}
+## Code: building the monthly and annual series
+
+```{.python include="../pro-se-appeals/scripts/analyze.py" snippet="groups"}
+```
+:::
+
+</details>
+
+From fiscal year {{< meta appeals.first_year >}} to {{< meta appeals.baseline_last >}} the annual total stayed between {{< meta appeals.pre_min >}} and {{< meta appeals.pre_peak >}}. It first went above that range in fiscal year {{< meta appeals.first_year_above_peak >}}.
+
+| Fiscal year | New pro se civil appeals (non-prisoner) | Change from baseline period | Same change in the district courts |
+|---|---|---|---|
+| Baseline average, {{< meta appeals.baseline_first >}}–{{< meta appeals.baseline_last >}} | {{< meta appeals.head_baseline >}} | | |
+| 2022 | {{< meta appeals.head_2022 >}} | {{< meta appeals.head_vs_baseline_2022 >}}% | {{< meta appeals.district_vs_baseline_2022 >}}% |
+| 2023 | {{< meta appeals.head_2023 >}} | {{< meta appeals.head_vs_baseline_2023 >}}% | {{< meta appeals.district_vs_baseline_2023 >}}% |
+| 2024 | {{< meta appeals.head_2024 >}} | {{< meta appeals.head_vs_baseline_2024 >}}% | {{< meta appeals.district_vs_baseline_2024 >}}% |
+| 2025 | {{< meta appeals.head_2025 >}} | {{< meta appeals.head_vs_baseline_2025 >}}% | {{< meta appeals.district_vs_baseline_2025 >}}% |
+| 2026 | {{< meta appeals.head_2026 >}} | {{< meta appeals.head_vs_baseline_2026 >}}% | {{< meta appeals.district_vs_baseline_2026 >}}% |
+
+Fiscal year {{< meta appeals.latest_year >}} had {{< meta appeals.head_ratio >}} times as many pro se appeals as the baseline. Pro se appellants brought {{< meta appeals.share_baseline >}}% of new non-prisoner civil appeals in the baseline years and {{< meta appeals.share_latest >}}% in {{< meta appeals.latest_year >}}.
+
+### Comparison groups
+
+The next chart sets the headline series beside three others, each as an index with its own baseline average equal to 100:
+
+- *Non-prisoner civil appeals filed through a lawyer.* Anything that raises appeals in general should raise these too.
+- *Prisoner civil appeals filed pro se.* People in prisons and jails generally have little access to LLMs.
+- *New pro se cases in the district courts*, the headline series of Part 1. Appeals come from these cases, after a delay.
+
+```{ojs}
+//| echo: false
+// Drawn by apComparisonChart(), defined in the "Code: creating the chart" box inside the toggle below.
+apComparisonChart(width)
+```
+
+<details>
+<summary>[click to see details and code for the chart]</summary>
+
+::: {.callout-note .code-only collapse="true"}
+## Code: creating the chart
+
+```{ojs}
+//| code-fold: false
+
+apIndexColor = new Map([
+  ["pro_se_other", accent], ["represented_other", ink], ["pro_se_prisoner", grey], ["district_pro_se", blue]
+])
+apIndexLabel = new Map([
+  ["pro_se_other", "Pro se appeals,\nnon-prisoner"], ["represented_other", "Appeals through\na lawyer"],
+  ["pro_se_prisoner", "Pro se prisoner\nappeals"], ["district_pro_se", "Pro se cases,\ndistrict courts"]
+])
+apIndexedEnd = [...apIndexColor.keys()].map(s => d3.greatest(apAnnual.filter(d => d.series === s), d => d.fiscal_year))
+
+apComparisonChart = (width) => Plot.plot({
+  width,
+  height: 440,
+  marginRight: 130,
+  x: {label: "Fiscal year", tickFormat: d => String(d)},
+  y: {grid: true, zero: true, label: "↑ New appeals or cases (baseline average = 100)"},
+  marks: [
+    Plot.ruleY([0]),
+    Plot.ruleY([100], {stroke: "currentColor", strokeOpacity: 0.5, strokeDasharray: "5,4"}),
+    // Fiscal year 2023 began two months before ChatGPT's release.
+    Plot.ruleX([2022.5], {stroke: "currentColor", strokeOpacity: 0.35, strokeDasharray: "2,3"}),
+    Plot.text([2022.5], {
+      x: d => d, frameAnchor: "top", dy: 4, dx: -4, textAnchor: "end", fontSize: 10,
+      text: () => "ChatGPT released", fill: "currentColor", fillOpacity: 0.7
+    }),
+    Plot.line(apAnnual, {
+      x: "fiscal_year", y: "index", z: "series", stroke: d => apIndexColor.get(d.series),
+      strokeWidth: d => d.series === "pro_se_other" ? 3 : 2,
+      strokeDasharray: d => d.series === "district_pro_se" ? "6,4" : null
+    }),
+    Plot.text(apIndexedEnd, {
+      x: "fiscal_year", y: "index", text: d => apIndexLabel.get(d.series),
+      dx: 6, textAnchor: "start", fill: d => apIndexColor.get(d.series), fontWeight: 600, lineHeight: 1.1
+    }),
+    Plot.tip(apAnnual, Plot.pointer({
+      x: "fiscal_year", y: "index", stroke: d => apIndexColor.get(d.series),
+      title: d => [`${d.label}, fiscal year ${d.fiscal_year}`, `${num(d.count)}`, `Index: ${d.index.toFixed(0)}`].join("\n")
+    }))
+  ]
+})
+```
+:::
+
+</details>
+
+| Series | Baseline average | Fiscal year {{< meta appeals.latest_year >}} | Change |
+|---|---|---|---|
+| Pro se appellants, non-prisoner civil appeals | {{< meta appeals.head_baseline >}} | {{< meta appeals.head_latest >}} | {{< meta appeals.head_change_pct >}}% |
+| Appellants with a lawyer, non-prisoner civil appeals | {{< meta appeals.rep_baseline >}} | {{< meta appeals.rep_latest >}} | {{< meta appeals.rep_change_pct >}}% |
+| Pro se appellants, prisoner civil appeals | {{< meta appeals.prisoner_baseline >}} | {{< meta appeals.prisoner_latest >}} | {{< meta appeals.prisoner_change_pct >}}% |
+| District courts: new pro se cases, non-prisoner | {{< meta appeals.district_baseline >}} | {{< meta appeals.district_latest >}} | {{< meta appeals.district_change_pct >}}% |
+
+Appeals through a lawyer and prisoner appeals both fell. Pro se appeals rose, but by less than pro se cases in the district courts, and later: they were level with their baseline in fiscal year 2023, when district-court filings were already {{< meta appeals.district_vs_baseline_2023 >}}% above theirs.
+
+::: {.callout-important}
+## Issue: an appeal follows a judgment, so a delay is expected
+
+A case has to end before it can be appealed, and the time that takes varies from weeks to years. A rise in appeals a year or more after a rise in filings is what the calendar alone would produce. The data here cannot separate "more people are appealing" from "there are more judgments to appeal". One rough check: in the baseline years there were {{< meta appeals.per_100_district_baseline >}} pro se appeals for every 100 new pro se district-court cases, and in fiscal year {{< meta appeals.latest_year >}} there were {{< meta appeals.per_100_district_latest >}}. That ratio compares appeals with cases filed in the same year, not with the cases they came from, so it will understate the rate while filings are still climbing.
+:::
+
+### Other kinds of appeal
+
+The table gives pro se and represented appeals for every kind of appeal. Outside non-prisoner civil appeals, pro se appeals did not rise much, and several kinds fell.
+
+```{ojs}
+//| echo: false
+// Drawn by apKindTable(), defined in the "Code: creating the table" box inside the toggle below.
+apKindTable()
+```
+
+<details>
+<summary>[click to see details and code for the table]</summary>
+
+::: {.callout-note .code-only collapse="true"}
+## Code: creating the table
+
+```{ojs}
+//| code-fold: false
+apKindTable = () => Inputs.table(apKinds, {
+  columns: ["label", "pro_se_baseline", "pro_se_latest", "pro_se_ratio", "represented_baseline", "represented_latest", "represented_ratio"],
+  header: {
+    label: "Kind of appeal", pro_se_baseline: "Pro se, baseline average", pro_se_latest: "Pro se, fiscal year 2026",
+    pro_se_ratio: "Ratio", represented_baseline: "With a lawyer, baseline average",
+    represented_latest: "With a lawyer, fiscal year 2026", represented_ratio: "Ratio"
+  },
+  format: {pro_se_baseline: d => num(Math.round(d)), represented_baseline: d => num(Math.round(d))},
+  layout: "auto"
+})
+```
+:::
+
+::: {.callout-note collapse="true"}
+## Code: comparing kinds of appeal, circuits and case types
+
+```{.python include="../pro-se-appeals/scripts/analyze.py" snippet="breakdowns"}
+```
+:::
+
+</details>
+
+## Where the increase is concentrated
+
+### By circuit
+
+Each row is one of the {{< meta appeals.circuits_total >}} regional courts of appeals. The hollow circle is the baseline average and the filled circle is fiscal year {{< meta appeals.latest_year >}}. Pro se appeals rose in all {{< meta appeals.circuits_rising >}} circuits, by between {{< meta appeals.circuit_min_ratio >}} and {{< meta appeals.circuit_max_ratio >}} times. Appeals through a lawyer rose in {{< meta appeals.circuits_rep_rising >}}.
+
+```{ojs}
+//| echo: false
+// Drawn by apCircuitChart(), defined in the "Code: creating the chart" box inside the toggle below.
+apCircuitChart(width)
+```
+
+<details>
+<summary>[click to see details and code for the chart]</summary>
+
+::: {.callout-note .code-only collapse="true"}
+## Code: creating the chart
+
+```{ojs}
+//| code-fold: false
+
+// One arrow per row, from the baseline average to the latest year.
+apDumbbell = (data, {name, from, to, label, tip, marginLeft = 150}) => (width) => Plot.plot({
+  width,
+  height: 30 * data.length + 50,
+  marginLeft,
+  marginRight: 30,
+  x: {grid: true, label},
+  y: {label: null, domain: data.map(d => d[name])},
+  marks: [
+    Plot.link(data, {x1: from, x2: to, y1: name, y2: name, stroke: accent, strokeWidth: 2, markerEnd: "arrow"}),
+    Plot.dot(data, {x: from, y: name, stroke: accent, fill: "var(--bs-body-bg, white)", r: 4.5}),
+    Plot.dot(data, {x: to, y: name, fill: accent, r: 4.5}),
+    Plot.tip(data, Plot.pointerY({x: to, y: name, title: tip}))
+  ]
+})
+
+apCircuitChart = apDumbbell(apCircuits, {
+  name: "circuit", from: "pro_se_baseline", to: "pro_se_latest",
+  label: "New pro se civil appeals per year (non-prisoner) →",
+  tip: d => [
+    `${d.circuit} Circuit`.replace("D.C. Circuit Circuit", "D.C. Circuit"),
+    `Baseline average: ${num(Math.round(d.pro_se_baseline))} pro se appeals a year`,
+    `Fiscal year 2026: ${num(d.pro_se_latest)} (${d.pro_se_ratio}× the baseline)`,
+    `Through a lawyer: ${d.represented_ratio}× the baseline`
+  ].join("\n")
+})
+```
+:::
+
+</details>
+
+### By type of case
+
+The chart shows the {{< meta appeals.top_case_types >}} case types with the largest increases, which together make up {{< meta appeals.top_case_types_share >}}% of the total. As in the district courts, "other civil rights" is the largest: it went from {{< meta appeals.top_type_baseline >}} to {{< meta appeals.top_type_latest >}} pro se appeals a year, which is {{< meta appeals.top_type_share >}}% of the whole increase.
+
+```{ojs}
+//| echo: false
+// Drawn by apCaseTypeChart(), defined in the "Code: creating the chart" box inside the toggle below.
+apCaseTypeChart(width)
+```
+
+<details>
+<summary>[click to see details and code for the chart]</summary>
+
+::: {.callout-note .code-only collapse="true"}
+## Code: creating the chart
+
+```{ojs}
+//| code-fold: false
+
+apCaseTypeChart = apDumbbell(apCaseTypes.filter(d => d.in_chart), {
+  name: "case_type", from: "pro_se_baseline", to: "pro_se_latest", marginLeft: 270,
+  label: "New pro se civil appeals per year (non-prisoner) →",
+  tip: d => [
+    `${d.case_type} (code ${d.nos})`,
+    `Baseline average: ${num(Math.round(d.pro_se_baseline))} pro se appeals a year`,
+    `Fiscal year 2026: ${num(d.pro_se_latest)} (${d.pro_se_ratio}× the baseline)`,
+    `${d.share_of_increase_pct}% of the total increase`,
+    `Through a lawyer: ${d.represented_ratio}× the baseline`
+  ].join("\n")
+})
+```
+:::
+
+</details>
+
+## What the appeals data show
+
+The rise in pro se filings has reached the courts of appeals. Non-prisoner civil appeals without a lawyer are {{< meta appeals.head_change_pct >}}% above their baseline, in every circuit, while appeals through a lawyer are {{< meta appeals.rep_change_pct >}}% and pro se prisoner appeals are {{< meta appeals.prisoner_change_pct >}}%. The case types are the same ones that rose in the district courts.
+
+What this adds to the district-court result is limited. Appeals come from district-court cases, so a rise below produces a rise above with a delay, and the data cannot say whether pro se litigants are now more likely to appeal or simply more numerous. The smaller size of the rise, {{< meta appeals.head_ratio >}} times against {{< meta appeals.district_ratio >}} times, fits either reading while district filings are still climbing.
+
+Two questions are left open. The first is the appeal rate itself, which needs appeals matched to the cases they came from; the FJC file carries the district docket number, so that is possible. The second is how these appeals end.
+
+# Part 3: Trademark applications filed without an attorney {#part-3}
 
 Part 1 showed that federal civil cases filed by people without a lawyer roughly doubled after ChatGPT was released. A lawsuit is adversarial: there is an opponent and a judge. A trademark application is a different kind of legal work. The applicant fills in a form, describes the goods or services the mark will be used for, and an examiner at the USPTO decides whether the mark can be registered. It is the closest thing in public data to transactional legal work done by ordinary people.
 
@@ -1129,9 +1548,487 @@ What the data do show is a clear shift. U.S. applicants filed {{< meta tm.head_r
 
 Three questions are left open. The first is how the rebuilt data compare with the USPTO's own research dataset. The second is how much of the increase is filed through online services; that would need information from outside these records. The third is the final outcome of the 2025 and 2026 applications.
 
-# The two together {#the-two-together}
+# Part 4: Consumer complaints to a federal regulator {#part-4}
 
-Part 2 already set the court series beside the trademark series year by year. The chart below does the same month by month. Each series is divided by its own monthly average over the baseline period (fiscal years {{< meta facts.baseline_first >}} to {{< meta facts.baseline_last >}}) and multiplied by 100. The thin lines are monthly counts and the thick lines are the smoothed trends from each part.
+A complaint to a regulator is a smaller act of the same kind as the filings in Parts 1 to 3. A person who believes a bank, lender or debt collector has wronged them writes down what happened and what law or duty was broken, and sends it to the CFPB, which forwards it to the company for a response. Nobody needs a lawyer to do this. But it is a piece of writing that many people find hard to produce, and it is one that a large language model (LLM) will draft on request.
+
+This part asks two questions:
+
+1. Are more people filing complaints?
+2. Are the complaints any more or less likely to get a result?
+
+The short answers: leaving credit reporting aside, the CFPB received about {{< meta cfpb.other_baseline >}} complaints a year before ChatGPT and {{< meta cfpb.other_latest >}} in fiscal year {{< meta cfpb.latest_year >}}. The rise is in every product and every state, and all of it came through the CFPB's website. Complaints by phone and post fell. Companies gave relief in about the same share of cases as before.
+
+Credit reporting is a separate story. Complaints about credit reports grew far more, began growing earlier, and are aimed at three companies. They are set apart below.
+
+These are descriptive patterns, and they cannot prove that LLMs *caused* the increase. The database published here has no complaint text, so nothing in it shows how a complaint was written.
+
+## Preparing the data
+
+The CFPB publishes one record for each complaint once the company has responded, or after 15 days. Five fields do most of the work here:
+
+| Field | What it records |
+|---|---|
+| Date received | The day the CFPB received the complaint |
+| Product | The kind of financial product the complaint is about |
+| Company | The company the complaint was sent to |
+| Submitted via | How the complaint arrived: website, phone, post, fax, or referral from another agency |
+| Company response to consumer | How the company closed the complaint: with an explanation, with monetary relief, or with other relief |
+
+<details>
+<summary>[click for more details on data processing]</summary>
+
+The source file holds {{< meta cfpb.source_records >}} records and is about 6 GB of text. `fetch_data.py` reads it once and saves two tables of counts.
+
+::: {.callout-warning}
+## Data Processing Decision: the committed "raw" data is an extract
+
+What is committed under `data/raw/` is two tables of counts: complaints by month, product, channel, tag, response and whether the company is a credit bureau; and by fiscal year, state and product. `manifest.json` records the checksum of the file the counts came from. No individual complaint is stored. The CFPB adds to the file every day, so a later download will not match.
+:::
+
+::: {.callout-important}
+## Limitation: the most recent months are incomplete
+
+A complaint is published only after the company responds or 15 days pass, and some are never published. The file was downloaded on December 22, 2026, and the series here stop at November 2026. The last month or two will grow a little as late records are added.
+:::
+
+::: {.callout-note collapse="true"}
+## Code: the source file and the window of complaints kept
+
+```{.python include="../cfpb-complaints/scripts/fetch_data.py" snippet="request"}
+```
+:::
+
+::: {.callout-note collapse="true"}
+## Code: reading the complaint file and counting
+
+```{.python include="../cfpb-complaints/scripts/fetch_data.py" snippet="extract"}
+```
+:::
+
+</details>
+
+### Processing decisions
+
+::: {.callout-warning}
+## Data Processing Decision: credit reporting is a separate group
+
+Complaints about credit reports, and any complaint sent to Equifax, Experian or TransUnion, are set apart from the headline series. In the baseline years they were {{< meta cfpb.credit_share_baseline >}}% of all complaints; in fiscal year {{< meta cfpb.latest_year >}} they were {{< meta cfpb.credit_share_latest >}}%. Their growth began in 2020, more than two years before ChatGPT. Leaving them in would make the headline series a measure of one kind of dispute with three companies.
+:::
+
+::: {.callout-warning}
+## Data Processing Decision: product names are grouped into families
+
+The CFPB renamed and merged its product categories in 2017 and in 2023. "Bank account or service" became "Checking or savings account", for example. Each name is assigned to one of {{< meta cfpb.products_total >}} families so that a product can be followed across the changes.
+:::
+
+::: {.callout-warning}
+## Data Processing Decision: the series start in fiscal year {{< meta cfpb.first_year >}}
+
+The CFPB opened its complaint system one product at a time between 2011 and 2014. Fiscal year {{< meta cfpb.first_year >}} is the first in which every product was open all year.
+:::
+
+<details>
+<summary>[click to see the code]</summary>
+Years are federal fiscal years, which run from October to September. The *baseline* is the average of fiscal years {{< meta cfpb.baseline_first >}} to {{< meta cfpb.baseline_last >}}, the five years that ended before ChatGPT was released on November 30, 2022. These are the same years used in Parts 1 to 3.
+
+::: {.callout-note collapse="true"}
+## Code: the analytical decisions, as constants
+
+```{.python include="../cfpb-complaints/scripts/analyze.py" snippet="decisions"}
+```
+:::
+
+::: {.callout-note collapse="true"}
+## Code: sorting complaints into groups
+
+```{.python include="../cfpb-complaints/scripts/analyze.py" snippet="classify"}
+```
+:::
+
+```{ojs}
+//| echo: false
+cfMonthly = FileAttachment("../cfpb-complaints/data/processed/monthly_complaints.csv").csv({typed: true})
+cfAnnual = FileAttachment("../cfpb-complaints/data/processed/annual_groups.csv").csv({typed: true})
+cfProducts = FileAttachment("../cfpb-complaints/data/processed/products.csv").csv({typed: true})
+cfStates = FileAttachment("../cfpb-complaints/data/processed/states.csv").csv({typed: true})
+cfResponses = FileAttachment("../cfpb-complaints/data/processed/responses.csv").csv({typed: true})
+
+// Colours and helpers are shared with Part 1.
+```
+
+</details>
+
+## How complaints changed
+
+The chart shows the headline series month by month: every complaint except those about credit reporting. The thin line is the monthly count and the thick line is a smoothed trend. The shaded band is the baseline period (fiscal years {{< meta cfpb.baseline_first >}} to {{< meta cfpb.baseline_last >}}).
+
+```{ojs}
+//| echo: false
+// Drawn by cfComplaintsChart(), defined in the "Code: creating the chart" box inside the toggle below.
+cfComplaintsChart(width)
+```
+
+<details>
+<summary>[click to see details and code for the chart]</summary>
+
+::: {.callout-note .code-only collapse="true"}
+## Code: creating the chart
+
+```{ojs}
+//| code-fold: false
+
+cfBaselineMonths = cfMonthly.filter(d => d.fiscal_year >= 2018 && d.fiscal_year <= 2022)
+// The baseline period: October 2017 to the end of September 2022.
+cfBaselineSpan = [{x1: d3.min(cfBaselineMonths, d => d.month), x2: d3.utcMonth.offset(d3.max(cfBaselineMonths, d => d.month), 1)}]
+
+cfComplaintsChart = (width) => Plot.plot({
+  width,
+  height: 400,
+  marginLeft: 55,
+  x: {label: null},
+  y: {grid: true, zero: true, label: "↑ Complaints per month, except credit reporting"},
+  marks: [
+    Plot.rectX(cfBaselineSpan, {x1: "x1", x2: "x2", fill: "currentColor", fillOpacity: 0.08}),
+    Plot.text(cfBaselineSpan, {
+      x: "x1", frameAnchor: "bottom", dy: -6, dx: 4, textAnchor: "start", fontSize: 10,
+      text: () => "Baseline period", fill: "currentColor", fillOpacity: 0.7
+    }),
+    Plot.ruleY([0]),
+    Plot.ruleX([chatgpt], {stroke: "currentColor", strokeOpacity: 0.35, strokeDasharray: "2,3"}),
+    Plot.text([chatgpt], {
+      x: d => d, frameAnchor: "top", dy: 4, dx: -4, textAnchor: "end", fontSize: 10,
+      text: () => "ChatGPT released\n30 November 2022", fill: "currentColor", fillOpacity: 0.7
+    }),
+    // Monthly counts: thin. HP trend: thick.
+    Plot.line(cfMonthly, {x: "month", y: "other", stroke: accent, strokeWidth: 1.25, strokeOpacity: 0.6}),
+    Plot.line(cfMonthly, {x: "month", y: "other_trend", stroke: accent, strokeWidth: 3}),
+    Plot.tip(cfMonthly, Plot.pointerX({
+      x: "month", y: "other",
+      title: d => [
+        monthName(d.month),
+        `${num(d.other)} complaints, except credit reporting`,
+        `HP trend: ${num(Math.round(d.other_trend))}`,
+        `${num(d.other_web)} through the website`
+      ].join("\n")
+    }))
+  ]
+})
+```
+:::
+
+::: {.callout-warning}
+## Data Processing Decision: smoothing the monthly series
+
+The thick line is the trend from a [Hodrick-Prescott (HP) filter](https://en.wikipedia.org/wiki/Hodrick%E2%80%93Prescott_filter), fitted to the monthly counts with $\lambda = 129{,}600$, the standard value for monthly data (Ravn and Uhlig, 2002). The trend is least reliable in its last year, and because the filter uses the months after each point as well as before, it starts to turn a little before the monthly counts do. It is a guide to the eye, not a way to date when the rise began.
+:::
+
+::: {.callout-note collapse="true"}
+## Code: the HP filter
+
+```{.python include="../cfpb-complaints/scripts/analyze.py" snippet="hp-filter"}
+```
+:::
+
+::: {.callout-note collapse="true"}
+## Code: building the monthly and annual series
+
+```{.python include="../cfpb-complaints/scripts/analyze.py" snippet="groups"}
+```
+:::
+
+</details>
+
+From fiscal year {{< meta cfpb.first_year >}} to {{< meta cfpb.baseline_last >}} the annual total stayed between {{< meta cfpb.pre_min >}} and {{< meta cfpb.pre_peak >}}. It was already drifting upward in the last two of those years. Then it rose much faster:
+
+| Fiscal year | Complaints, except credit reporting | Change from baseline period |
+|---|---|---|
+| Baseline average, {{< meta cfpb.baseline_first >}}–{{< meta cfpb.baseline_last >}} | {{< meta cfpb.other_baseline >}} | |
+| 2021 | {{< meta cfpb.other_2021 >}} | {{< meta cfpb.other_vs_baseline_2021 >}}% |
+| 2022 | {{< meta cfpb.other_2022 >}} | {{< meta cfpb.other_vs_baseline_2022 >}}% |
+| 2023 | {{< meta cfpb.other_2023 >}} | {{< meta cfpb.other_vs_baseline_2023 >}}% |
+| 2024 | {{< meta cfpb.other_2024 >}} | {{< meta cfpb.other_vs_baseline_2024 >}}% |
+| 2025 | {{< meta cfpb.other_2025 >}} | {{< meta cfpb.other_vs_baseline_2025 >}}% |
+| 2026 | {{< meta cfpb.other_2026 >}} | {{< meta cfpb.other_vs_baseline_2026 >}}% |
+
+::: {.callout-important}
+## Issue: one month is far out of line
+
+{{< meta cfpb.peak_month >}} had {{< meta cfpb.peak_month_count >}} complaints, far more than any other month. {{< meta cfpb.peak_product_count >}} of them were about {{< meta cfpb.peak_product >}}, a product that had averaged {{< meta cfpb.peak_product_usual >}} a month over the year before. The data do not say what happened; a burst that large in one product in one month suggests a single event at one company, or an organised campaign. It adds about {{< meta cfpb.peak_excess >}} complaints to the fiscal year {{< meta cfpb.peak_fiscal_year >}} total and does not affect {{< meta cfpb.latest_year >}}.
+:::
+
+Fiscal year {{< meta cfpb.latest_year >}} had {{< meta cfpb.other_ratio >}} times as many of these complaints as the baseline: about {{< meta cfpb.other_monthly_latest >}} a month, up from {{< meta cfpb.other_monthly_baseline >}}.
+
+### Website against phone and post
+
+The database does not record whether anyone helped write a complaint, so there is no "with a lawyer" group to compare with. The nearest thing to a comparison is the channel. A complaint through the website is typed into a form, and the text can come from anywhere. A complaint by phone is spoken to a CFPB agent; one by post is a letter. If something made people more aggrieved with banks and lenders in general, complaints should rise in every channel.
+
+```{ojs}
+//| echo: false
+// Drawn by cfChannelChart(), defined in the "Code: creating the chart" box inside the toggle below.
+cfChannelChart(width)
+```
+
+<details>
+<summary>[click to see details and code for the chart]</summary>
+
+::: {.callout-note .code-only collapse="true"}
+## Code: creating the chart
+
+```{ojs}
+//| code-fold: false
+
+cfIndexColor = new Map([["other_web", accent], ["other_not_web", ink]])
+cfIndexLabel = new Map([["other_web", "Through the\nwebsite"], ["other_not_web", "Phone, post, fax\nor referral"]])
+cfIndexed = cfAnnual.filter(d => cfIndexColor.has(d.series))
+cfIndexedEnd = [...cfIndexColor.keys()].map(s => d3.greatest(cfIndexed.filter(d => d.series === s), d => d.fiscal_year))
+
+cfChannelChart = (width) => Plot.plot({
+  width,
+  height: 420,
+  marginRight: 120,
+  x: {label: "Fiscal year", tickFormat: d => String(d)},
+  y: {grid: true, zero: true, label: "↑ Complaints, except credit reporting (baseline average = 100)"},
+  marks: [
+    Plot.ruleY([0]),
+    Plot.ruleY([100], {stroke: "currentColor", strokeOpacity: 0.5, strokeDasharray: "5,4"}),
+    // Fiscal year 2023 began two months before ChatGPT's release.
+    Plot.ruleX([2022.5], {stroke: "currentColor", strokeOpacity: 0.35, strokeDasharray: "2,3"}),
+    Plot.text([2022.5], {
+      x: d => d, frameAnchor: "top", dy: 4, dx: -4, textAnchor: "end", fontSize: 10,
+      text: () => "ChatGPT released", fill: "currentColor", fillOpacity: 0.7
+    }),
+    Plot.line(cfIndexed, {
+      x: "fiscal_year", y: "index", z: "series", stroke: d => cfIndexColor.get(d.series),
+      strokeWidth: d => d.series === "other_web" ? 3 : 2
+    }),
+    Plot.text(cfIndexedEnd, {
+      x: "fiscal_year", y: "index", text: d => cfIndexLabel.get(d.series),
+      dx: 6, textAnchor: "start", fill: d => cfIndexColor.get(d.series), fontWeight: 600, lineHeight: 1.1
+    }),
+    Plot.tip(cfIndexed, Plot.pointer({
+      x: "fiscal_year", y: "index", stroke: d => cfIndexColor.get(d.series),
+      title: d => [`${d.label}, fiscal year ${d.fiscal_year}`, `${num(d.count)} complaints`, `Index: ${d.index.toFixed(0)}`].join("\n")
+    }))
+  ]
+})
+```
+:::
+
+</details>
+
+| Series | Baseline average | Fiscal year {{< meta cfpb.latest_year >}} | Change |
+|---|---|---|---|
+| Through the website | {{< meta cfpb.other_web_baseline >}} | {{< meta cfpb.other_web_latest >}} | {{< meta cfpb.other_web_change_pct >}}% |
+| Phone, post, fax or referral | {{< meta cfpb.other_not_web_baseline >}} | {{< meta cfpb.other_not_web_latest >}} | {{< meta cfpb.other_not_web_change_pct >}}% |
+
+Complaints through the website reached {{< meta cfpb.other_web_ratio >}} times their baseline. Complaints by every other route fell. The website's share went from {{< meta cfpb.web_share_baseline >}}% to {{< meta cfpb.web_share_latest >}}%.
+
+::: {.callout-important}
+## Issue: the channel comparison has other explanations
+
+People have been moving from phone and post to websites for years, for reasons unrelated to LLMs, so some fall in the other channels would have happened anyway. And a website form is the channel that any automated or templated filing would use, whether or not an LLM wrote the text. The comparison shows that the rise is not a general rise in grievances reaching the CFPB by every route. It does not show who or what wrote the complaints.
+:::
+
+### Why credit reporting is left out
+
+The headline series leaves out complaints about credit reports and complaints sent to the three national credit bureaus. The chart shows why.
+
+```{ojs}
+//| echo: false
+// Drawn by cfCreditChart(), defined in the "Code: creating the chart" box inside the toggle below.
+cfCreditChart(width)
+```
+
+<details>
+<summary>[click to see details and code for the chart]</summary>
+
+::: {.callout-note .code-only collapse="true"}
+## Code: creating the chart
+
+```{ojs}
+//| code-fold: false
+
+cfCreditEnd = cfMonthly[cfMonthly.length - 1]
+
+cfCreditChart = (width) => Plot.plot({
+  width,
+  height: 360,
+  marginLeft: 60,
+  marginRight: 130,
+  x: {label: null},
+  y: {grid: true, zero: true, label: "↑ Complaints per month"},
+  marks: [
+    Plot.ruleY([0]),
+    Plot.ruleX([chatgpt], {stroke: "currentColor", strokeOpacity: 0.35, strokeDasharray: "2,3"}),
+    Plot.text([chatgpt], {
+      x: d => d, frameAnchor: "top", dy: 4, dx: -4, textAnchor: "end", fontSize: 10,
+      text: () => "ChatGPT released\n30 November 2022", fill: "currentColor", fillOpacity: 0.7
+    }),
+    Plot.line(cfMonthly, {x: "month", y: "credit_reporting", stroke: blue, strokeWidth: 2.5}),
+    Plot.line(cfMonthly, {x: "month", y: "other", stroke: accent, strokeWidth: 2.5}),
+    Plot.text([cfCreditEnd], {
+      x: "month", y: "credit_reporting", text: () => "Credit reporting\nand the three\ncredit bureaus",
+      dx: 6, textAnchor: "start", fill: blue, fontWeight: 600, lineHeight: 1.1
+    }),
+    Plot.text([cfCreditEnd], {
+      x: "month", y: "other", text: () => "All other\ncomplaints",
+      dx: 6, textAnchor: "start", fill: accent, fontWeight: 600, lineHeight: 1.1
+    }),
+    Plot.tip(cfMonthly, Plot.pointerX({
+      x: "month", y: "credit_reporting",
+      title: d => [
+        monthName(d.month),
+        `Credit reporting: ${num(d.credit_reporting)} complaints`,
+        `All other: ${num(d.other)} complaints`
+      ].join("\n")
+    }))
+  ]
+})
+```
+:::
+
+</details>
+
+Credit reporting complaints were {{< meta cfpb.credit_2019 >}} in fiscal year 2019 and {{< meta cfpb.credit_reporting_latest >}} in {{< meta cfpb.latest_year >}}, about {{< meta cfpb.credit_reporting_ratio >}} times their baseline average. They were already {{< meta cfpb.credit_reporting_vs_baseline_2022 >}}% above it in fiscal year 2022, before ChatGPT was released. A dispute with a credit bureau follows a fixed form: identify the account, say it is wrong, demand a correction. Credit repair companies and template letters for this existed long before LLMs. Whatever is driving this series started earlier and is far larger than the pattern this article is about, so it is reported apart.
+
+## Where the increase is concentrated
+
+### By product
+
+Each row is a product family. The hollow circle is the baseline average and the filled circle is fiscal year {{< meta cfpb.latest_year >}}. All {{< meta cfpb.products_total >}} rose, and {{< meta cfpb.products_tripled >}} at least tripled.
+
+```{ojs}
+//| echo: false
+// Drawn by cfProductChart(), defined in the "Code: creating the chart" box inside the toggle below.
+cfProductChart(width)
+```
+
+<details>
+<summary>[click to see details and code for the chart]</summary>
+
+::: {.callout-note .code-only collapse="true"}
+## Code: creating the chart
+
+```{ojs}
+//| code-fold: false
+
+cfNamedProducts = cfProducts.filter(d => d.product !== "Other")
+
+cfProductChart = (width) => Plot.plot({
+  width,
+  height: 30 * cfNamedProducts.length + 50,
+  marginLeft: 230,
+  marginRight: 30,
+  x: {grid: true, label: "Complaints per year →"},
+  y: {label: null, domain: cfNamedProducts.map(d => d.product)},
+  marks: [
+    Plot.link(cfNamedProducts, {x1: "baseline", x2: "latest", y1: "product", y2: "product", stroke: accent, strokeWidth: 2, markerEnd: "arrow"}),
+    Plot.dot(cfNamedProducts, {x: "baseline", y: "product", stroke: accent, fill: "var(--bs-body-bg, white)", r: 4.5}),
+    Plot.dot(cfNamedProducts, {x: "latest", y: "product", fill: accent, r: 4.5}),
+    Plot.tip(cfNamedProducts, Plot.pointerY({
+      x: "latest", y: "product",
+      title: d => [
+        d.product,
+        `Baseline average: ${num(Math.round(d.baseline))} complaints a year`,
+        `Fiscal year 2026: ${num(d.latest)} (${d.ratio}× the baseline)`,
+        `${d.share_of_increase_pct}% of the total increase`
+      ].join("\n")
+    }))
+  ]
+})
+```
+:::
+
+::: {.callout-note collapse="true"}
+## Code: comparing products, states and responses
+
+```{.python include="../cfpb-complaints/scripts/analyze.py" snippet="breakdowns"}
+```
+:::
+
+</details>
+
+Debt collection is the largest. It went from {{< meta cfpb.product_debt_collection_baseline >}} to {{< meta cfpb.product_debt_collection_latest >}} complaints a year, which is {{< meta cfpb.product_debt_collection_share >}}% of the whole increase. Mortgages rose least, at {{< meta cfpb.product_mortgage_ratio >}} times the baseline.
+
+::: {.callout-important}
+## Issue: debt collection complaints overlap with credit reporting
+
+A debt collector's entry on a credit report is a common subject of both kinds of complaint. Some of the rise in debt collection complaints may be the credit reporting surge reaching a neighbouring product. With debt collection left out as well, the remaining complaints are at {{< meta cfpb.rest_ratio >}} times their baseline, and {{< meta cfpb.rest_products_tripled >}} of the other {{< meta cfpb.rest_products_total >}} products at least tripled.
+:::
+
+### By state
+
+In the figure below, each mark is a state or the District of Columbia. A state on the lower line had as many complaints in fiscal year {{< meta cfpb.latest_year >}} as in its baseline; a state on the upper line had twice as many. All {{< meta cfpb.states_total >}} are above the lower line and {{< meta cfpb.states_doubled >}} are on or above the upper one. The typical state is at {{< meta cfpb.state_median_ratio >}} times its baseline.
+
+```{ojs}
+//| echo: false
+// Drawn by cfStateChart(), defined in the "Code: creating the chart" box inside the toggle below.
+cfStateChart(width)
+```
+
+<details>
+<summary>[click to see details and code for the chart]</summary>
+
+::: {.callout-note .code-only collapse="true"}
+## Code: creating the chart
+
+```{ojs}
+//| code-fold: false
+
+cfStateRange = [100, 100000]
+
+cfStateChart = (width) => Plot.plot({
+  width,
+  height: 460,
+  x: {type: "log", domain: cfStateRange, grid: true, label: "Baseline average, complaints per year (except credit reporting) →"},
+  y: {type: "log", domain: cfStateRange, grid: true, label: "↑ Fiscal year 2026"},
+  marks: [
+    Plot.line([[100, 100], [100000, 100000]], {x: d => d[0], y: d => d[1], stroke: "currentColor", strokeOpacity: 0.5}),
+    Plot.line([[100, 200], [50000, 100000]], {x: d => d[0], y: d => d[1], stroke: "currentColor", strokeOpacity: 0.5, strokeDasharray: "5,4"}),
+    Plot.text([[50000, 100000]], {x: d => d[0], y: d => d[1], text: () => "Twice the baseline", dx: -8, dy: 6, textAnchor: "end", fontSize: 10, fillOpacity: 0.7}),
+    Plot.text([[100000, 100000]], {x: d => d[0], y: d => d[1], text: () => "No change", dx: 2, dy: 22, textAnchor: "end", fontSize: 10, fillOpacity: 0.7}),
+    Plot.text(cfStates, {x: "baseline", y: "latest", text: "state", fill: accent, fontSize: 10, fontWeight: 600}),
+    Plot.tip(cfStates, Plot.pointer({
+      x: "baseline", y: "latest",
+      title: d => [
+        d.state,
+        `Baseline average: ${num(Math.round(d.baseline))} complaints a year`,
+        `Fiscal year 2026: ${num(d.latest)} (${d.ratio}× the baseline)`
+      ].join("\n")
+    }))
+  ]
+})
+```
+:::
+
+</details>
+
+## Do the complaints get a result?
+
+A company can close a complaint with an explanation, with monetary relief, or with relief of another kind, such as correcting a record. If the new complaints were weaker than the old ones, a smaller share should end in relief.
+
+| Complaints received in | Closed with any relief | Closed with monetary relief |
+|---|---|---|
+| Baseline years, {{< meta cfpb.baseline_first >}}–{{< meta cfpb.baseline_last >}} | {{< meta cfpb.relief_baseline >}}% | {{< meta cfpb.monetary_baseline >}}% |
+| Fiscal year 2023 | {{< meta cfpb.relief_2023 >}}% | {{< meta cfpb.monetary_2023 >}}% |
+| Fiscal year 2024 | {{< meta cfpb.relief_2024 >}}% | {{< meta cfpb.monetary_2024 >}}% |
+| Fiscal year 2025 | {{< meta cfpb.relief_2025 >}}% | {{< meta cfpb.monetary_2025 >}}% |
+| Fiscal year 2026 | {{< meta cfpb.relief_2026 >}}% | {{< meta cfpb.monetary_2026 >}}% |
+
+The share closed with some relief has held at about one in six. The share closed with *monetary* relief fell, from {{< meta cfpb.monetary_baseline >}}% to {{< meta cfpb.monetary_2026 >}}%. In counts, monetary relief went from about {{< meta cfpb.monetary_count_baseline >}} complaints a year to {{< meta cfpb.monetary_count_latest >}}: more people got money back, but the number grew far more slowly than the number of complaints. The response is the company's own description of what it did.
+
+## What the complaint data show
+
+Leaving credit reporting aside, consumer finance complaints to the CFPB are at {{< meta cfpb.other_ratio >}} times their level before ChatGPT. The rise is in every product and every state. It came entirely through the website, while complaints by phone and post fell. About the same share of complaints ends in some relief as before, and a smaller share ends in money.
+
+As evidence about LLMs this is suggestive and no more. The timing is loosely right: the series was drifting up before 2023 and rose much faster after. But there is no group here that could not have used an LLM, as prisoners were in the court data, and the surge in credit reporting complaints shows that this system can be flooded by template-driven filing that began before LLMs existed. The same tools and services may have spread to other products.
+
+One question would settle more than any of the counts: what the complaints say. The CFPB has in the past published the consumer's own narrative for complaints where the consumer agreed. The file used here has no narrative field, so the text could not be examined.
+
+# The four side by side {#side-by-side}
+
+The chart below puts the four headline series on one scale, month by month. Each series is divided by its own monthly average over the baseline period (fiscal years {{< meta facts.baseline_first >}} to {{< meta facts.baseline_last >}}) and multiplied by 100. The thin lines are monthly counts and the thick lines are the smoothed trends from each part. The vertical axis is a log scale, so that equal distances are equal proportional changes: complaints grew so much more than the others that a plain scale would flatten them.
 
 ```{ojs}
 //| echo: false
@@ -1143,9 +2040,9 @@ timingChart(width)
 <summary>[click to see details and code for the chart]</summary>
 
 ::: {.callout-warning}
-## Data Processing Decision: only the months both sources cover
+## Data Processing Decision: the months shown
 
-The trademark series starts in October 2009 and the court file ends in September {{< meta facts.latest_year >}}. The chart shows the months in between. The smoothed trends are the ones fitted in each part, divided by the same baseline as the monthly counts; they are not fitted again. The cautions given there apply, so the comparison of timing below uses whole fiscal years, not the month in which either line turns.
+The appeals and trademark series start in October 2009 and the complaint series in October 2014, the first fiscal year in which the CFPB took complaints about every product. The court files end in September {{< meta facts.latest_year >}}, so the chart stops there. The smoothed trends are the ones fitted in each part, divided by the same baseline as the monthly counts; they are not fitted again. The cautions given there apply, so the comparison of timing below uses whole fiscal years, not the month in which any line turns. One month of complaints, {{< meta cfpb.peak_month >}}, is above the top of the chart; Part 4 describes it.
 :::
 
 ::: {.callout-note .code-only collapse="true"}
@@ -1155,27 +2052,29 @@ The trademark series starts in October 2009 and the court file ends in September
 //| code-fold: false
 
 bothMonthly = FileAttachment("data/processed/monthly_index.csv").csv({typed: true})
-bothColor = new Map([["court_pro_se", blue], ["tm_unrepresented", accent]])
+bothColor = new Map([["court_pro_se", blue], ["appeals_pro_se", grey], ["tm_unrepresented", accent], ["cfpb_other", ink]])
 
 bothBaselineMonths = bothMonthly.filter(d => d.fiscal_year >= 2018 && d.fiscal_year <= 2022)
 // The baseline period: October 2017 to the end of September 2022.
 bothBaselineSpan = [{x1: d3.min(bothBaselineMonths, d => d.month), x2: d3.utcMonth.offset(d3.max(bothBaselineMonths, d => d.month), 1)}]
-bothLabel = new Map([["court_pro_se", "Lawsuits,\nno lawyer"], ["tm_unrepresented", "Trademarks,\nno attorney"]])
+bothLabel = new Map([["court_pro_se", "Lawsuits,\nno lawyer"], ["appeals_pro_se", "Appeals,\nno lawyer"],
+                     ["tm_unrepresented", "Trademarks,\nno attorney"], ["cfpb_other", "Consumer\ncomplaints"]])
+bothShift = new Map([["appeals_pro_se", -10], ["tm_unrepresented", 12]])
 bothEnd = [...bothLabel.keys()].map(s => d3.greatest(bothMonthly.filter(d => d.series === s), d => d.month))
 
 timingChart = (width) => Plot.plot({
   width,
   height: 420,
-  marginRight: 100,
+  marginRight: 110,
   x: {label: null},
-  y: {grid: true, zero: true, label: "↑ Filings per month (baseline monthly average = 100)"},
+  y: {type: "log", domain: [40, 800], ticks: [50, 100, 200, 400, 800], tickFormat: ",", grid: true,
+      label: "↑ Filings per month (baseline monthly average = 100, log scale)"},
   marks: [
     Plot.rectX(bothBaselineSpan, {x1: "x1", x2: "x2", fill: "currentColor", fillOpacity: 0.08}),
     Plot.text(bothBaselineSpan, {
       x: "x1", frameAnchor: "bottom", dy: -6, dx: 4, textAnchor: "start", fontSize: 10,
       text: () => "Baseline period", fill: "currentColor", fillOpacity: 0.7
     }),
-    Plot.ruleY([0]),
     Plot.ruleY([100], {stroke: "currentColor", strokeOpacity: 0.5, strokeDasharray: "5,4"}),
     Plot.ruleX([chatgpt, feeChange], {stroke: "currentColor", strokeOpacity: 0.35, strokeDasharray: "2,3"}),
     Plot.text([chatgpt], {
@@ -1188,12 +2087,14 @@ timingChart = (width) => Plot.plot({
       text: () => "New trademark fees\nand filing system\n18 January 2025", fill: "currentColor", fillOpacity: 0.7
     }),
     // Monthly counts: thin. HP trends: thick.
-    Plot.line(bothMonthly, {x: "month", y: "index", z: "series", stroke: d => bothColor.get(d.series), strokeWidth: 1, strokeOpacity: 0.5}),
-    Plot.line(bothMonthly, {x: "month", y: "trend_index", z: "series", stroke: d => bothColor.get(d.series), strokeWidth: 3}),
-    Plot.text(bothEnd, {
-      x: "month", y: "trend_index", text: d => bothLabel.get(d.series),
-      dx: 6, textAnchor: "start", fill: d => bothColor.get(d.series), fontWeight: 600, lineHeight: 1.1
-    }),
+    Plot.line(bothMonthly, {x: "month", y: "index", z: "series", stroke: d => bothColor.get(d.series), strokeWidth: 1, strokeOpacity: 0.35, clip: true}),
+    Plot.line(bothMonthly, {x: "month", y: "trend_index", z: "series", stroke: d => bothColor.get(d.series), strokeWidth: 2.5}),
+    // One text mark per series, because dy has to be a constant. Appeals and
+    // trademarks end close together, so their labels are moved apart.
+    ...bothEnd.map(d => Plot.text([d], {
+      x: "month", y: "trend_index", text: () => bothLabel.get(d.series), dy: bothShift.get(d.series) ?? 0,
+      dx: 6, textAnchor: "start", fill: bothColor.get(d.series), fontWeight: 600, lineHeight: 1.1
+    })),
     Plot.tip(bothMonthly, Plot.pointer({
       x: "month", y: "index", stroke: d => bothColor.get(d.series),
       title: d => [`${d.label}, ${monthName(d.month)}`, `${num(d.count)} filings`, `Index: ${d.index.toFixed(0)}`, `HP trend: ${d.trend_index.toFixed(0)}`].join("\n")
@@ -1204,7 +2105,7 @@ timingChart = (width) => Plot.plot({
 :::
 
 ::: {.callout-note collapse="true"}
-## Code: putting the two series on one scale
+## Code: putting the four series on one scale
 
 ```{.python include="scripts/analyze.py" snippet="decisions"}
 ```
@@ -1215,31 +2116,46 @@ timingChart = (width) => Plot.plot({
 
 </details>
 
-| Fiscal year | Pro se lawsuits, change from baseline period | Unrepresented trademark applications, change from baseline period |
-|---|---|---|
-| 2022 | {{< meta court.head_vs_baseline_2022 >}}% | {{< meta tm.head_vs_baseline_2022 >}}% |
-| 2023 | {{< meta court.head_vs_baseline_2023 >}}% | {{< meta tm.head_vs_baseline_2023 >}}% |
-| 2024 | {{< meta court.head_vs_baseline_2024 >}}% | {{< meta tm.head_vs_baseline_2024 >}}% |
-| 2025 | {{< meta court.head_vs_baseline_2025 >}}% | {{< meta tm.head_vs_baseline_2025 >}}% |
-| 2026 | {{< meta court.head_vs_baseline_2026 >}}% | {{< meta tm.head_vs_baseline_2026 >}}% |
+The table gives each series by fiscal year, as the change from its own baseline average.
 
-Pro se lawsuits were above their baseline in fiscal year {{< meta facts.court_pro_se_first_year_above >}}, the first year after ChatGPT's release, and rose in every year after it. Unrepresented trademark applications were below their baseline in 2023 and 2024. They passed it in fiscal year {{< meta facts.tm_unrepresented_first_year_above >}} and made most of their gain in {{< meta facts.latest_year >}}.
+| Fiscal year | Pro se lawsuits | Pro se appeals | Unrepresented trademark applications | Consumer complaints, except credit reporting |
+|---|---|---|---|---|
+| 2022 | {{< meta court.head_vs_baseline_2022 >}}% | {{< meta appeals.head_vs_baseline_2022 >}}% | {{< meta tm.head_vs_baseline_2022 >}}% | {{< meta cfpb.other_vs_baseline_2022 >}}% |
+| 2023 | {{< meta court.head_vs_baseline_2023 >}}% | {{< meta appeals.head_vs_baseline_2023 >}}% | {{< meta tm.head_vs_baseline_2023 >}}% | {{< meta cfpb.other_vs_baseline_2023 >}}% |
+| 2024 | {{< meta court.head_vs_baseline_2024 >}}% | {{< meta appeals.head_vs_baseline_2024 >}}% | {{< meta tm.head_vs_baseline_2024 >}}% | {{< meta cfpb.other_vs_baseline_2024 >}}% |
+| 2025 | {{< meta court.head_vs_baseline_2025 >}}% | {{< meta appeals.head_vs_baseline_2025 >}}% | {{< meta tm.head_vs_baseline_2025 >}}% | {{< meta cfpb.other_vs_baseline_2025 >}}% |
+| 2026 | {{< meta court.head_vs_baseline_2026 >}}% | {{< meta appeals.head_vs_baseline_2026 >}}% | {{< meta tm.head_vs_baseline_2026 >}}% | {{< meta cfpb.other_vs_baseline_2026 >}}% |
 
-Two features of the trademark series matter when reading that gap. First, its baseline is not flat. Unrepresented applications peaked in fiscal year {{< meta facts.tm_unrepresented_pre_peak_year >}}, during the pandemic, at {{< meta facts.tm_unrepresented_pre_peak_vs_baseline >}}% against the baseline average, and then fell. That fall overlaps with the first two years after ChatGPT's release, so part of the "below baseline" reading for 2023 and 2024 comes from it. Second, the rise gathers pace after the USPTO changed its form, its filing system and its fees in January 2025. Nothing comparable happened in the courts.
+**Lawsuits and appeals.** Pro se lawsuits were above their baseline in fiscal year {{< meta facts.court_pro_se_first_year_above >}}, the first year after ChatGPT's release, and rose in every year after it. Pro se appeals were level with their baseline in 2023 and rose from 2024, about a year behind. An appeal can only be filed after a district court has ruled, so that delay is what a rise in lawsuits alone would produce.
+
+**Trademarks.** Unrepresented trademark applications were below their baseline in 2023 and 2024. They passed it in fiscal year {{< meta facts.tm_unrepresented_first_year_above >}} and made most of their gain in {{< meta facts.latest_year >}}. Two features of the series matter when reading that gap. First, its baseline is not flat. Unrepresented applications peaked in fiscal year {{< meta facts.tm_unrepresented_pre_peak_year >}}, during the pandemic, at {{< meta facts.tm_unrepresented_pre_peak_vs_baseline >}}% against the baseline average, and then fell. That fall overlaps with the first two years after ChatGPT's release, so part of the "below baseline" reading for 2023 and 2024 comes from it. Second, the rise gathers pace after the USPTO changed its form, its filing system and its fees in January 2025. Nothing comparable happened in the courts.
+
+**Complaints.** Consumer complaints were already {{< meta cfpb.other_vs_baseline_2022 >}}% above their baseline average in fiscal year 2022, the last year before ChatGPT, and rose faster in every year after it. Their baseline is not flat either, but in the other direction from trademarks: the series was climbing through the baseline years.
 
 # Conclusion
 
-The two parts agree on the direction and disagree on the timing.
+The four parts agree on the direction and disagree on the timing.
 
-On the direction: in two unrelated systems, filings without a lawyer rose far more than filings through one. In the courts, non-prisoner cases filed by plaintiffs with a lawyer rose {{< meta court.represented_change_pct >}}% while pro se cases rose {{< meta court.head_change_pct >}}%. In trademarks, applications filed through an attorney changed by {{< meta tm.rep_change_pct >}}% while unrepresented ones rose {{< meta tm.head_change_pct >}}%. That is harder to explain by something particular to the courts or to the USPTO than either result is alone.
+On the direction: in each system, filings without a lawyer rose far more than the comparison group. In the district courts, non-prisoner cases filed by plaintiffs with a lawyer rose {{< meta court.represented_change_pct >}}% while pro se cases rose {{< meta court.head_change_pct >}}%. In the courts of appeals, appeals through a lawyer changed by {{< meta appeals.rep_change_pct >}}% while pro se appeals rose {{< meta appeals.head_change_pct >}}%. In trademarks, applications filed through an attorney changed by {{< meta tm.rep_change_pct >}}% while unrepresented ones rose {{< meta tm.head_change_pct >}}%. In consumer complaints, those made by phone, post, fax or referral changed by {{< meta cfpb.other_not_web_change_pct >}}% while those typed into the CFPB's website rose {{< meta cfpb.other_web_change_pct >}}%. That is harder to explain by something particular to one institution than any one result is alone.
 
-On the timing: the court series fits a simple account in which the rise follows the release of ChatGPT. The trademark series does not. Its rise came about two years later and coincides with a change in the USPTO's own form and fees. These data cannot say why the two differ. It may be that the trademark rise has a different cause; it may be that the fall from the pandemic peak hid an earlier one. Neither reading is tested here.
+On the timing: only the court series fits a simple account in which the rise follows the release of ChatGPT. Appeals rose a year later, which is what the lawsuits alone would produce. The trademark rise came about two years later and coincides with a change in the USPTO's own form and fees. The complaint rise began before ChatGPT and sped up after it. These data cannot say why the four differ.
 
-So the two results should not be read as one finding counted twice. The court result is the stronger of the two: it has a flat baseline, a rise in the first year, and a group that did not move (prisoners). The trademark result shows that the shift away from lawyers is not confined to lawsuits, but it adds little evidence on what caused it.
+So the four results should not be read as one finding counted four times. They differ in how much they add:
+
+- *Lawsuits* are the strongest result. The series has a flat baseline, a rise in the first year, and a group that did not move (prisoners).
+- *Appeals* are not independent of lawsuits. They show that the new pro se litigants carry on after losing, and that appeals through a lawyer did not rise with them. They do not add a second test.
+- *Trademarks* show that the shift away from lawyers is not confined to courts, but add little evidence on what caused it.
+- *Complaints* show the largest rise and the weakest link to LLMs. There is no group that could not have used one, and the surge in credit reporting complaints, which began in 2020, shows that this system can be flooded by template-driven filing with no LLM involved.
+
+None of the datasets records how a document was written. Showing that directly needs the text of the filings themselves, which is the approach of Shah and Levy (2026) and Cohen-Sasson (2026) for court complaints.
 
 # References
 
 Cohen-Sasson, O. (2026). The New Pro Se: Generative AI and the Surge in Federal Civil Self-Representation. Poster, AI for Law Workshop, International Conference on Machine Learning (ICML 2026). <https://icml.cc/virtual/2026/80615>. I have read only the abstract.
+
+Consumer Financial Protection Bureau. *Consumer Complaint Database*, file `complaints.csv.zip`. Retrieved December 22, 2026 from <https://www.consumerfinance.gov/data-research/consumer-complaints/>.
+
+Federal Judicial Center. *Integrated Database: Appellate cases filed, terminated, and pending from FY 2008 to present*, cumulative file `ap08on.zip`, dated November 24, 2026. Retrieved December 22, 2026 from <https://www.fjc.gov/research/idb/appellate-cases-filed-terminated-and-pending-fy-2008-present>. Field definitions are from the FJC's [appeals codebook](https://www.fjc.gov/sites/default/files/idb/codebooks/Appeals%20Codebook%202008%20Forward%20rev%2002102021.pdf).
 
 Federal Judicial Center. *Integrated Database: Civil cases filed, terminated, and pending from SY 1988 to present*, cumulative file `cv88on_0.zip`, dated November 24, 2026. Retrieved December 20, 2026 from <https://www.fjc.gov/research/idb/civil-cases-filed-terminated-and-pending-sy-1988-present>. Field definitions are from the FJC's [civil codebook](https://www.fjc.gov/sites/default/files/idb/codebooks/Civil%20Codebook%201988%20Forward%2010252023.pdf).
 

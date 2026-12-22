@@ -1,0 +1,34 @@
+- id: fjc-idb-appeals
+  publisher: Federal Judicial Center
+  title: "Integrated Database (IDB): appellate cases filed, terminated, and pending from FY 2008 to present"
+  file: "Appeals cumulative file, tab-delimited text (ap08on.zip)"
+  original_url: "https://www.fjc.gov/sites/default/files/idb/textfiles/ap08on.zip"
+  landing_url: "https://www.fjc.gov/research/idb/appellate-cases-filed-terminated-and-pending-fy-2008-present"
+  retrieved_at: "2026-12-22"
+  source_sha256: "c02f5820eedcf823cb7ccf0ea0ed05f1107bb63cffae34e9c5c5b3df341300c2"
+  geographic_scope: "The twelve regional U.S. courts of appeals"
+  temporal_scope: "Appeals terminated in fiscal years 2008-2026 and appeals pending on September 30, 2026. The article uses appeals docketed October 2009 - September 2026."
+  format: "Tab-delimited text, one row per appeal (about 1.0 million rows, 235 MB)"
+  fields_used:
+    CIRCUIT: Court of appeals
+    DKTDATE: Date the appeal was docketed
+    REOPEN: "Whether the appeal was reopened or remanded (-8 = a new appeal)"
+    APPTYPE: Type of appeal
+    NOS: Nature of suit of the case below
+    AGENCY: "Federal agency, for appeals from an agency"
+    PROSEFLE: "Whether the appellant, the appellee or both had no lawyer at filing"
+  notes: "scripts/fetch_data.py streams the file once and commits a table of counts under data/raw, with the source file's checksum in data/raw/manifest.json. No appeal-level record or party name is read or stored. The FJC replaces the file every quarter, so a later download will differ."
+
+- id: fjc-idb-appeals-codebook
+  publisher: Federal Judicial Center
+  title: "Integrated Data Base appeals documentation (Appeals Codebook 2008 Forward)"
+  original_url: "https://www.fjc.gov/sites/default/files/idb/codebooks/Appeals%20Codebook%202008%20Forward%20rev%2002102021.pdf"
+  retrieved_at: "2026-12-22"
+  format: PDF
+  notes: "Committed as data/raw/idb-appeals-codebook.pdf. Source of every code definition used in the article."
+
+- id: pro-se-filings-processed
+  publisher: "This site"
+  title: "Pro se filings investigation, processed annual series and case-type labels"
+  file: "investigations/pro-se-filings/data/processed/annual_groups.csv and case_types.csv"
+  notes: "The district-court series in the comparison chart, and the labels for nature-of-suit codes, are read from the earlier investigation's processed tables."

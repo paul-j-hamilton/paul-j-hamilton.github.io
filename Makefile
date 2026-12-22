@@ -14,7 +14,10 @@ reproduce:
 	python3 investigations/pro-se-filings/scripts/make_thumbnail.py
 	python3 investigations/trademark-self-filing/scripts/analyze.py
 	python3 investigations/trademark-self-filing/scripts/make_thumbnail.py
-	# Reads the two investigations above, so it must run after them.
+	# The appeals analysis reads the pro se filings tables, so it runs after it.
+	python3 investigations/pro-se-appeals/scripts/analyze.py
+	python3 investigations/cfpb-complaints/scripts/analyze.py
+	# Reads the four analyses above, so it must run after them.
 	python3 investigations/legal-work-without-lawyers/scripts/analyze.py
 	python3 investigations/legal-work-without-lawyers/scripts/make_thumbnail.py
 
@@ -23,6 +26,8 @@ refresh-data:
 	python3 investigations/oecd-rd-workforce/scripts/fetch_data.py
 	python3 investigations/pro-se-filings/scripts/fetch_data.py
 	python3 investigations/trademark-self-filing/scripts/fetch_data.py
+	python3 investigations/pro-se-appeals/scripts/fetch_data.py
+	python3 investigations/cfpb-complaints/scripts/fetch_data.py
 	$(MAKE) reproduce
 
 # Export the Shiny apps in demos/_source so they run in the browser (needs R and the shinylive package).

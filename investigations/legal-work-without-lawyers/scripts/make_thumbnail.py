@@ -17,9 +17,11 @@ OUTPUT = ARTICLE_DIR / "legal-work-without-lawyers.svg"
 
 WIDTH, HEIGHT = 800, 440                       # overall image size in pixels
 LEFT, RIGHT, TOP, BOTTOM = 60, 250, 30, 50     # margins around the plot area
-SERIES = [                                     # (series, label, colour, line width)
-    ("court_pro_se", "Lawsuits, no lawyer", "#2a78d6", 5),
-    ("tm_unrepresented", "Trademarks, no lawyer", "#eb6834", 5),
+SERIES = [                                     # (series, label, colour, line width, label shift in pixels)
+    ("cfpb_other", "Complaints", "#18223C", 4, 0),
+    ("court_pro_se", "Lawsuits", "#2a78d6", 4, 0),
+    ("appeals_pro_se", "Appeals", "#71858B", 4, -8),
+    ("tm_unrepresented", "Trademarks", "#eb6834", 4, 12),
 ]
 
 
@@ -49,14 +51,14 @@ def main() -> None:
         f'<text x="{x(years[0]):.1f}" y="{HEIGHT - 18}" fill="#18223C">{years[0]}</text>',
         f'<text x="{x(years[-1]):.1f}" y="{HEIGHT - 18}" text-anchor="end" fill="#18223C">{years[-1]}</text>',
     ]
-    for series, label, colour, width in SERIES:
+    for series, label, colour, width, shift in SERIES:
         points = sorted((int(r["fiscal_year"]), float(r["index"])) for r in rows if r["series"] == series)
         path = " ".join(f"{x(year):.1f},{y(index):.1f}" for year, index in points)
         last_year, last_index = points[-1]
         parts += [
             f'<polyline points="{path}" fill="none" stroke="{colour}" stroke-width="{width}" '
             'stroke-linejoin="round" stroke-linecap="round"/>',
-            f'<text x="{x(last_year) + 12:.1f}" y="{y(last_index) + 6:.1f}" fill="{colour}" '
+            f'<text x="{x(last_year) + 12:.1f}" y="{y(last_index) + 6 + shift:.1f}" fill="{colour}" '
             f'font-weight="600">{label}</text>',
         ]
     parts.append("</svg>")

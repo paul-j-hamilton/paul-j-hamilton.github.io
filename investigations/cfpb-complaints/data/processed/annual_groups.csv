@@ -1,0 +1,49 @@
+fiscal_year,series,label,count,index
+2015,other,All complaints except credit reporting,130728,82.6
+2016,other,All complaints except credit reporting,141794,89.6
+2017,other,All complaints except credit reporting,155412,98.2
+2018,other,All complaints except credit reporting,144780,91.5
+2019,other,All complaints except credit reporting,133616,84.4
+2020,other,All complaints except credit reporting,148193,93.7
+2021,other,All complaints except credit reporting,178252,112.6
+2022,other,All complaints except credit reporting,186357,117.8
+2023,other,All complaints except credit reporting,217633,137.5
+2024,other,All complaints except credit reporting,270018,170.6
+2025,other,All complaints except credit reporting,485167,306.6
+2026,other,All complaints except credit reporting,618512,390.9
+2015,credit_reporting,"Credit reporting, and complaints against the three credit bureaus",32680,12.5
+2016,credit_reporting,"Credit reporting, and complaints against the three credit bureaus",41837,16.0
+2017,credit_reporting,"Credit reporting, and complaints against the three credit bureaus",77193,29.6
+2018,credit_reporting,"Credit reporting, and complaints against the three credit bureaus",111324,42.7
+2019,credit_reporting,"Credit reporting, and complaints against the three credit bureaus",133135,51.0
+2020,credit_reporting,"Credit reporting, and complaints against the three credit bureaus",232090,89.0
+2021,credit_reporting,"Credit reporting, and complaints against the three credit bureaus",327287,125.5
+2022,credit_reporting,"Credit reporting, and complaints against the three credit bureaus",500203,191.8
+2023,credit_reporting,"Credit reporting, and complaints against the three credit bureaus",958538,367.5
+2024,credit_reporting,"Credit reporting, and complaints against the three credit bureaus",1931149,740.4
+2025,credit_reporting,"Credit reporting, and complaints against the three credit bureaus",4315773,1654.8
+2026,credit_reporting,"Credit reporting, and complaints against the three credit bureaus",6389439,2449.9
+2015,other_web,Except credit reporting: submitted on the website,94506,75.8
+2016,other_web,Except credit reporting: submitted on the website,101844,81.7
+2017,other_web,Except credit reporting: submitted on the website,119948,96.3
+2018,other_web,Except credit reporting: submitted on the website,110382,88.6
+2019,other_web,Except credit reporting: submitted on the website,99804,80.1
+2020,other_web,Except credit reporting: submitted on the website,112809,90.5
+2021,other_web,Except credit reporting: submitted on the website,145544,116.8
+2022,other_web,Except credit reporting: submitted on the website,154495,124.0
+2023,other_web,Except credit reporting: submitted on the website,195436,156.8
+2024,other_web,Except credit reporting: submitted on the website,244280,196.0
+2025,other_web,Except credit reporting: submitted on the website,460973,369.9
+2026,other_web,Except credit reporting: submitted on the website,591117,474.4
+2015,other_not_web,"Except credit reporting: phone, post, fax or referral",36222,107.7
+2016,other_not_web,"Except credit reporting: phone, post, fax or referral",39950,118.8
+2017,other_not_web,"Except credit reporting: phone, post, fax or referral",35464,105.4
+2018,other_not_web,"Except credit reporting: phone, post, fax or referral",34398,102.3
+2019,other_not_web,"Except credit reporting: phone, post, fax or referral",33812,100.5
+2020,other_not_web,"Except credit reporting: phone, post, fax or referral",35384,105.2
+2021,other_not_web,"Except credit reporting: phone, post, fax or referral",32708,97.3
+2022,other_not_web,"Except credit reporting: phone, post, fax or referral",31862,94.7
+2023,other_not_web,"Except credit reporting: phone, post, fax or referral",22197,66.0
+2024,other_not_web,"Except credit reporting: phone, post, fax or referral",25738,76.5
+2025,other_not_web,"Except credit reporting: phone, post, fax or referral",24194,71.9
+2026,other_not_web,"Except credit reporting: phone, post, fax or referral",27395,81.5

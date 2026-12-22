@@ -50,6 +50,40 @@ fiscal_year,series,venue,label,role,count,index
 2024,court_prisoner,Federal civil cases,Pro se prisoners,comparison,39184,96.5
 2025,court_prisoner,Federal civil cases,Pro se prisoners,comparison,41802,103.0
 2026,court_prisoner,Federal civil cases,Pro se prisoners,comparison,40069,98.7
+2010,appeals_pro_se,Federal civil appeals,"Pro se appellants, non-prisoner civil appeals",headline,4910,112.8
+2011,appeals_pro_se,Federal civil appeals,"Pro se appellants, non-prisoner civil appeals",headline,4764,109.4
+2012,appeals_pro_se,Federal civil appeals,"Pro se appellants, non-prisoner civil appeals",headline,5185,119.1
+2013,appeals_pro_se,Federal civil appeals,"Pro se appellants, non-prisoner civil appeals",headline,4896,112.4
+2014,appeals_pro_se,Federal civil appeals,"Pro se appellants, non-prisoner civil appeals",headline,4665,107.1
+2015,appeals_pro_se,Federal civil appeals,"Pro se appellants, non-prisoner civil appeals",headline,4963,114.0
+2016,appeals_pro_se,Federal civil appeals,"Pro se appellants, non-prisoner civil appeals",headline,4645,106.7
+2017,appeals_pro_se,Federal civil appeals,"Pro se appellants, non-prisoner civil appeals",headline,4631,106.4
+2018,appeals_pro_se,Federal civil appeals,"Pro se appellants, non-prisoner civil appeals",headline,4722,108.4
+2019,appeals_pro_se,Federal civil appeals,"Pro se appellants, non-prisoner civil appeals",headline,4821,110.7
+2020,appeals_pro_se,Federal civil appeals,"Pro se appellants, non-prisoner civil appeals",headline,4328,99.4
+2021,appeals_pro_se,Federal civil appeals,"Pro se appellants, non-prisoner civil appeals",headline,3764,86.4
+2022,appeals_pro_se,Federal civil appeals,"Pro se appellants, non-prisoner civil appeals",headline,4137,95.0
+2023,appeals_pro_se,Federal civil appeals,"Pro se appellants, non-prisoner civil appeals",headline,4395,100.9
+2024,appeals_pro_se,Federal civil appeals,"Pro se appellants, non-prisoner civil appeals",headline,5115,117.5
+2025,appeals_pro_se,Federal civil appeals,"Pro se appellants, non-prisoner civil appeals",headline,6367,146.2
+2026,appeals_pro_se,Federal civil appeals,"Pro se appellants, non-prisoner civil appeals",headline,7086,162.7
+2010,appeals_represented,Federal civil appeals,"Appellants with a lawyer, non-prisoner civil appeals",comparison,9667,112.1
+2011,appeals_represented,Federal civil appeals,"Appellants with a lawyer, non-prisoner civil appeals",comparison,9717,112.7
+2012,appeals_represented,Federal civil appeals,"Appellants with a lawyer, non-prisoner civil appeals",comparison,9518,110.4
+2013,appeals_represented,Federal civil appeals,"Appellants with a lawyer, non-prisoner civil appeals",comparison,9658,112.0
+2014,appeals_represented,Federal civil appeals,"Appellants with a lawyer, non-prisoner civil appeals",comparison,10123,117.4
+2015,appeals_represented,Federal civil appeals,"Appellants with a lawyer, non-prisoner civil appeals",comparison,9170,106.3
+2016,appeals_represented,Federal civil appeals,"Appellants with a lawyer, non-prisoner civil appeals",comparison,9152,106.1
+2017,appeals_represented,Federal civil appeals,"Appellants with a lawyer, non-prisoner civil appeals",comparison,8739,101.3
+2018,appeals_represented,Federal civil appeals,"Appellants with a lawyer, non-prisoner civil appeals",comparison,8960,103.9
+2019,appeals_represented,Federal civil appeals,"Appellants with a lawyer, non-prisoner civil appeals",comparison,8703,100.9
+2020,appeals_represented,Federal civil appeals,"Appellants with a lawyer, non-prisoner civil appeals",comparison,8932,103.6
+2021,appeals_represented,Federal civil appeals,"Appellants with a lawyer, non-prisoner civil appeals",comparison,8360,97.0
+2022,appeals_represented,Federal civil appeals,"Appellants with a lawyer, non-prisoner civil appeals",comparison,8158,94.6
+2023,appeals_represented,Federal civil appeals,"Appellants with a lawyer, non-prisoner civil appeals",comparison,7945,92.1
+2024,appeals_represented,Federal civil appeals,"Appellants with a lawyer, non-prisoner civil appeals",comparison,7284,84.5
+2025,appeals_represented,Federal civil appeals,"Appellants with a lawyer, non-prisoner civil appeals",comparison,7497,86.9
+2026,appeals_represented,Federal civil appeals,"Appellants with a lawyer, non-prisoner civil appeals",comparison,7423,86.1
 2010,tm_unrepresented,Trademark applications,Applications with no attorney,headline,73660,63.0
 2011,tm_unrepresented,Trademark applications,Applications with no attorney,headline,76843,65.7
 2012,tm_unrepresented,Trademark applications,Applications with no attorney,headline,76071,65.1
@@ -84,3 +118,27 @@ fiscal_year,series,venue,label,role,count,index
 2024,tm_represented,Trademark applications,Applications filed through an attorney,comparison,250126,97.1
 2025,tm_represented,Trademark applications,Applications filed through an attorney,comparison,253930,98.5
 2026,tm_represented,Trademark applications,Applications filed through an attorney,comparison,260003,100.9
+2015,cfpb_other,Consumer complaints,Complaints except credit reporting,headline,130728,82.6
+2016,cfpb_other,Consumer complaints,Complaints except credit reporting,headline,141794,89.6
+2017,cfpb_other,Consumer complaints,Complaints except credit reporting,headline,155412,98.2
+2018,cfpb_other,Consumer complaints,Complaints except credit reporting,headline,144780,91.5
+2019,cfpb_other,Consumer complaints,Complaints except credit reporting,headline,133616,84.4
+2020,cfpb_other,Consumer complaints,Complaints except credit reporting,headline,148193,93.7
+2021,cfpb_other,Consumer complaints,Complaints except credit reporting,headline,178252,112.6
+2022,cfpb_other,Consumer complaints,Complaints except credit reporting,headline,186357,117.8
+2023,cfpb_other,Consumer complaints,Complaints except credit reporting,headline,217633,137.5
+2024,cfpb_other,Consumer complaints,Complaints except credit reporting,headline,270018,170.6
+2025,cfpb_other,Consumer complaints,Complaints except credit reporting,headline,485167,306.6
+2026,cfpb_other,Consumer complaints,Complaints except credit reporting,headline,618512,390.9
+2015,cfpb_not_web,Consumer complaints,"Complaints by phone, post, fax or referral",comparison,36222,107.7
+2016,cfpb_not_web,Consumer complaints,"Complaints by phone, post, fax or referral",comparison,39950,118.8
+2017,cfpb_not_web,Consumer complaints,"Complaints by phone, post, fax or referral",comparison,35464,105.4
+2018,cfpb_not_web,Consumer complaints,"Complaints by phone, post, fax or referral",comparison,34398,102.3
+2019,cfpb_not_web,Consumer complaints,"Complaints by phone, post, fax or referral",comparison,33812,100.5
+2020,cfpb_not_web,Consumer complaints,"Complaints by phone, post, fax or referral",comparison,35384,105.2
+2021,cfpb_not_web,Consumer complaints,"Complaints by phone, post, fax or referral",comparison,32708,97.3
+2022,cfpb_not_web,Consumer complaints,"Complaints by phone, post, fax or referral",comparison,31862,94.7
+2023,cfpb_not_web,Consumer complaints,"Complaints by phone, post, fax or referral",comparison,22197,66.0
+2024,cfpb_not_web,Consumer complaints,"Complaints by phone, post, fax or referral",comparison,25738,76.5
+2025,cfpb_not_web,Consumer complaints,"Complaints by phone, post, fax or referral",comparison,24194,71.9
+2026,cfpb_not_web,Consumer complaints,"Complaints by phone, post, fax or referral",comparison,27395,81.5

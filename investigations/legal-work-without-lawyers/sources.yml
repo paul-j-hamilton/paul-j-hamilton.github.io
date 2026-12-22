@@ -9,3 +9,15 @@
   title: "Trademark self-filing investigation, processed annual and monthly series"
   file: "investigations/trademark-self-filing/data/processed/annual_groups.csv and monthly_filings.csv"
   notes: "The trademark series are read from the earlier investigation's processed tables (source: a public rebuild of USPTO trademark application records). See that investigation's sources.yml for the original source."
+
+- id: pro-se-appeals-processed
+  publisher: "This site"
+  title: "Pro se appeals analysis, processed annual and monthly series"
+  file: "investigations/pro-se-appeals/data/processed/annual_groups.csv and monthly_appeals.csv"
+  notes: "The appeals series are read from that analysis's processed tables (source: Federal Judicial Center Integrated Database, appeals file). See investigations/pro-se-appeals/sources.yml for the original source."
+
+- id: cfpb-complaints-processed
+  publisher: "This site"
+  title: "CFPB complaints analysis, processed annual and monthly series"
+  file: "investigations/cfpb-complaints/data/processed/annual_groups.csv and monthly_complaints.csv"
+  notes: "The complaint series are read from that analysis's processed tables (source: CFPB Consumer Complaint Database). See investigations/cfpb-complaints/sources.yml for the original source."
