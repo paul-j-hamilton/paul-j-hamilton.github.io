@@ -1,0 +1,20 @@
+- id: cfpb-consumer-complaints
+  publisher: Consumer Financial Protection Bureau
+  title: "Consumer Complaint Database"
+  file: "All complaints, CSV (complaints.csv.zip)"
+  original_url: "https://files.consumerfinance.gov/ccdb/complaints.csv.zip"
+  landing_url: "https://www.consumerfinance.gov/data-research/consumer-complaints/"
+  retrieved_at: "2026-12-22"
+  source_sha256: "9b3d10ccffc9b4648d398f5ee33a82f4d52183438036350a6b9bf27a9a797ba7"
+  geographic_scope: "United States"
+  temporal_scope: "Complaints received December 2011 - December 22, 2026. The article uses complaints received through November 2026, and draws series from October 2014."
+  format: "CSV, one row per complaint (about 20.0 million rows, 6 GB)"
+  fields_used:
+    "Date received": Date the CFPB received the complaint
+    Product: Financial product the complaint is about
+    State: State of the consumer
+    Tags: "Older American and servicemember tags (kept in the extract; not used in the article)"
+    "Submitted via": "Web, phone, postal mail, fax or referral"
+    Company: "Company the complaint was sent to (only whether it is one of the three national credit bureaus; the name is not stored)"
+    "Company response to consumer": How the company closed the complaint
+  notes: "The source file is too large to commit. scripts/fetch_data.py streams it once and commits two tables of counts under data/raw, with the source file's checksum in data/raw/manifest.json. No complaint-level record is stored. The file as downloaded has no consumer narrative column. The CFPB updates the file daily, so a later download will differ. The CFPB's file server refuses Python's downloader, so the script calls curl."

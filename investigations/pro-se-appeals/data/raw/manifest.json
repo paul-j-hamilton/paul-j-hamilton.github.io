@@ -1,0 +1,31 @@
+{
+  "retrieved_at_utc": "2026-12-22T16:43:21+00:00",
+  "source": {
+    "source_url": "https://www.fjc.gov/sites/default/files/idb/textfiles/ap08on.zip",
+    "sha256": "c02f5820eedcf823cb7ccf0ea0ed05f1107bb63cffae34e9c5c5b3df341300c2",
+    "bytes": 35792669,
+    "last_modified": "Tue, 24 Nov 2026 14:43:30 GMT"
+  },
+  "window": {
+    "first_docket_month": "2009-10",
+    "last_docket_month": "2026-09"
+  },
+  "source_records": {
+    "records_kept": 843476,
+    "records_read": 1012243
+  },
+  "files": [
+    {
+      "path": "idb-appeals-by-month.csv",
+      "sha256": "e643fc97104d10207d45df0925f97ceb475bb4db513b70bb75a14f457dd75776",
+      "bytes": 4522159,
+      "rows": 173690
+    },
+    {
+      "path": "idb-appeals-codebook.pdf",
+      "source_url": "https://www.fjc.gov/sites/default/files/idb/codebooks/Appeals%20Codebook%202008%20Forward%20rev%2002102021.pdf",
+      "sha256": "3df2fdf1ea3c8762b8efbe76bfe37a56dbbd373dbf66266a67a9a5bb4ab38e0b",
+      "bytes": 108251
+    }
+  ]
+}
