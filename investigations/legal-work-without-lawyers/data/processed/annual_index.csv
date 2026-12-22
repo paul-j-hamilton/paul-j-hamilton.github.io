@@ -1,0 +1,86 @@
+fiscal_year,series,venue,label,role,count,index
+2010,court_pro_se,Federal civil cases,"Pro se plaintiffs, non-prisoner cases",headline,16202,97.7
+2011,court_pro_se,Federal civil cases,"Pro se plaintiffs, non-prisoner cases",headline,17545,105.8
+2012,court_pro_se,Federal civil cases,"Pro se plaintiffs, non-prisoner cases",headline,18338,110.6
+2013,court_pro_se,Federal civil cases,"Pro se plaintiffs, non-prisoner cases",headline,17029,102.7
+2014,court_pro_se,Federal civil cases,"Pro se plaintiffs, non-prisoner cases",headline,16358,98.6
+2015,court_pro_se,Federal civil cases,"Pro se plaintiffs, non-prisoner cases",headline,17192,103.6
+2016,court_pro_se,Federal civil cases,"Pro se plaintiffs, non-prisoner cases",headline,16722,100.8
+2017,court_pro_se,Federal civil cases,"Pro se plaintiffs, non-prisoner cases",headline,17038,102.7
+2018,court_pro_se,Federal civil cases,"Pro se plaintiffs, non-prisoner cases",headline,17720,106.8
+2019,court_pro_se,Federal civil cases,"Pro se plaintiffs, non-prisoner cases",headline,17059,102.8
+2020,court_pro_se,Federal civil cases,"Pro se plaintiffs, non-prisoner cases",headline,15300,92.2
+2021,court_pro_se,Federal civil cases,"Pro se plaintiffs, non-prisoner cases",headline,15359,92.6
+2022,court_pro_se,Federal civil cases,"Pro se plaintiffs, non-prisoner cases",headline,17499,105.5
+2023,court_pro_se,Federal civil cases,"Pro se plaintiffs, non-prisoner cases",headline,20530,123.8
+2024,court_pro_se,Federal civil cases,"Pro se plaintiffs, non-prisoner cases",headline,23919,144.2
+2025,court_pro_se,Federal civil cases,"Pro se plaintiffs, non-prisoner cases",headline,31923,192.5
+2026,court_pro_se,Federal civil cases,"Pro se plaintiffs, non-prisoner cases",headline,36896,222.4
+2010,court_represented,Federal civil cases,"Plaintiffs with a lawyer, non-prisoner cases",comparison,120866,100.5
+2011,court_represented,Federal civil cases,"Plaintiffs with a lawyer, non-prisoner cases",comparison,127680,106.1
+2012,court_represented,Federal civil cases,"Plaintiffs with a lawyer, non-prisoner cases",comparison,138553,115.2
+2013,court_represented,Federal civil cases,"Plaintiffs with a lawyer, non-prisoner cases",comparison,166520,138.4
+2014,court_represented,Federal civil cases,"Plaintiffs with a lawyer, non-prisoner cases",comparison,173720,144.4
+2015,court_represented,Federal civil cases,"Plaintiffs with a lawyer, non-prisoner cases",comparison,150847,125.4
+2016,court_represented,Federal civil cases,"Plaintiffs with a lawyer, non-prisoner cases",comparison,145024,120.6
+2017,court_represented,Federal civil cases,"Plaintiffs with a lawyer, non-prisoner cases",comparison,116993,97.3
+2018,court_represented,Federal civil cases,"Plaintiffs with a lawyer, non-prisoner cases",comparison,123158,102.4
+2019,court_represented,Federal civil cases,"Plaintiffs with a lawyer, non-prisoner cases",comparison,122969,102.2
+2020,court_represented,Federal civil cases,"Plaintiffs with a lawyer, non-prisoner cases",comparison,120865,100.5
+2021,court_represented,Federal civil cases,"Plaintiffs with a lawyer, non-prisoner cases",comparison,120581,100.2
+2022,court_represented,Federal civil cases,"Plaintiffs with a lawyer, non-prisoner cases",comparison,113884,94.7
+2023,court_represented,Federal civil cases,"Plaintiffs with a lawyer, non-prisoner cases",comparison,123367,102.6
+2024,court_represented,Federal civil cases,"Plaintiffs with a lawyer, non-prisoner cases",comparison,118771,98.7
+2025,court_represented,Federal civil cases,"Plaintiffs with a lawyer, non-prisoner cases",comparison,125509,104.3
+2026,court_represented,Federal civil cases,"Plaintiffs with a lawyer, non-prisoner cases",comparison,142757,118.7
+2010,court_prisoner,Federal civil cases,Pro se prisoners,comparison,43097,106.2
+2011,court_prisoner,Federal civil cases,Pro se prisoners,comparison,43598,107.4
+2012,court_prisoner,Federal civil cases,Pro se prisoners,comparison,44914,110.6
+2013,court_prisoner,Federal civil cases,Pro se prisoners,comparison,46373,114.2
+2014,court_prisoner,Federal civil cases,Pro se prisoners,comparison,49885,122.9
+2015,court_prisoner,Federal civil cases,Pro se prisoners,comparison,41836,103.1
+2016,court_prisoner,Federal civil cases,Pro se prisoners,comparison,54387,134.0
+2017,court_prisoner,Federal civil cases,Pro se prisoners,comparison,45429,111.9
+2018,court_prisoner,Federal civil cases,Pro se prisoners,comparison,42149,103.8
+2019,court_prisoner,Federal civil cases,Pro se prisoners,comparison,43033,106.0
+2020,court_prisoner,Federal civil cases,Pro se prisoners,comparison,43096,106.2
+2021,court_prisoner,Federal civil cases,Pro se prisoners,comparison,37295,91.9
+2022,court_prisoner,Federal civil cases,Pro se prisoners,comparison,37401,92.1
+2023,court_prisoner,Federal civil cases,Pro se prisoners,comparison,40124,98.8
+2024,court_prisoner,Federal civil cases,Pro se prisoners,comparison,39184,96.5
+2025,court_prisoner,Federal civil cases,Pro se prisoners,comparison,41802,103.0
+2026,court_prisoner,Federal civil cases,Pro se prisoners,comparison,40069,98.7
+2010,tm_unrepresented,Trademark applications,Applications with no attorney,headline,73660,63.0
+2011,tm_unrepresented,Trademark applications,Applications with no attorney,headline,76843,65.7
+2012,tm_unrepresented,Trademark applications,Applications with no attorney,headline,76071,65.1
+2013,tm_unrepresented,Trademark applications,Applications with no attorney,headline,75528,64.6
+2014,tm_unrepresented,Trademark applications,Applications with no attorney,headline,77742,66.5
+2015,tm_unrepresented,Trademark applications,Applications with no attorney,headline,85178,72.8
+2016,tm_unrepresented,Trademark applications,Applications with no attorney,headline,90542,77.4
+2017,tm_unrepresented,Trademark applications,Applications with no attorney,headline,98457,84.2
+2018,tm_unrepresented,Trademark applications,Applications with no attorney,headline,106288,90.9
+2019,tm_unrepresented,Trademark applications,Applications with no attorney,headline,108788,93.0
+2020,tm_unrepresented,Trademark applications,Applications with no attorney,headline,132961,113.7
+2021,tm_unrepresented,Trademark applications,Applications with no attorney,headline,136703,116.9
+2022,tm_unrepresented,Trademark applications,Applications with no attorney,headline,99914,85.4
+2023,tm_unrepresented,Trademark applications,Applications with no attorney,headline,98415,84.2
+2024,tm_unrepresented,Trademark applications,Applications with no attorney,headline,109079,93.3
+2025,tm_unrepresented,Trademark applications,Applications with no attorney,headline,129488,110.7
+2026,tm_unrepresented,Trademark applications,Applications with no attorney,headline,187560,160.4
+2010,tm_represented,Trademark applications,Applications filed through an attorney,comparison,161457,62.7
+2011,tm_represented,Trademark applications,Applications filed through an attorney,comparison,176391,68.4
+2012,tm_represented,Trademark applications,Applications filed through an attorney,comparison,185525,72.0
+2013,tm_represented,Trademark applications,Applications filed through an attorney,comparison,190464,73.9
+2014,tm_represented,Trademark applications,Applications filed through an attorney,comparison,202227,78.5
+2015,tm_represented,Trademark applications,Applications filed through an attorney,comparison,214091,83.1
+2016,tm_represented,Trademark applications,Applications filed through an attorney,comparison,213987,83.0
+2017,tm_represented,Trademark applications,Applications filed through an attorney,comparison,221348,85.9
+2018,tm_represented,Trademark applications,Applications filed through an attorney,comparison,235823,91.5
+2019,tm_represented,Trademark applications,Applications filed through an attorney,comparison,241278,93.6
+2020,tm_represented,Trademark applications,Applications filed through an attorney,comparison,253729,98.5
+2021,tm_represented,Trademark applications,Applications filed through an attorney,comparison,291557,113.1
+2022,tm_represented,Trademark applications,Applications filed through an attorney,comparison,266088,103.3
+2023,tm_represented,Trademark applications,Applications filed through an attorney,comparison,252983,98.2
+2024,tm_represented,Trademark applications,Applications filed through an attorney,comparison,250126,97.1
+2025,tm_represented,Trademark applications,Applications filed through an attorney,comparison,253930,98.5
+2026,tm_represented,Trademark applications,Applications filed through an attorney,comparison,260003,100.9

@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 440" font-family="Inter, Arial, sans-serif" font-size="17">
+<rect width="800" height="440" fill="#F4F0E7"/>
+<line x1="60" x2="550" y1="235.8" y2="235.8" stroke="#18223C" stroke-opacity="0.35" stroke-dasharray="3,4"/>
+<line x1="60" x2="550" y1="390.0" y2="390.0" stroke="#18223C"/>
+<text x="52" y="241.8" text-anchor="end" fill="#18223C">100</text>
+<text x="52" y="396.0" text-anchor="end" fill="#18223C">0</text>
+<text x="60.0" y="422" fill="#18223C">2010</text>
+<text x="550.0" y="422" text-anchor="end" fill="#18223C">2026</text>
+<polyline points="60.0,239.4 90.6,226.9 121.2,219.5 151.9,231.7 182.5,238.0 213.1,230.3 243.8,234.6 274.4,231.7 305.0,225.4 335.6,231.5 366.2,247.9 396.9,247.2 427.5,227.4 458.1,199.1 488.8,167.7 519.4,93.2 550.0,47.1" fill="none" stroke="#2a78d6" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="562.0" y="53.1" fill="#2a78d6" font-weight="600">Lawsuits, no lawyer</text>
+<polyline points="60.0,292.9 90.6,288.7 121.2,289.6 151.9,290.4 182.5,287.5 213.1,277.8 243.8,270.7 274.4,260.2 305.0,249.9 335.6,246.6 366.2,214.7 396.9,209.8 427.5,258.3 458.1,260.2 488.8,246.2 519.4,219.3 550.0,142.7" fill="none" stroke="#eb6834" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="562.0" y="148.7" fill="#eb6834" font-weight="600">Trademarks, no lawyer</text>
+</svg>
