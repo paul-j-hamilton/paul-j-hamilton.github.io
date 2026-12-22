@@ -1,0 +1,470 @@
+---
+title: "Where do new PhDs go to work?"
+subtitle: "First jobs of U.S. doctorate recipients in industry and in universities, by field, 1990–2024"
+date: 2026-12-22
+date-modified: last-modified
+categories: [R&D labor force, innovation]
+image: sed-phd-industry.svg
+page-layout: article
+toc: true
+metadata-files: [data/processed/facts.yml]
+---
+
+::: {.investigation-meta}
+## Data card {.unlisted}
++ *Source:* National Center for Science and Engineering Statistics (NCSES), [Survey of Earned Doctorates](https://ncses.nsf.gov/surveys/earned-doctorates/2024) (SED), data tables from the 2018 to 2024 editions.\
++ *Data accessed:* December 22, 2026.\
++ *Population:* everyone who received a research doctorate from a U.S. university, {{< meta facts.first_year >}}–{{< meta facts.latest_year >}} ({{< meta facts.recipients_latest >}} people in {{< meta facts.latest_year >}}). The job figures cover those who had a definite job in the United States when they graduated ({{< meta facts.us_jobs_latest >}} in {{< meta facts.latest_year >}}).
+:::
+
+An [earlier article](../oecd-rd-workforce/index.qmd) measured what share of each country's workforce does research, and found that the countries with the most researchers are the ones where companies employ most of them. That was a count of everyone doing research at one moment. This article looks at the people entering: where the newest U.S. PhDs take their first job.
+
+It asks three questions:
+
+1. What share of new PhDs go to work in industry, and how has that changed?
+2. How different are the fields?
+3. What happened after 2022?
+
+The short answers: in {{< meta facts.first_year >}}, {{< meta facts.industry_pct_1990 >}}% of new PhDs with a job lined up in the United States were going to industry, and {{< meta facts.academe_pct_1990 >}}% to a university. By {{< meta facts.peak_share_year >}} industry's share was {{< meta facts.peak_share >}}%. The number of new PhDs taking university jobs barely changed in 35 years, at about {{< meta facts.academe_jobs_mean >}} a year, so nearly all the growth in doctorates went elsewhere. The shift is in every field. Then in {{< meta facts.latest_year >}} the industry share fell back to {{< meta facts.industry_pct_2024 >}}%, about where it was in 2020.
+
+# Preparing the data
+
+Every person who earns a research doctorate in the United States is asked to fill in the Survey of Earned Doctorates when they graduate. It asks what they will do next. NCSES publishes the answers each year as a set of tables. Three of them are used here:
+
+| Table | What it records |
+|---|---|
+| Postgraduation commitment | How many doctorate recipients there were, and the share with a *definite commitment*: a job or a postdoc already arranged |
+| Postgraduation plans | Of those with a definite commitment, the share going to a job and the share going to a postdoc |
+| Employment sector | Of those with a definite job in the United States, the share going to academe, government, industry or business, a nonprofit, or somewhere else |
+
+Each is broken out by broad field of doctorate.
+
+<details>
+<summary>[click for more details on data processing]</summary>
+
+`fetch_data.py` downloads the three tables from each of {{< meta facts.editions >}} editions and stacks every number in them into one file, `data/raw/sed-tables.csv`. The Excel files themselves are kept in `data/raw/tables/`, and `manifest.json` records the address and checksum of each.
+
+::: {.callout-note collapse="true"}
+## Code: the tables requested
+
+```{.python include="scripts/fetch_data.py" snippet="request"}
+```
+:::
+
+::: {.callout-note collapse="true"}
+## Code: matching row and column labels across editions
+
+```{.python include="scripts/fetch_data.py" snippet="labels"}
+```
+:::
+
+::: {.callout-note collapse="true"}
+## Code: reading the Excel files
+
+```{.python include="scripts/fetch_data.py" snippet="read-xlsx"}
+```
+
+```{.python include="scripts/fetch_data.py" snippet="parse"}
+```
+:::
+
+</details>
+
+## Processing decisions
+
+::: {.callout-warning}
+## Data Processing Decision: an annual series built from five editions
+
+Each edition prints only every fifth year. The 2024 edition has 1994, 1999 and so on to 2024; the 2023 edition has 1993, 1998 and so on. No single edition gives a year-by-year series. The five editions from 2020 to 2024 between them print every year from {{< meta facts.first_year >}} to {{< meta facts.latest_year >}}, so each year here is taken from the one edition that prints it.
+:::
+
+::: {.callout-warning}
+## Data Processing Decision: 14 newer fields added up into 8 older ones
+
+The editions up to 2022 group doctorates into 8 broad fields. The 2023 and 2024 editions use {{< meta facts.detailed_fields >}}: they split mathematics from computer science, for example, and life sciences into agricultural, biological and health sciences. To have one series for every year, the newer fields are added up into the older 8. The tables print a count and percentages of it, so each percentage is turned back into a count before adding.
+
+I checked this against two further editions. The 2018 and 2019 editions print the older 8 fields for years that the 2023 and 2024 editions print in the newer {{< meta facts.detailed_fields >}}. Across {{< meta facts.overlap_rows >}} field-years, the industry share from adding up never differs from the printed one by more than {{< meta facts.overlap_max_gap >}} percentage points, and the number of jobs never by more than {{< meta facts.overlap_max_jobs_gap >}}.
+:::
+
+::: {.callout-warning}
+## Assumption: "going to industry"
+
+A new PhD counts as going to industry if they reported a definite job in the United States, not a postdoc, with an employer in *industry or business*. NCSES includes self-employment in that group. Three kinds of graduate are therefore outside the main measure: those still looking for work when they filled in the survey (about three in ten), those going to a postdoc, and those with a job abroad. A [later section](#postdocs) brings postdocs back in.
+:::
+
+::: {.callout-important}
+## Limitation: plans, not outcomes
+
+The survey is filled in around graduation. It records the job a person had accepted, not the job they held a year later, and it says nothing about people who had no offer yet. If graduates without an offer end up in different sectors from those with one, the shares here are off by an amount the data cannot show.
+:::
+
+<details>
+<summary>[click to see the code]</summary>
+
+::: {.callout-note collapse="true"}
+## Code: the analytical decisions, as constants
+
+```{.python include="scripts/analyze.py" snippet="decisions"}
+```
+:::
+
+::: {.callout-note collapse="true"}
+## Code: choosing the edition for each year
+
+```{.python include="scripts/analyze.py" snippet="load"}
+```
+:::
+
+::: {.callout-note collapse="true"}
+## Code: adding fields up and building the annual series
+
+```{.python include="scripts/analyze.py" snippet="combine"}
+```
+:::
+
+::: {.callout-note collapse="true"}
+## Code: checking the added-up fields against older editions
+
+```{.python include="scripts/analyze.py" snippet="check"}
+```
+:::
+
+```{ojs}
+//| echo: false
+annual = FileAttachment("data/processed/annual_fields.csv").csv({typed: true})
+sectorMix = FileAttachment("data/processed/sector_mix.csv").csv({typed: true})
+detailed = FileAttachment("data/processed/detailed_fields.csv").csv({typed: true})
+
+// Shared colours and helpers.
+ink = "var(--ink, #18223C)"
+accent = "#eb6834"
+blue = "#2a78d6"
+grey = "#71858B"
+num = d3.format(",")
+allFields = annual.filter(d => d.field === "all")
+```
+
+</details>
+
+# The shift to industry
+
+The chart shows, for each year's new PhDs with a definite job in the United States, the share going to each kind of employer.
+
+```{ojs}
+//| echo: false
+// Drawn by sectorChart(), defined in the "Code: creating the chart" box inside the toggle below.
+sectorChart(width)
+```
+
+<details>
+<summary>[click to see details and code for the chart]</summary>
+
+::: {.callout-note .code-only collapse="true"}
+## Code: creating the chart
+
+```{ojs}
+//| code-fold: false
+
+sectorColor = new Map([["industry", accent], ["academe", blue], ["government", ink], ["nonprofit", grey], ["other", grey]])
+sectorEnd = [...sectorColor.keys()].map(s => d3.greatest(sectorMix.filter(d => d.sector === s), d => d.year))
+// Several lines end close together, so their labels are moved apart.
+sectorShift = new Map([["industry", -8], ["academe", 9], ["government", -12], ["nonprofit", 1], ["other", 14]])
+
+sectorChart = (width) => Plot.plot({
+  width,
+  height: 420,
+  marginRight: 125,
+  x: {label: "Year of doctorate", tickFormat: d => String(d)},
+  y: {grid: true, zero: true, label: "↑ Share of new PhDs with a definite U.S. job (%)"},
+  marks: [
+    Plot.ruleY([0]),
+    Plot.line(sectorMix, {
+      x: "year", y: "pct", z: "sector", stroke: d => sectorColor.get(d.sector),
+      strokeWidth: d => d.sector === "industry" || d.sector === "academe" ? 3 : 1.5,
+      strokeDasharray: d => d.sector === "other" ? "3,3" : null
+    }),
+    // One text mark per series, because dy has to be a constant.
+    ...sectorEnd.map(d => Plot.text([d], {
+      x: "year", y: "pct", text: () => d.label, dy: sectorShift.get(d.sector) ?? 0,
+      dx: 6, textAnchor: "start", fill: sectorColor.get(d.sector), fontWeight: 600
+    })),
+    Plot.tip(sectorMix, Plot.pointer({
+      x: "year", y: "pct", stroke: d => sectorColor.get(d.sector),
+      title: d => [`${d.label}, ${d.year}`, `${d.pct}% of definite U.S. jobs`, `About ${num(d.jobs)} people`].join("\n")
+    }))
+  ]
+})
+```
+:::
+
+::: {.callout-warning}
+## Data Processing Decision: "other or unknown"
+
+The dashed line is mostly jobs in elementary and secondary schools, which NCSES does not count as academe, plus answers that did not name a sector. Most of it comes from doctorates in education.
+:::
+
+</details>
+
+Industry's share was about a fifth in the early 1990s. It rose in the late 1990s, fell back after 2001 to a low of {{< meta facts.industry_pct_2004 >}}% in {{< meta facts.low_year >}}, and then climbed, with a dip around 2010, until {{< meta facts.peak_share_year >}}. In {{< meta facts.crossover_year >}} more new PhDs took jobs in industry than in universities for the first time. Government and nonprofit employers each took between 4% and 9% throughout.
+
+Shares can hide what happened to the numbers. The next chart shows the same two main sectors as counts of people.
+
+```{ojs}
+//| echo: false
+// Drawn by jobsChart(), defined in the "Code: creating the chart" box inside the toggle below.
+jobsChart(width)
+```
+
+<details>
+<summary>[click to see details and code for the chart]</summary>
+
+::: {.callout-note .code-only collapse="true"}
+## Code: creating the chart
+
+```{ojs}
+//| code-fold: false
+
+twoSectors = sectorMix.filter(d => d.sector === "industry" || d.sector === "academe")
+twoEnd = ["industry", "academe"].map(s => d3.greatest(twoSectors.filter(d => d.sector === s), d => d.year))
+
+jobsChart = (width) => Plot.plot({
+  width,
+  height: 400,
+  marginLeft: 55,
+  marginRight: 125,
+  x: {label: "Year of doctorate", tickFormat: d => String(d)},
+  y: {grid: true, zero: true, label: "↑ New PhDs with a definite U.S. job in the sector"},
+  marks: [
+    Plot.ruleY([0]),
+    Plot.line(twoSectors, {x: "year", y: "jobs", z: "sector", stroke: d => sectorColor.get(d.sector), strokeWidth: 3}),
+    ...twoEnd.map(d => Plot.text([d], {
+      x: "year", y: "jobs", text: () => d.label, dy: d.sector === "academe" ? 10 : -6,
+      dx: 6, textAnchor: "start", fill: sectorColor.get(d.sector), fontWeight: 600
+    })),
+    Plot.tip(twoSectors, Plot.pointer({
+      x: "year", y: "jobs", stroke: d => sectorColor.get(d.sector),
+      title: d => [`${d.label}, ${d.year}`, `About ${num(d.jobs)} new PhDs`, `${d.pct}% of definite U.S. jobs`].join("\n")
+    }))
+  ]
+})
+```
+:::
+
+::: {.callout-warning}
+## Data Processing Decision: counts are rebuilt from percentages
+
+The tables give the number of people with a definite U.S. job and the percentage in each sector, to one decimal place. The counts here are that number times that percentage, so each is accurate to within a handful of people.
+:::
+
+</details>
+
+| | {{< meta facts.first_year >}} | {{< meta facts.low_year >}} | {{< meta facts.pre_pandemic_year >}} | {{< meta facts.peak_jobs_year >}} | {{< meta facts.latest_year >}} |
+|---|---|---|---|---|---|
+| New PhDs with a definite U.S. job | {{< meta facts.us_jobs_1990 >}} | {{< meta facts.us_jobs_2004 >}} | {{< meta facts.us_jobs_2019 >}} | {{< meta facts.us_jobs_2023 >}} | {{< meta facts.us_jobs_2024 >}} |
+| …in academe | {{< meta facts.academe_jobs_1990 >}} | {{< meta facts.academe_jobs_2004 >}} | {{< meta facts.academe_jobs_2019 >}} | {{< meta facts.academe_jobs_2023 >}} | {{< meta facts.academe_jobs_2024 >}} |
+| …in industry or business | {{< meta facts.industry_jobs_1990 >}} | {{< meta facts.industry_jobs_2004 >}} | {{< meta facts.industry_jobs_2019 >}} | {{< meta facts.industry_jobs_2023 >}} | {{< meta facts.industry_jobs_2024 >}} |
+
+The number of new PhDs taking a university job has stayed between {{< meta facts.academe_jobs_min >}} and {{< meta facts.academe_jobs_max >}} in every year since {{< meta facts.first_year >}}. Over the same years the number of doctorates awarded rose from {{< meta facts.recipients_first >}} to {{< meta facts.recipients_latest >}}. Universities trained many more PhDs and hired about the same number. Industry took {{< meta facts.industry_jobs_1990 >}} in {{< meta facts.first_year >}} and {{< meta facts.peak_jobs >}} at the peak in {{< meta facts.peak_jobs_year >}}, {{< meta facts.industry_jobs_peak_ratio >}} times as many.
+
+# By field
+
+Each panel shows one broad field. The orange line is the share of that field's new PhDs with a definite U.S. job who were going to industry. The grey line is the same share for all fields together.
+
+```{ojs}
+//| echo: false
+// Drawn by fieldChart(), defined in the "Code: creating the chart" box inside the toggle below.
+fieldChart(width)
+```
+
+<details>
+<summary>[click to see details and code for the chart]</summary>
+
+::: {.callout-note .code-only collapse="true"}
+## Code: creating the chart
+
+```{ojs}
+//| code-fold: false
+
+byField = annual.filter(d => d.field !== "all")
+// Panels in order of the industry share in the latest year.
+fieldOrder = d3.sort(byField.filter(d => d.year === 2024), d => -d.industry_pct).map(d => d.label)
+// The all-fields line, repeated in every panel.
+backdrop = fieldOrder.flatMap(label => allFields.map(d => ({...d, panel: label})))
+columns = width < 560 ? 2 : 4
+
+fieldChart = (width) => Plot.plot({
+  width,
+  height: (columns === 2 ? 4 : 2) * 190 + 40,
+  marginLeft: 40,
+  fx: {label: null, axis: null},
+  fy: {label: null, axis: null},
+  x: {label: null, ticks: [1990, 2000, 2010, 2020], tickFormat: d => String(d)},
+  y: {grid: true, domain: [0, 85], label: "↑ Share going to industry (%)"},
+  marks: [
+    Plot.frame({stroke: "currentColor", strokeOpacity: 0.15}),
+    Plot.line(backdrop, {
+      fx: d => fieldOrder.indexOf(d.panel) % columns, fy: d => Math.floor(fieldOrder.indexOf(d.panel) / columns),
+      x: "year", y: "industry_pct", stroke: grey, strokeWidth: 1.25
+    }),
+    Plot.line(byField, {
+      fx: d => fieldOrder.indexOf(d.label) % columns, fy: d => Math.floor(fieldOrder.indexOf(d.label) / columns),
+      x: "year", y: "industry_pct", stroke: accent, strokeWidth: 2.5
+    }),
+    Plot.text(fieldOrder, {
+      fx: d => fieldOrder.indexOf(d) % columns, fy: d => Math.floor(fieldOrder.indexOf(d) / columns),
+      frameAnchor: "top-left", dx: 6, dy: 6, text: d => d, fontWeight: 600, lineWidth: 12
+    }),
+    Plot.tip(byField, Plot.pointer({
+      fx: d => fieldOrder.indexOf(d.label) % columns, fy: d => Math.floor(fieldOrder.indexOf(d.label) / columns),
+      x: "year", y: "industry_pct",
+      title: d => [
+        `${d.label}, ${d.year}`,
+        `${d.industry_pct}% of definite U.S. jobs were in industry`,
+        `About ${num(d.industry_jobs)} of ${num(d.us_jobs)} people`,
+        `(All fields: ${allFields.find(a => a.year === d.year).industry_pct}%)`
+      ].join("\n")
+    }))
+  ]
+})
+```
+:::
+
+</details>
+
+| Field | {{< meta facts.first_year >}} | {{< meta facts.low_year >}} | {{< meta facts.pre_pandemic_year >}} | 2022 | 2023 | {{< meta facts.latest_year >}} |
+|---|---|---|---|---|---|---|
+| Engineering | {{< meta facts.engineering_industry_pct_1990 >}}% | {{< meta facts.engineering_industry_pct_2004 >}}% | {{< meta facts.engineering_industry_pct_2019 >}}% | {{< meta facts.engineering_industry_pct_2022 >}}% | {{< meta facts.engineering_industry_pct_2023 >}}% | {{< meta facts.engineering_industry_pct_2024 >}}% |
+| Physical and earth sciences | {{< meta facts.physical_earth_sciences_industry_pct_1990 >}}% | {{< meta facts.physical_earth_sciences_industry_pct_2004 >}}% | {{< meta facts.physical_earth_sciences_industry_pct_2019 >}}% | {{< meta facts.physical_earth_sciences_industry_pct_2022 >}}% | {{< meta facts.physical_earth_sciences_industry_pct_2023 >}}% | {{< meta facts.physical_earth_sciences_industry_pct_2024 >}}% |
+| Mathematics and computer sciences | {{< meta facts.math_computer_sciences_industry_pct_1990 >}}% | {{< meta facts.math_computer_sciences_industry_pct_2004 >}}% | {{< meta facts.math_computer_sciences_industry_pct_2019 >}}% | {{< meta facts.math_computer_sciences_industry_pct_2022 >}}% | {{< meta facts.math_computer_sciences_industry_pct_2023 >}}% | {{< meta facts.math_computer_sciences_industry_pct_2024 >}}% |
+| Life sciences | {{< meta facts.life_sciences_industry_pct_1990 >}}% | {{< meta facts.life_sciences_industry_pct_2004 >}}% | {{< meta facts.life_sciences_industry_pct_2019 >}}% | {{< meta facts.life_sciences_industry_pct_2022 >}}% | {{< meta facts.life_sciences_industry_pct_2023 >}}% | {{< meta facts.life_sciences_industry_pct_2024 >}}% |
+| Psychology and social sciences | {{< meta facts.psychology_social_sciences_industry_pct_1990 >}}% | {{< meta facts.psychology_social_sciences_industry_pct_2004 >}}% | {{< meta facts.psychology_social_sciences_industry_pct_2019 >}}% | {{< meta facts.psychology_social_sciences_industry_pct_2022 >}}% | {{< meta facts.psychology_social_sciences_industry_pct_2023 >}}% | {{< meta facts.psychology_social_sciences_industry_pct_2024 >}}% |
+| Other fields | {{< meta facts.other_industry_pct_1990 >}}% | {{< meta facts.other_industry_pct_2004 >}}% | {{< meta facts.other_industry_pct_2019 >}}% | {{< meta facts.other_industry_pct_2022 >}}% | {{< meta facts.other_industry_pct_2023 >}}% | {{< meta facts.other_industry_pct_2024 >}}% |
+| Humanities and arts | {{< meta facts.humanities_arts_industry_pct_1990 >}}% | {{< meta facts.humanities_arts_industry_pct_2004 >}}% | {{< meta facts.humanities_arts_industry_pct_2019 >}}% | {{< meta facts.humanities_arts_industry_pct_2022 >}}% | {{< meta facts.humanities_arts_industry_pct_2023 >}}% | {{< meta facts.humanities_arts_industry_pct_2024 >}}% |
+| Education | {{< meta facts.education_industry_pct_1990 >}}% | {{< meta facts.education_industry_pct_2004 >}}% | {{< meta facts.education_industry_pct_2019 >}}% | {{< meta facts.education_industry_pct_2022 >}}% | {{< meta facts.education_industry_pct_2023 >}}% | {{< meta facts.education_industry_pct_2024 >}}% |
+
+: Share of new PhDs with a definite U.S. job who were going to industry {.striped}
+
+The fields start in very different places, and the gaps have not closed. Engineering and the physical sciences have sent most of their job-takers to industry for the whole period. The humanities and education send about one in ten. But the direction is the same everywhere: the industry share is higher in {{< meta facts.latest_year >}} than in {{< meta facts.low_year >}} in all {{< meta facts.fields_total >}} fields.
+
+The largest changes are in mathematics and computer sciences and in the life sciences. In {{< meta facts.low_year >}}, {{< meta facts.math_computer_sciences_industry_pct_2004 >}}% of mathematics and computer science PhDs with a job were going to industry; in 2022 it was {{< meta facts.math_computer_sciences_industry_pct_2022 >}}%. In the life sciences the share went from {{< meta facts.life_sciences_industry_pct_2004 >}}% to {{< meta facts.life_sciences_industry_pct_2022 >}}%.
+
+## Finer fields
+
+The two latest editions split the 8 fields into {{< meta facts.detailed_fields >}}. They print only two years in every five, so the chart below compares three of those years: {{< meta facts.low_year >}} (hollow circle), 2023 (tick) and {{< meta facts.latest_year >}} (filled circle).
+
+```{ojs}
+//| echo: false
+// Drawn by detailChart(), defined in the "Code: creating the chart" box inside the toggle below.
+detailChart(width)
+```
+
+<details>
+<summary>[click to see details and code for the chart]</summary>
+
+::: {.callout-note .code-only collapse="true"}
+## Code: creating the chart
+
+```{ojs}
+//| code-fold: false
+
+// One row per field, with the three years side by side.
+detailRows = d3.sort(
+  d3.groups(detailed, d => d.label).map(([label, rows]) => ({
+    label,
+    low: rows.find(d => d.year === 2004).industry_pct,
+    peak: rows.find(d => d.year === 2023).industry_pct,
+    latest: rows.find(d => d.year === 2024).industry_pct,
+    jobs: rows.find(d => d.year === 2024).us_jobs
+  })),
+  d => -d.latest
+)
+
+detailChart = (width) => Plot.plot({
+  width,
+  height: 30 * detailRows.length + 50,
+  marginLeft: width < 560 ? 170 : 270,
+  marginRight: 20,
+  x: {grid: true, domain: [0, 85], label: "Share of definite U.S. jobs that were in industry (%) →"},
+  y: {label: null, domain: detailRows.map(d => d.label)},
+  marks: [
+    Plot.link(detailRows, {x1: "low", x2: "latest", y1: "label", y2: "label", stroke: accent, strokeWidth: 2}),
+    Plot.tickX(detailRows, {x: "peak", y: "label", stroke: ink, strokeWidth: 2}),
+    Plot.dot(detailRows, {x: "low", y: "label", stroke: accent, fill: "var(--bs-body-bg, white)", r: 4.5}),
+    Plot.dot(detailRows, {x: "latest", y: "label", fill: accent, r: 4.5}),
+    Plot.tip(detailRows, Plot.pointerY({
+      x: "latest", y: "label",
+      title: d => [
+        d.label,
+        `2004: ${d.low}% going to industry`,
+        `2023: ${d.peak}%`,
+        `2024: ${d.latest}% (of ${num(d.jobs)} with a definite U.S. job)`
+      ].join("\n")
+    }))
+  ]
+})
+```
+:::
+
+::: {.callout-important}
+## Issue: field definitions changed in 2021
+
+From 2021 the survey codes each doctorate with a newer and much longer list of fields. NCSES rebuilt the earlier years to match, but warns that fields before 2021 may not be fully comparable with fields after. A small part of any change across 2021 in a single field may come from that.
+:::
+
+</details>
+
+Splitting the fields shows where the change was sharpest. Computer science went from {{< meta facts.fine_computer_sciences_industry_pct_2004 >}}% in {{< meta facts.low_year >}}, to {{< meta facts.fine_computer_sciences_industry_pct_2023 >}}% in 2023. Mathematics and statistics went from {{< meta facts.fine_mathematics_statistics_industry_pct_2004 >}}% to {{< meta facts.fine_mathematics_statistics_industry_pct_2023 >}}%, and biological and biomedical sciences from {{< meta facts.fine_biological_sciences_industry_pct_2004 >}}% to {{< meta facts.fine_biological_sciences_industry_pct_2023 >}}%. Within the social sciences, psychology ({{< meta facts.fine_psychology_industry_pct_2024 >}}% in {{< meta facts.latest_year >}}) sends more to industry than the other social sciences ({{< meta facts.fine_social_sciences_industry_pct_2024 >}}%).
+
+# Postdocs {#postdocs}
+
+Everything so far leaves out people going to a postdoc, and that matters more in some fields than others. In the life sciences and the physical sciences, more than half of those with a definite plan are going to a postdoc, so "the share of job-takers going to industry" describes a minority of graduates.
+
+The table adds postdocs back. The last column is the share of *everyone with a definite plan*, job or postdoc, who had a job in U.S. industry.
+
+| Field | Going to a postdoc, {{< meta facts.latest_year >}} | Of job-takers, share in industry, {{< meta facts.latest_year >}} | Of everyone with a definite plan, share in industry, {{< meta facts.first_year >}} | Same, {{< meta facts.latest_year >}} |
+|---|---|---|---|---|
+| Engineering | {{< meta facts.engineering_postdoc_pct_2024 >}}% | {{< meta facts.engineering_industry_pct_2024 >}}% | {{< meta facts.engineering_industry_pct_of_plans_1990 >}}% | {{< meta facts.engineering_industry_pct_of_plans_2024 >}}% |
+| Mathematics and computer sciences | {{< meta facts.math_computer_sciences_postdoc_pct_2024 >}}% | {{< meta facts.math_computer_sciences_industry_pct_2024 >}}% | {{< meta facts.math_computer_sciences_industry_pct_of_plans_1990 >}}% | {{< meta facts.math_computer_sciences_industry_pct_of_plans_2024 >}}% |
+| Physical and earth sciences | {{< meta facts.physical_earth_sciences_postdoc_pct_2024 >}}% | {{< meta facts.physical_earth_sciences_industry_pct_2024 >}}% | {{< meta facts.physical_earth_sciences_industry_pct_of_plans_1990 >}}% | {{< meta facts.physical_earth_sciences_industry_pct_of_plans_2024 >}}% |
+| Life sciences | {{< meta facts.life_sciences_postdoc_pct_2024 >}}% | {{< meta facts.life_sciences_industry_pct_2024 >}}% | {{< meta facts.life_sciences_industry_pct_of_plans_1990 >}}% | {{< meta facts.life_sciences_industry_pct_of_plans_2024 >}}% |
+| Psychology and social sciences | {{< meta facts.psychology_social_sciences_postdoc_pct_2024 >}}% | {{< meta facts.psychology_social_sciences_industry_pct_2024 >}}% | {{< meta facts.psychology_social_sciences_industry_pct_of_plans_1990 >}}% | {{< meta facts.psychology_social_sciences_industry_pct_of_plans_2024 >}}% |
+| Other fields | {{< meta facts.other_postdoc_pct_2024 >}}% | {{< meta facts.other_industry_pct_2024 >}}% | {{< meta facts.other_industry_pct_of_plans_1990 >}}% | {{< meta facts.other_industry_pct_of_plans_2024 >}}% |
+| Humanities and arts | {{< meta facts.humanities_arts_postdoc_pct_2024 >}}% | {{< meta facts.humanities_arts_industry_pct_2024 >}}% | {{< meta facts.humanities_arts_industry_pct_of_plans_1990 >}}% | {{< meta facts.humanities_arts_industry_pct_of_plans_2024 >}}% |
+| Education | {{< meta facts.education_postdoc_pct_2024 >}}% | {{< meta facts.education_industry_pct_2024 >}}% | {{< meta facts.education_industry_pct_of_plans_1990 >}}% | {{< meta facts.education_industry_pct_of_plans_2024 >}}% |
+| **All fields** | {{< meta facts.postdoc_pct_latest >}}% | {{< meta facts.industry_pct_2024 >}}% | {{< meta facts.industry_pct_of_plans_1990 >}}% | {{< meta facts.industry_pct_of_plans_2024 >}}% |
+
+On this wider measure the shift is still there but the levels are lower. Across all fields, {{< meta facts.industry_pct_of_plans_1990 >}}% of new PhDs with a definite plan had a U.S. industry job in {{< meta facts.first_year >}}, {{< meta facts.industry_pct_of_plans_2023 >}}% in 2023 and {{< meta facts.industry_pct_of_plans_2024 >}}% in {{< meta facts.latest_year >}}. The share with a U.S. university job fell from {{< meta facts.academe_pct_of_plans_1990 >}}% to {{< meta facts.academe_pct_of_plans_2024 >}}%. Postdocs grew over the same period, from {{< meta facts.postdoc_pct_first >}}% of definite plans to {{< meta facts.postdoc_pct_latest >}}%.
+
+::: {.callout-important}
+## Limitation: a postdoc is not a sector
+
+Most postdocs are at universities, but some are at companies, government laboratories and hospitals, and the survey tables do not say how many. The wider measure counts every postdoc as "not industry", which understates industry a little.
+:::
+
+# After 2022
+
+The industry share peaked at {{< meta facts.peak_share >}}% in {{< meta facts.peak_share_year >}} and the number of new PhDs going to industry peaked at {{< meta facts.peak_jobs >}} in {{< meta facts.peak_jobs_year >}}. In {{< meta facts.latest_year >}} the number was {{< meta facts.industry_jobs_2024 >}}: {{< meta facts.industry_jobs_fall >}} fewer in one year, a fall of {{< meta facts.industry_jobs_fall_pct >}}%. The number taking university jobs changed by {{< meta facts.academe_jobs_change_since_peak >}}. Between 2023 and {{< meta facts.latest_year >}} the industry share fell in {{< meta facts.fields_fell_latest >}} of {{< meta facts.fields_total >}} fields. Measured from the higher of 2022 and 2023, it fell by {{< meta facts.life_sciences_fall_from_peak >}} percentage points in the life sciences, {{< meta facts.physical_earth_sciences_fall_from_peak >}} in the physical and earth sciences, and {{< meta facts.math_computer_sciences_fall_from_peak >}} in mathematics and computer sciences.
+
+There are two readings, and these tables cannot separate them.
+
+::: {.callout-important}
+## Issue: the survey question changed in 2024
+
+NCSES reworded the answer option for having a job (as opposed to a postdoc) in the 2024 survey, and warns that earlier years may not be comparable for the items built on it. The sector table is built on it. Some of the fall between 2023 and {{< meta facts.latest_year >}} may therefore come from the question and not from the job market.
+:::
+
+The other reading is that companies hired fewer new PhDs. Two things in the data are consistent with that. The fall is largest in science fields where industry hires many PhDs, and small in the humanities and education. And the 2022 and 2023 values were themselves unusual: the share rose by eight percentage points between 2020 and 2022, faster than at any other time in the series, so part of the fall is a return to the earlier path. The {{< meta facts.latest_year >}} share of {{< meta facts.industry_pct_2024 >}}% is close to the {{< meta facts.industry_pct_2020 >}}% of 2020 and above every year before that.
+
+One more year of data, asked with the new wording both times, would show which reading is closer.
+
+# Conclusion
+
+Over 35 years the first job of a new U.S. PhD moved from universities to companies. The number going to universities stayed near {{< meta facts.academe_jobs_mean >}} a year while the number of doctorates grew by more than half, and the number going to industry tripled before falling back in {{< meta facts.latest_year >}}. The shift happened in every field, from different starting points, and was largest in the life sciences, mathematics and computer science.
+
+This is the flow that lies behind the stock in the [earlier article](../oecd-rd-workforce/index.qmd). A country where business employs most researchers gets that way one cohort at a time, and in the United States each cohort since the mid-2000s has leaned further toward industry than the one before.
+
+Three things these tables cannot show. They record plans at graduation, not careers. They leave out the three in ten graduates with no offer yet. And they do not say what the industry jobs are: a PhD chemist running experiments at a drug company and one working as a management consultant are both "industry or business". Whether new PhDs in industry are doing research is the question that matters most for the size of the research workforce, and it needs a different survey.
+
+# References
+
+National Center for Science and Engineering Statistics. *Survey of Earned Doctorates*, data tables on postgraduation commitments, postgraduation plans and employment sector by broad field of doctorate, from the editions for 2018 (NSF 20-301), 2019 (NSF 21-308), 2020 (NSF 22-300), 2021 (NSF 23-300), 2022 (NSF 24-300), 2023 (NSF 24-336) and 2024 (NSF 25-349). Retrieved December 22, 2026 from <https://ncses.nsf.gov/surveys/earned-doctorates/2024>. The notes on field definitions and on the 2024 question wording are in the survey's technical notes at the same address.

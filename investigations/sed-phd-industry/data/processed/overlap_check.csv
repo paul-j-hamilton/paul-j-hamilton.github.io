@@ -1,0 +1,81 @@
+year,field,label,older_edition,newer_edition,us_jobs_printed,us_jobs_added_up,industry_pct_printed,industry_pct_added_up,gap
+1998,life_sciences,Life sciences,2018,2023,1817,1817,28.6,28.6,0.0
+1998,physical_earth_sciences,Physical and earth sciences,2018,2023,1204,1204,66.1,66.1,0.0
+1998,math_computer_sciences,Mathematics and computer sciences,2018,2023,917,917,44.8,44.8,0.0
+1998,psychology_social_sciences,Psychology and social sciences,2018,2023,2881,2901,19.0,19.0,0.0
+1998,engineering,Engineering,2018,2023,2586,2586,73.7,73.7,0.0
+1998,education,Education,2018,2023,3678,3678,6.9,6.9,0.0
+1998,humanities_arts,Humanities and arts,2018,2023,2305,2285,7.3,7.2,-0.1
+1998,other,Other fields,2018,2023,1215,1215,14.0,14.0,0.0
+2003,life_sciences,Life sciences,2018,2023,1755,1755,25.0,24.9,-0.1
+2003,physical_earth_sciences,Physical and earth sciences,2018,2023,970,970,58.4,58.3,-0.1
+2003,math_computer_sciences,Mathematics and computer sciences,2018,2023,725,725,28.7,28.7,0.0
+2003,psychology_social_sciences,Psychology and social sciences,2018,2023,2889,2904,17.2,17.1,-0.1
+2003,engineering,Engineering,2018,2023,1744,1744,62.7,62.7,0.0
+2003,education,Education,2018,2023,3829,3829,4.7,4.7,0.0
+2003,humanities_arts,Humanities and arts,2018,2023,2564,2549,5.2,5.2,0.0
+2003,other,Other fields,2018,2023,1160,1160,11.4,11.4,0.0
+2008,life_sciences,Life sciences,2018,2023,1995,1995,28.1,28.1,0.0
+2008,physical_earth_sciences,Physical and earth sciences,2018,2023,1021,1021,59.2,59.2,0.0
+2008,math_computer_sciences,Mathematics and computer sciences,2018,2023,1219,1219,53.1,53.1,0.0
+2008,psychology_social_sciences,Psychology and social sciences,2018,2023,2835,2856,14.1,14.1,0.0
+2008,engineering,Engineering,2018,2023,2805,2805,73.7,73.7,0.0
+2008,education,Education,2018,2023,3760,3760,4.0,4.0,0.0
+2008,humanities_arts,Humanities and arts,2018,2023,2148,2127,3.1,3.0,-0.1
+2008,other,Other fields,2018,2023,1490,1490,11.7,11.8,0.1
+2013,life_sciences,Life sciences,2018,2023,1971,1971,29.3,29.3,0.0
+2013,physical_earth_sciences,Physical and earth sciences,2018,2023,965,965,62.2,62.1,-0.1
+2013,math_computer_sciences,Mathematics and computer sciences,2018,2023,1310,1310,57.0,57.0,0.0
+2013,psychology_social_sciences,Psychology and social sciences,2018,2023,2639,2655,15.1,15.0,-0.1
+2013,engineering,Engineering,2018,2023,2595,2595,73.2,73.2,0.0
+2013,education,Education,2018,2023,2321,2321,4.5,4.5,0.0
+2013,humanities_arts,Humanities and arts,2018,2023,1932,1916,4.5,4.4,-0.1
+2013,other,Other fields,2018,2023,1300,1300,8.2,8.2,0.0
+2018,life_sciences,Life sciences,2018,2023,2817,2815,37.5,37.4,-0.1
+2018,physical_earth_sciences,Physical and earth sciences,2018,2023,1515,1517,67.7,67.6,-0.1
+2018,math_computer_sciences,Mathematics and computer sciences,2018,2023,1721,1716,61.2,61.3,0.1
+2018,psychology_social_sciences,Psychology and social sciences,2018,2023,3072,3070,21.2,21.2,0.0
+2018,engineering,Engineering,2018,2023,3626,3625,74.4,74.5,0.1
+2018,education,Education,2018,2023,2656,2650,6.5,6.4,-0.1
+2018,humanities_arts,Humanities and arts,2018,2023,1993,1996,6.9,6.9,0.0
+2018,other,Other fields,2018,2023,1522,1518,11.6,11.6,0.0
+1999,life_sciences,Life sciences,2019,2024,1681,1681,29.8,29.8,0.0
+1999,physical_earth_sciences,Physical and earth sciences,2019,2024,1127,1127,65.6,65.6,0.0
+1999,math_computer_sciences,Mathematics and computer sciences,2019,2024,877,877,43.7,43.7,0.0
+1999,psychology_social_sciences,Psychology and social sciences,2019,2024,2933,2952,20.1,20.2,0.1
+1999,engineering,Engineering,2019,2024,2265,2265,74.2,74.2,0.0
+1999,education,Education,2019,2024,3788,3788,6.9,6.9,0.0
+1999,humanities_arts,Humanities and arts,2019,2024,2422,2403,6.4,6.3,-0.1
+1999,other,Other fields,2019,2024,1174,1174,14.5,14.5,0.0
+2004,life_sciences,Life sciences,2019,2024,1565,1565,23.6,23.6,0.0
+2004,physical_earth_sciences,Physical and earth sciences,2019,2024,800,800,53.6,53.6,0.0
+2004,math_computer_sciences,Mathematics and computer sciences,2019,2024,741,741,29.4,29.5,0.1
+2004,psychology_social_sciences,Psychology and social sciences,2019,2024,2663,2679,13.4,13.4,0.0
+2004,engineering,Engineering,2019,2024,1726,1726,61.8,61.8,0.0
+2004,education,Education,2019,2024,3697,3697,3.9,3.9,0.0
+2004,humanities_arts,Humanities and arts,2019,2024,2407,2391,4.2,4.2,0.0
+2004,other,Other fields,2019,2024,1271,1271,10.3,10.3,0.0
+2009,life_sciences,Life sciences,2019,2024,2029,2029,25.3,25.3,0.0
+2009,physical_earth_sciences,Physical and earth sciences,2019,2024,1029,1029,55.8,55.8,0.0
+2009,math_computer_sciences,Mathematics and computer sciences,2019,2024,1232,1232,49.7,49.7,0.0
+2009,psychology_social_sciences,Psychology and social sciences,2019,2024,2947,2972,14.6,14.5,-0.1
+2009,engineering,Engineering,2019,2024,2606,2606,73.1,73.1,0.0
+2009,education,Education,2019,2024,3696,3696,4.1,4.1,0.0
+2009,humanities_arts,Humanities and arts,2019,2024,2161,2136,3.4,3.3,-0.1
+2009,other,Other fields,2019,2024,1479,1479,10.8,10.7,-0.1
+2014,life_sciences,Life sciences,2019,2024,1907,1907,31.3,31.3,0.0
+2014,physical_earth_sciences,Physical and earth sciences,2019,2024,1076,1076,63.0,63.0,0.0
+2014,math_computer_sciences,Mathematics and computer sciences,2019,2024,1335,1335,59.3,59.3,0.0
+2014,psychology_social_sciences,Psychology and social sciences,2019,2024,2605,2622,16.5,16.4,-0.1
+2014,engineering,Engineering,2019,2024,2736,2736,72.1,72.1,0.0
+2014,education,Education,2019,2024,2101,2101,3.6,3.6,0.0
+2014,humanities_arts,Humanities and arts,2019,2024,1767,1750,4.6,4.6,0.0
+2014,other,Other fields,2019,2024,1275,1275,10.8,10.8,0.0
+2019,life_sciences,Life sciences,2019,2024,3005,3001,42.4,42.3,-0.1
+2019,physical_earth_sciences,Physical and earth sciences,2019,2024,1616,1615,69.0,69.0,0.0
+2019,math_computer_sciences,Mathematics and computer sciences,2019,2024,1877,1875,63.8,63.8,0.0
+2019,psychology_social_sciences,Psychology and social sciences,2019,2024,3145,3142,21.6,21.7,0.1
+2019,engineering,Engineering,2019,2024,3666,3665,74.3,74.3,0.0
+2019,education,Education,2019,2024,2608,2605,5.6,5.6,0.0
+2019,humanities_arts,Humanities and arts,2019,2024,1927,1930,7.5,7.5,0.0
+2019,other,Other fields,2019,2024,1580,1581,12.4,12.4,0.0

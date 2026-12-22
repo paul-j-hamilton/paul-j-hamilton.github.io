@@ -1,0 +1,223 @@
+{
+  "retrieved_at_utc": "2026-12-22T17:45:16+00:00",
+  "source": "National Center for Science and Engineering Statistics, Survey of Earned Doctorates",
+  "extract": {
+    "path": "sed-tables.csv",
+    "sha256": "c4d26eff457ac9b2c0c6dbd8e4a8c245019d04487bedcae92ce26c066ce389b8",
+    "bytes": 536339,
+    "rows": 7630,
+    "suppressed_values": 8
+  },
+  "files": [
+    {
+      "path": "tables/nsf20301-tab042.xlsx",
+      "source_url": "https://ncses.nsf.gov/pubs/nsf20301/assets/data-tables/tables/nsf20301-tab042.xlsx",
+      "survey_year": 2018,
+      "table": "commitment",
+      "title": "Postgraduation commitment of doctorate recipients, by broad field of study: Selected years, 1998\u20132018",
+      "sha256": "77874ebe3eec521914ca791a8e867bc4c60b73732348a3d7097f501b6bc0bb4b",
+      "bytes": 7970,
+      "values": 180
+    },
+    {
+      "path": "tables/nsf20301-tab044.xlsx",
+      "source_url": "https://ncses.nsf.gov/pubs/nsf20301/assets/data-tables/tables/nsf20301-tab044.xlsx",
+      "survey_year": 2018,
+      "table": "plans",
+      "title": "Postgraduation plans of doctorate recipients with definite commitments, by broad field of study: Selected years, 1998\u20132018",
+      "sha256": "a381c0d1fe2bdaffb78eedfdb2341a7b18833b9370920b100a279d5e526cd2a3",
+      "bytes": 7886,
+      "values": 180
+    },
+    {
+      "path": "tables/nsf20301-tab046.xlsx",
+      "source_url": "https://ncses.nsf.gov/pubs/nsf20301/assets/data-tables/tables/nsf20301-tab046.xlsx",
+      "survey_year": 2018,
+      "table": "sector",
+      "title": "Employment sector of doctorate recipients with definite postgraduation commitments for employment in the United States, by broad field of study: Selected years, 1998\u20132018",
+      "sha256": "f7a8a978ad2a3ba2cb5c499eb256ceae039ca86b008cae6ecb5725cb746dbbed",
+      "bytes": 8843,
+      "values": 270
+    },
+    {
+      "path": "tables/nsf21308-tab042.xlsx",
+      "source_url": "https://ncses.nsf.gov/pubs/nsf21308/assets/data-tables/tables/nsf21308-tab042.xlsx",
+      "survey_year": 2019,
+      "table": "commitment",
+      "title": "Postgraduation commitment of doctorate recipients, by broad field of study: Selected years, 1999\u20132019",
+      "sha256": "bd9b63438035acdd4e6be6760f7b4320aa0854f3c7563064d8cb84cf2f67bd0e",
+      "bytes": 8178,
+      "values": 180
+    },
+    {
+      "path": "tables/nsf21308-tab044.xlsx",
+      "source_url": "https://ncses.nsf.gov/pubs/nsf21308/assets/data-tables/tables/nsf21308-tab044.xlsx",
+      "survey_year": 2019,
+      "table": "plans",
+      "title": "Postgraduation plans of doctorate recipients with definite commitments, by broad field of study: Selected years, 1999\u20132019",
+      "sha256": "dd04329eeedcd05bd55f038b4de1728318b5a38a20ba4f42c0c768351f2383b2",
+      "bytes": 8093,
+      "values": 180
+    },
+    {
+      "path": "tables/nsf21308-tab046.xlsx",
+      "source_url": "https://ncses.nsf.gov/pubs/nsf21308/assets/data-tables/tables/nsf21308-tab046.xlsx",
+      "survey_year": 2019,
+      "table": "sector",
+      "title": "Employment sector of doctorate recipients with definite postgraduation commitments for employment in the United States, by broad field of study: Selected years, 1999\u20132019",
+      "sha256": "18c8aa8ea2620c2b05eb6bf82c02505b9ff6efe1934cd56c83536e1f2971e6bc",
+      "bytes": 9087,
+      "values": 270
+    },
+    {
+      "path": "tables/nsf22300-tab042.xlsx",
+      "source_url": "https://ncses.nsf.gov/pubs/nsf22300/assets/data-tables/tables/nsf22300-tab042.xlsx",
+      "survey_year": 2020,
+      "table": "commitment",
+      "title": "Postgraduation commitment of doctorate recipients, by broad field of study: Selected years, 1990\u20132020",
+      "sha256": "f677f05d8021e0834d66294833ec4f92288f1a8a9531b17fe3ad3b4880efbcec",
+      "bytes": 8897,
+      "values": 252
+    },
+    {
+      "path": "tables/nsf22300-tab044.xlsx",
+      "source_url": "https://ncses.nsf.gov/pubs/nsf22300/assets/data-tables/tables/nsf22300-tab044.xlsx",
+      "survey_year": 2020,
+      "table": "plans",
+      "title": "Postgraduation plans of doctorate recipients with definite commitments, by broad field of study: Selected years, 1990\u20132020",
+      "sha256": "814eee5fc98475fd6b8612022d8372cff60126aa208505a73bd6d9f25569f491",
+      "bytes": 8783,
+      "values": 252
+    },
+    {
+      "path": "tables/nsf22300-tab046.xlsx",
+      "source_url": "https://ncses.nsf.gov/pubs/nsf22300/assets/data-tables/tables/nsf22300-tab046.xlsx",
+      "survey_year": 2020,
+      "table": "sector",
+      "title": "Employment sector of doctorate recipients with definite postgraduation commitments for employment in the United States, by broad field of study: Selected years, 1990\u20132020",
+      "sha256": "948990cc99a2c3b05ef9bddf10e9ee80b5f728002619b64de4e372b60ba69c59",
+      "bytes": 10022,
+      "values": 378
+    },
+    {
+      "path": "tables/nsf23300-tab002-001.xlsx",
+      "source_url": "https://ncses.nsf.gov/pubs/nsf23300/assets/data-tables/tables/nsf23300-tab002-001.xlsx",
+      "survey_year": 2021,
+      "table": "commitment",
+      "title": "Postgraduation commitment of research doctorate recipients, by historical broad field of doctorate: Selected years, 1991\u20132021",
+      "sha256": "23a9b958ae3012d0381baaf2a19259ac5765fd1f772812b53d3750f352c5c328",
+      "bytes": 9995,
+      "values": 308
+    },
+    {
+      "path": "tables/nsf23300-tab002-003.xlsx",
+      "source_url": "https://ncses.nsf.gov/pubs/nsf23300/assets/data-tables/tables/nsf23300-tab002-003.xlsx",
+      "survey_year": 2021,
+      "table": "plans",
+      "title": "Postgraduation plans of research doctorate recipients with definite commitments, by historical broad field of doctorate: Selected years, 1991\u20132021",
+      "sha256": "5cdcaaee50c993ec401ce9b3b46da01aa86619eeccef77ab8cd01f1da1b990f5",
+      "bytes": 9923,
+      "values": 308
+    },
+    {
+      "path": "tables/nsf23300-tab002-006.xlsx",
+      "source_url": "https://ncses.nsf.gov/pubs/nsf23300/assets/data-tables/tables/nsf23300-tab002-006.xlsx",
+      "survey_year": 2021,
+      "table": "sector",
+      "title": "Employment sector of research doctorate recipients with definite postgraduation commitments for employment in the United States, by historical broad field of doctorate: Selected years, 1991\u20132021",
+      "sha256": "be5996704b3cee55a3c407d0002ab65da905ae5aa3909190817302e9715c9fbb",
+      "bytes": 11359,
+      "values": 462
+    },
+    {
+      "path": "tables/nsf24300-tab002-001.xlsx",
+      "source_url": "https://ncses.nsf.gov/pubs/nsf24300/assets/data-tables/tables/nsf24300-tab002-001.xlsx",
+      "survey_year": 2022,
+      "table": "commitment",
+      "title": "Postgraduation commitment of research doctorate recipients, by historical broad field of doctorate: Selected years, 1992\u20132022",
+      "sha256": "398c6b2e7729d040328c3a50496cc8fbc8150e32fad04063a6c122c55c5e43f1",
+      "bytes": 9925,
+      "values": 308
+    },
+    {
+      "path": "tables/nsf24300-tab002-003.xlsx",
+      "source_url": "https://ncses.nsf.gov/pubs/nsf24300/assets/data-tables/tables/nsf24300-tab002-003.xlsx",
+      "survey_year": 2022,
+      "table": "plans",
+      "title": "Postgraduation plans of research doctorate recipients with definite commitments, by historical broad field of doctorate: Selected years, 1992\u20132022",
+      "sha256": "cbf991e25c2b93930f8cbbf66e1145ee1c0eb62b8ff4034d2f61ca8e6afe5916",
+      "bytes": 10004,
+      "values": 308
+    },
+    {
+      "path": "tables/nsf24300-tab002-006.xlsx",
+      "source_url": "https://ncses.nsf.gov/pubs/nsf24300/assets/data-tables/tables/nsf24300-tab002-006.xlsx",
+      "survey_year": 2022,
+      "table": "sector",
+      "title": "Employment sector of research doctorate recipients with definite postgraduation commitments for employment in the United States, by historical broad field of doctorate: Selected years, 1992\u20132022",
+      "sha256": "5538165b269e19980a99b0657e4c3d997f77083f9113687582fdb3c25c5822e1",
+      "bytes": 11467,
+      "values": 462
+    },
+    {
+      "path": "tables/nsf24336-tab002-001.xlsx",
+      "source_url": "https://ncses.nsf.gov/pubs/nsf24336/assets/data-tables/tables/nsf24336-tab002-001.xlsx",
+      "survey_year": 2023,
+      "table": "commitment",
+      "title": "Postgraduation commitment of research doctorate recipients, by trend broad field of doctorate: Selected years, 1993\u20132023",
+      "sha256": "322b53bc8591058b695225305a51892102a85c890f76dfe03729d48895cf9e08",
+      "bytes": 11543,
+      "values": 476
+    },
+    {
+      "path": "tables/nsf24336-tab002-003.xlsx",
+      "source_url": "https://ncses.nsf.gov/pubs/nsf24336/assets/data-tables/tables/nsf24336-tab002-003.xlsx",
+      "survey_year": 2023,
+      "table": "plans",
+      "title": "Postgraduation plans of research doctorate recipients with definite commitments, by trend broad field of doctorate: Selected years, 1993\u20132023",
+      "sha256": "b80348f5b621e581de1f825b4df204ab2d59d98db7d5903b0d6af02be133133d",
+      "bytes": 11472,
+      "values": 476
+    },
+    {
+      "path": "tables/nsf24336-tab002-006.xlsx",
+      "source_url": "https://ncses.nsf.gov/pubs/nsf24336/assets/data-tables/tables/nsf24336-tab002-006.xlsx",
+      "survey_year": 2023,
+      "table": "sector",
+      "title": "Employment sector of research doctorate recipients with definite postgraduation commitments for non-postdoc employment in the United States, by trend broad field of doctorate: Selected years, 1993\u20132023",
+      "sha256": "d9b9761a20c9370aaa1e7fe28010c0ac9f2486a0e56819da572d66426a03dd1a",
+      "bytes": 13692,
+      "values": 714
+    },
+    {
+      "path": "tables/nsf25349-tab002-001.xlsx",
+      "source_url": "https://ncses.nsf.gov/pubs/nsf25349/assets/data-tables/tables/nsf25349-tab002-001.xlsx",
+      "survey_year": 2024,
+      "table": "commitment",
+      "title": "Postgraduation commitment of research doctorate recipients, by trend broad field of doctorate: Selected years, 1994\u20132024",
+      "sha256": "1396dfc24d394699c046bdbb6aa67db4acb12ebef72e38b28427342a9ab3c5b6",
+      "bytes": 11579,
+      "values": 476
+    },
+    {
+      "path": "tables/nsf25349-tab002-003.xlsx",
+      "source_url": "https://ncses.nsf.gov/pubs/nsf25349/assets/data-tables/tables/nsf25349-tab002-003.xlsx",
+      "survey_year": 2024,
+      "table": "plans",
+      "title": "Postgraduation plans of research doctorate recipients with definite commitments, by trend broad field of doctorate: Selected years, 1994\u20132024",
+      "sha256": "c0dc86a3f05136f2b858924943b5ac0f1726f913580241ecfbc0204da89e4beb",
+      "bytes": 11473,
+      "values": 476
+    },
+    {
+      "path": "tables/nsf25349-tab002-006.xlsx",
+      "source_url": "https://ncses.nsf.gov/pubs/nsf25349/assets/data-tables/tables/nsf25349-tab002-006.xlsx",
+      "survey_year": 2024,
+      "table": "sector",
+      "title": "Employment sector of research doctorate recipients with definite postgraduation commitments for non-postdoc employment in the United States, by trend broad field of doctorate: Selected years, 1994\u20132024",
+      "sha256": "f6c6a4a9adb25c0b5c04abcf9134477b788b539710ef500a664da00375ef1e9b",
+      "bytes": 13700,
+      "values": 714
+    }
+  ]
+}

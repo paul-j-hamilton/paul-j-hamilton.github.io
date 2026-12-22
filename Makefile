@@ -14,6 +14,8 @@ reproduce:
 	python3 investigations/pro-se-filings/scripts/make_thumbnail.py
 	python3 investigations/trademark-self-filing/scripts/analyze.py
 	python3 investigations/trademark-self-filing/scripts/make_thumbnail.py
+	python3 investigations/sed-phd-industry/scripts/analyze.py
+	python3 investigations/sed-phd-industry/scripts/make_thumbnail.py
 	# The appeals analysis reads the pro se filings tables, so it runs after it.
 	python3 investigations/pro-se-appeals/scripts/analyze.py
 	python3 investigations/cfpb-complaints/scripts/analyze.py
@@ -26,6 +28,7 @@ refresh-data:
 	python3 investigations/oecd-rd-workforce/scripts/fetch_data.py
 	python3 investigations/pro-se-filings/scripts/fetch_data.py
 	python3 investigations/trademark-self-filing/scripts/fetch_data.py
+	python3 investigations/sed-phd-industry/scripts/fetch_data.py
 	python3 investigations/pro-se-appeals/scripts/fetch_data.py
 	python3 investigations/cfpb-complaints/scripts/fetch_data.py
 	$(MAKE) reproduce
