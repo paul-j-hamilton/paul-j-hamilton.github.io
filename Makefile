@@ -14,6 +14,9 @@ reproduce:
 	python3 investigations/pro-se-filings/scripts/make_thumbnail.py
 	python3 investigations/trademark-self-filing/scripts/analyze.py
 	python3 investigations/trademark-self-filing/scripts/make_thumbnail.py
+	# Reads the two investigations above, so it must run after them.
+	python3 investigations/legal-work-without-lawyers/scripts/analyze.py
+	python3 investigations/legal-work-without-lawyers/scripts/make_thumbnail.py
 
 # Deliberately download new raw snapshots, then rebuild. Review and commit the changes.
 refresh-data:

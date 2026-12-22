@@ -1,0 +1,409 @@
+month,fiscal_year,series,venue,label,count,index,trend_index
+2009-10-01,2010,court_pro_se,Federal civil cases,"Pro se plaintiffs, non-prisoner cases",1345,97.3,96.4
+2009-11-01,2010,court_pro_se,Federal civil cases,"Pro se plaintiffs, non-prisoner cases",1206,87.2,96.7
+2009-12-01,2010,court_pro_se,Federal civil cases,"Pro se plaintiffs, non-prisoner cases",1357,98.2,97.0
+2010-01-01,2010,court_pro_se,Federal civil cases,"Pro se plaintiffs, non-prisoner cases",1192,86.2,97.4
+2010-02-01,2010,court_pro_se,Federal civil cases,"Pro se plaintiffs, non-prisoner cases",1203,87.0,97.7
+2010-03-01,2010,court_pro_se,Federal civil cases,"Pro se plaintiffs, non-prisoner cases",1515,109.6,98.0
+2010-04-01,2010,court_pro_se,Federal civil cases,"Pro se plaintiffs, non-prisoner cases",1297,93.8,98.3
+2010-05-01,2010,court_pro_se,Federal civil cases,"Pro se plaintiffs, non-prisoner cases",1308,94.6,98.6
+2010-06-01,2010,court_pro_se,Federal civil cases,"Pro se plaintiffs, non-prisoner cases",1471,106.4,98.9
+2010-07-01,2010,court_pro_se,Federal civil cases,"Pro se plaintiffs, non-prisoner cases",1435,103.8,99.2
+2010-08-01,2010,court_pro_se,Federal civil cases,"Pro se plaintiffs, non-prisoner cases",1458,105.5,99.5
+2010-09-01,2010,court_pro_se,Federal civil cases,"Pro se plaintiffs, non-prisoner cases",1415,102.4,99.8
+2010-10-01,2011,court_pro_se,Federal civil cases,"Pro se plaintiffs, non-prisoner cases",1487,107.6,100.1
+2010-11-01,2011,court_pro_se,Federal civil cases,"Pro se plaintiffs, non-prisoner cases",1474,106.6,100.4
+2010-12-01,2011,court_pro_se,Federal civil cases,"Pro se plaintiffs, non-prisoner cases",1422,102.9,100.7
+2011-01-01,2011,court_pro_se,Federal civil cases,"Pro se plaintiffs, non-prisoner cases",1416,102.4,100.9
+2011-02-01,2011,court_pro_se,Federal civil cases,"Pro se plaintiffs, non-prisoner cases",1198,86.7,101.2
+2011-03-01,2011,court_pro_se,Federal civil cases,"Pro se plaintiffs, non-prisoner cases",1497,108.3,101.4
+2011-04-01,2011,court_pro_se,Federal civil cases,"Pro se plaintiffs, non-prisoner cases",1504,108.8,101.6
+2011-05-01,2011,court_pro_se,Federal civil cases,"Pro se plaintiffs, non-prisoner cases",1461,105.7,101.9
+2011-06-01,2011,court_pro_se,Federal civil cases,"Pro se plaintiffs, non-prisoner cases",1513,109.5,102.1
+2011-07-01,2011,court_pro_se,Federal civil cases,"Pro se plaintiffs, non-prisoner cases",1395,100.9,102.3
+2011-08-01,2011,court_pro_se,Federal civil cases,"Pro se plaintiffs, non-prisoner cases",1641,118.7,102.5
+2011-09-01,2011,court_pro_se,Federal civil cases,"Pro se plaintiffs, non-prisoner cases",1537,111.2,102.6
+2011-10-01,2012,court_pro_se,Federal civil cases,"Pro se plaintiffs, non-prisoner cases",1423,102.9,102.8
+2011-11-01,2012,court_pro_se,Federal civil cases,"Pro se plaintiffs, non-prisoner cases",1467,106.1,103.0
+2011-12-01,2012,court_pro_se,Federal civil cases,"Pro se plaintiffs, non-prisoner cases",1568,113.4,103.1
+2012-01-01,2012,court_pro_se,Federal civil cases,"Pro se plaintiffs, non-prisoner cases",1513,109.5,103.2
+2012-02-01,2012,court_pro_se,Federal civil cases,"Pro se plaintiffs, non-prisoner cases",1504,108.8,103.4
+2012-03-01,2012,court_pro_se,Federal civil cases,"Pro se plaintiffs, non-prisoner cases",1579,114.2,103.5
+2012-04-01,2012,court_pro_se,Federal civil cases,"Pro se plaintiffs, non-prisoner cases",1529,110.6,103.6
+2012-05-01,2012,court_pro_se,Federal civil cases,"Pro se plaintiffs, non-prisoner cases",1536,111.1,103.6
+2012-06-01,2012,court_pro_se,Federal civil cases,"Pro se plaintiffs, non-prisoner cases",1605,116.1,103.7
+2012-07-01,2012,court_pro_se,Federal civil cases,"Pro se plaintiffs, non-prisoner cases",1500,108.5,103.8
+2012-08-01,2012,court_pro_se,Federal civil cases,"Pro se plaintiffs, non-prisoner cases",1645,119.0,103.8
+2012-09-01,2012,court_pro_se,Federal civil cases,"Pro se plaintiffs, non-prisoner cases",1469,106.3,103.9
+2012-10-01,2013,court_pro_se,Federal civil cases,"Pro se plaintiffs, non-prisoner cases",1592,115.2,103.9
+2012-11-01,2013,court_pro_se,Federal civil cases,"Pro se plaintiffs, non-prisoner cases",1360,98.4,103.9
+2012-12-01,2013,court_pro_se,Federal civil cases,"Pro se plaintiffs, non-prisoner cases",1417,102.5,103.9
+2013-01-01,2013,court_pro_se,Federal civil cases,"Pro se plaintiffs, non-prisoner cases",1425,103.1,103.9
+2013-02-01,2013,court_pro_se,Federal civil cases,"Pro se plaintiffs, non-prisoner cases",1218,88.1,103.9
+2013-03-01,2013,court_pro_se,Federal civil cases,"Pro se plaintiffs, non-prisoner cases",1548,112.0,103.9
+2013-04-01,2013,court_pro_se,Federal civil cases,"Pro se plaintiffs, non-prisoner cases",1533,110.9,103.9
+2013-05-01,2013,court_pro_se,Federal civil cases,"Pro se plaintiffs, non-prisoner cases",1420,102.7,103.9
+2013-06-01,2013,court_pro_se,Federal civil cases,"Pro se plaintiffs, non-prisoner cases",1310,94.8,103.9
+2013-07-01,2013,court_pro_se,Federal civil cases,"Pro se plaintiffs, non-prisoner cases",1470,106.3,103.8
+2013-08-01,2013,court_pro_se,Federal civil cases,"Pro se plaintiffs, non-prisoner cases",1429,103.4,103.8
+2013-09-01,2013,court_pro_se,Federal civil cases,"Pro se plaintiffs, non-prisoner cases",1307,94.6,103.8
+2013-10-01,2014,court_pro_se,Federal civil cases,"Pro se plaintiffs, non-prisoner cases",1411,102.1,103.7
+2013-11-01,2014,court_pro_se,Federal civil cases,"Pro se plaintiffs, non-prisoner cases",1064,77.0,103.7
+2013-12-01,2014,court_pro_se,Federal civil cases,"Pro se plaintiffs, non-prisoner cases",1272,92.0,103.6
+2014-01-01,2014,court_pro_se,Federal civil cases,"Pro se plaintiffs, non-prisoner cases",1420,102.7,103.6
+2014-02-01,2014,court_pro_se,Federal civil cases,"Pro se plaintiffs, non-prisoner cases",1202,87.0,103.5
+2014-03-01,2014,court_pro_se,Federal civil cases,"Pro se plaintiffs, non-prisoner cases",1464,105.9,103.5
+2014-04-01,2014,court_pro_se,Federal civil cases,"Pro se plaintiffs, non-prisoner cases",1456,105.3,103.4
+2014-05-01,2014,court_pro_se,Federal civil cases,"Pro se plaintiffs, non-prisoner cases",1435,103.8,103.4
+2014-06-01,2014,court_pro_se,Federal civil cases,"Pro se plaintiffs, non-prisoner cases",1457,105.4,103.3
+2014-07-01,2014,court_pro_se,Federal civil cases,"Pro se plaintiffs, non-prisoner cases",1527,110.5,103.2
+2014-08-01,2014,court_pro_se,Federal civil cases,"Pro se plaintiffs, non-prisoner cases",1306,94.5,103.2
+2014-09-01,2014,court_pro_se,Federal civil cases,"Pro se plaintiffs, non-prisoner cases",1344,97.2,103.1
+2014-10-01,2015,court_pro_se,Federal civil cases,"Pro se plaintiffs, non-prisoner cases",1544,111.7,103.0
+2014-11-01,2015,court_pro_se,Federal civil cases,"Pro se plaintiffs, non-prisoner cases",1226,88.7,103.0
+2014-12-01,2015,court_pro_se,Federal civil cases,"Pro se plaintiffs, non-prisoner cases",1552,112.3,102.9
+2015-01-01,2015,court_pro_se,Federal civil cases,"Pro se plaintiffs, non-prisoner cases",1275,92.2,102.8
+2015-02-01,2015,court_pro_se,Federal civil cases,"Pro se plaintiffs, non-prisoner cases",1318,95.3,102.7
+2015-03-01,2015,court_pro_se,Federal civil cases,"Pro se plaintiffs, non-prisoner cases",1529,110.6,102.7
+2015-04-01,2015,court_pro_se,Federal civil cases,"Pro se plaintiffs, non-prisoner cases",1524,110.3,102.6
+2015-05-01,2015,court_pro_se,Federal civil cases,"Pro se plaintiffs, non-prisoner cases",1436,103.9,102.5
+2015-06-01,2015,court_pro_se,Federal civil cases,"Pro se plaintiffs, non-prisoner cases",1536,111.1,102.4
+2015-07-01,2015,court_pro_se,Federal civil cases,"Pro se plaintiffs, non-prisoner cases",1476,106.8,102.3
+2015-08-01,2015,court_pro_se,Federal civil cases,"Pro se plaintiffs, non-prisoner cases",1399,101.2,102.2
+2015-09-01,2015,court_pro_se,Federal civil cases,"Pro se plaintiffs, non-prisoner cases",1377,99.6,102.2
+2015-10-01,2016,court_pro_se,Federal civil cases,"Pro se plaintiffs, non-prisoner cases",1459,105.5,102.1
+2015-11-01,2016,court_pro_se,Federal civil cases,"Pro se plaintiffs, non-prisoner cases",1275,92.2,102.0
+2015-12-01,2016,court_pro_se,Federal civil cases,"Pro se plaintiffs, non-prisoner cases",1399,101.2,101.9
+2016-01-01,2016,court_pro_se,Federal civil cases,"Pro se plaintiffs, non-prisoner cases",1204,87.1,101.8
+2016-02-01,2016,court_pro_se,Federal civil cases,"Pro se plaintiffs, non-prisoner cases",1271,91.9,101.7
+2016-03-01,2016,court_pro_se,Federal civil cases,"Pro se plaintiffs, non-prisoner cases",1483,107.3,101.6
+2016-04-01,2016,court_pro_se,Federal civil cases,"Pro se plaintiffs, non-prisoner cases",1370,99.1,101.5
+2016-05-01,2016,court_pro_se,Federal civil cases,"Pro se plaintiffs, non-prisoner cases",1476,106.8,101.4
+2016-06-01,2016,court_pro_se,Federal civil cases,"Pro se plaintiffs, non-prisoner cases",1491,107.9,101.3
+2016-07-01,2016,court_pro_se,Federal civil cases,"Pro se plaintiffs, non-prisoner cases",1400,101.3,101.1
+2016-08-01,2016,court_pro_se,Federal civil cases,"Pro se plaintiffs, non-prisoner cases",1482,107.2,101.0
+2016-09-01,2016,court_pro_se,Federal civil cases,"Pro se plaintiffs, non-prisoner cases",1412,102.1,100.9
+2016-10-01,2017,court_pro_se,Federal civil cases,"Pro se plaintiffs, non-prisoner cases",1333,96.4,100.8
+2016-11-01,2017,court_pro_se,Federal civil cases,"Pro se plaintiffs, non-prisoner cases",1246,90.1,100.7
+2016-12-01,2017,court_pro_se,Federal civil cases,"Pro se plaintiffs, non-prisoner cases",1326,95.9,100.6
+2017-01-01,2017,court_pro_se,Federal civil cases,"Pro se plaintiffs, non-prisoner cases",1345,97.3,100.4
+2017-02-01,2017,court_pro_se,Federal civil cases,"Pro se plaintiffs, non-prisoner cases",1430,103.5,100.3
+2017-03-01,2017,court_pro_se,Federal civil cases,"Pro se plaintiffs, non-prisoner cases",1464,105.9,100.2
+2017-04-01,2017,court_pro_se,Federal civil cases,"Pro se plaintiffs, non-prisoner cases",1294,93.6,100.0
+2017-05-01,2017,court_pro_se,Federal civil cases,"Pro se plaintiffs, non-prisoner cases",1526,110.4,99.9
+2017-06-01,2017,court_pro_se,Federal civil cases,"Pro se plaintiffs, non-prisoner cases",1575,113.9,99.8
+2017-07-01,2017,court_pro_se,Federal civil cases,"Pro se plaintiffs, non-prisoner cases",1453,105.1,99.6
+2017-08-01,2017,court_pro_se,Federal civil cases,"Pro se plaintiffs, non-prisoner cases",1667,120.6,99.5
+2017-09-01,2017,court_pro_se,Federal civil cases,"Pro se plaintiffs, non-prisoner cases",1379,99.8,99.3
+2017-10-01,2018,court_pro_se,Federal civil cases,"Pro se plaintiffs, non-prisoner cases",1482,107.2,99.2
+2017-11-01,2018,court_pro_se,Federal civil cases,"Pro se plaintiffs, non-prisoner cases",1531,110.8,99.0
+2017-12-01,2018,court_pro_se,Federal civil cases,"Pro se plaintiffs, non-prisoner cases",1466,106.1,98.9
+2018-01-01,2018,court_pro_se,Federal civil cases,"Pro se plaintiffs, non-prisoner cases",1468,106.2,98.7
+2018-02-01,2018,court_pro_se,Federal civil cases,"Pro se plaintiffs, non-prisoner cases",1346,97.4,98.5
+2018-03-01,2018,court_pro_se,Federal civil cases,"Pro se plaintiffs, non-prisoner cases",1503,108.7,98.4
+2018-04-01,2018,court_pro_se,Federal civil cases,"Pro se plaintiffs, non-prisoner cases",1459,105.5,98.2
+2018-05-01,2018,court_pro_se,Federal civil cases,"Pro se plaintiffs, non-prisoner cases",1596,115.5,98.1
+2018-06-01,2018,court_pro_se,Federal civil cases,"Pro se plaintiffs, non-prisoner cases",1564,113.1,97.9
+2018-07-01,2018,court_pro_se,Federal civil cases,"Pro se plaintiffs, non-prisoner cases",1460,105.6,97.7
+2018-08-01,2018,court_pro_se,Federal civil cases,"Pro se plaintiffs, non-prisoner cases",1550,112.1,97.6
+2018-09-01,2018,court_pro_se,Federal civil cases,"Pro se plaintiffs, non-prisoner cases",1295,93.7,97.4
+2018-10-01,2019,court_pro_se,Federal civil cases,"Pro se plaintiffs, non-prisoner cases",1574,113.9,97.3
+2018-11-01,2019,court_pro_se,Federal civil cases,"Pro se plaintiffs, non-prisoner cases",1344,97.2,97.1
+2018-12-01,2019,court_pro_se,Federal civil cases,"Pro se plaintiffs, non-prisoner cases",1318,95.3,97.0
+2019-01-01,2019,court_pro_se,Federal civil cases,"Pro se plaintiffs, non-prisoner cases",1343,97.2,96.9
+2019-02-01,2019,court_pro_se,Federal civil cases,"Pro se plaintiffs, non-prisoner cases",1204,87.1,96.8
+2019-03-01,2019,court_pro_se,Federal civil cases,"Pro se plaintiffs, non-prisoner cases",1325,95.9,96.7
+2019-04-01,2019,court_pro_se,Federal civil cases,"Pro se plaintiffs, non-prisoner cases",1309,94.7,96.6
+2019-05-01,2019,court_pro_se,Federal civil cases,"Pro se plaintiffs, non-prisoner cases",1574,113.9,96.5
+2019-06-01,2019,court_pro_se,Federal civil cases,"Pro se plaintiffs, non-prisoner cases",1420,102.7,96.4
+2019-07-01,2019,court_pro_se,Federal civil cases,"Pro se plaintiffs, non-prisoner cases",1485,107.4,96.3
+2019-08-01,2019,court_pro_se,Federal civil cases,"Pro se plaintiffs, non-prisoner cases",1627,117.7,96.3
+2019-09-01,2019,court_pro_se,Federal civil cases,"Pro se plaintiffs, non-prisoner cases",1536,111.1,96.3
+2019-10-01,2020,court_pro_se,Federal civil cases,"Pro se plaintiffs, non-prisoner cases",1533,110.9,96.3
+2019-11-01,2020,court_pro_se,Federal civil cases,"Pro se plaintiffs, non-prisoner cases",1422,102.9,96.3
+2019-12-01,2020,court_pro_se,Federal civil cases,"Pro se plaintiffs, non-prisoner cases",1533,110.9,96.3
+2020-01-01,2020,court_pro_se,Federal civil cases,"Pro se plaintiffs, non-prisoner cases",1537,111.2,96.4
+2020-02-01,2020,court_pro_se,Federal civil cases,"Pro se plaintiffs, non-prisoner cases",1379,99.8,96.5
+2020-03-01,2020,court_pro_se,Federal civil cases,"Pro se plaintiffs, non-prisoner cases",1233,89.2,96.6
+2020-04-01,2020,court_pro_se,Federal civil cases,"Pro se plaintiffs, non-prisoner cases",937,67.8,96.7
+2020-05-01,2020,court_pro_se,Federal civil cases,"Pro se plaintiffs, non-prisoner cases",987,71.4,96.9
+2020-06-01,2020,court_pro_se,Federal civil cases,"Pro se plaintiffs, non-prisoner cases",1126,81.5,97.1
+2020-07-01,2020,court_pro_se,Federal civil cases,"Pro se plaintiffs, non-prisoner cases",1190,86.1,97.4
+2020-08-01,2020,court_pro_se,Federal civil cases,"Pro se plaintiffs, non-prisoner cases",1212,87.7,97.6
+2020-09-01,2020,court_pro_se,Federal civil cases,"Pro se plaintiffs, non-prisoner cases",1211,87.6,98.0
+2020-10-01,2021,court_pro_se,Federal civil cases,"Pro se plaintiffs, non-prisoner cases",1247,90.2,98.3
+2020-11-01,2021,court_pro_se,Federal civil cases,"Pro se plaintiffs, non-prisoner cases",1308,94.6,98.7
+2020-12-01,2021,court_pro_se,Federal civil cases,"Pro se plaintiffs, non-prisoner cases",1295,93.7,99.1
+2021-01-01,2021,court_pro_se,Federal civil cases,"Pro se plaintiffs, non-prisoner cases",1084,78.4,99.6
+2021-02-01,2021,court_pro_se,Federal civil cases,"Pro se plaintiffs, non-prisoner cases",996,72.1,100.2
+2021-03-01,2021,court_pro_se,Federal civil cases,"Pro se plaintiffs, non-prisoner cases",1290,93.3,100.7
+2021-04-01,2021,court_pro_se,Federal civil cases,"Pro se plaintiffs, non-prisoner cases",1346,97.4,101.3
+2021-05-01,2021,court_pro_se,Federal civil cases,"Pro se plaintiffs, non-prisoner cases",1390,100.6,102.0
+2021-06-01,2021,court_pro_se,Federal civil cases,"Pro se plaintiffs, non-prisoner cases",1381,99.9,102.7
+2021-07-01,2021,court_pro_se,Federal civil cases,"Pro se plaintiffs, non-prisoner cases",1275,92.2,103.5
+2021-08-01,2021,court_pro_se,Federal civil cases,"Pro se plaintiffs, non-prisoner cases",1423,102.9,104.3
+2021-09-01,2021,court_pro_se,Federal civil cases,"Pro se plaintiffs, non-prisoner cases",1324,95.8,105.1
+2021-10-01,2022,court_pro_se,Federal civil cases,"Pro se plaintiffs, non-prisoner cases",1280,92.6,106.0
+2021-11-01,2022,court_pro_se,Federal civil cases,"Pro se plaintiffs, non-prisoner cases",1307,94.6,107.0
+2021-12-01,2022,court_pro_se,Federal civil cases,"Pro se plaintiffs, non-prisoner cases",1337,96.7,108.0
+2022-01-01,2022,court_pro_se,Federal civil cases,"Pro se plaintiffs, non-prisoner cases",1453,105.1,109.0
+2022-02-01,2022,court_pro_se,Federal civil cases,"Pro se plaintiffs, non-prisoner cases",1320,95.5,110.1
+2022-03-01,2022,court_pro_se,Federal civil cases,"Pro se plaintiffs, non-prisoner cases",1455,105.3,111.2
+2022-04-01,2022,court_pro_se,Federal civil cases,"Pro se plaintiffs, non-prisoner cases",1475,106.7,112.4
+2022-05-01,2022,court_pro_se,Federal civil cases,"Pro se plaintiffs, non-prisoner cases",1457,105.4,113.7
+2022-06-01,2022,court_pro_se,Federal civil cases,"Pro se plaintiffs, non-prisoner cases",1285,93.0,115.0
+2022-07-01,2022,court_pro_se,Federal civil cases,"Pro se plaintiffs, non-prisoner cases",1335,96.6,116.3
+2022-08-01,2022,court_pro_se,Federal civil cases,"Pro se plaintiffs, non-prisoner cases",2272,164.4,117.7
+2022-09-01,2022,court_pro_se,Federal civil cases,"Pro se plaintiffs, non-prisoner cases",1523,110.2,119.1
+2022-10-01,2023,court_pro_se,Federal civil cases,"Pro se plaintiffs, non-prisoner cases",1528,110.5,120.6
+2022-11-01,2023,court_pro_se,Federal civil cases,"Pro se plaintiffs, non-prisoner cases",1455,105.3,122.1
+2022-12-01,2023,court_pro_se,Federal civil cases,"Pro se plaintiffs, non-prisoner cases",1639,118.6,123.7
+2023-01-01,2023,court_pro_se,Federal civil cases,"Pro se plaintiffs, non-prisoner cases",1650,119.4,125.3
+2023-02-01,2023,court_pro_se,Federal civil cases,"Pro se plaintiffs, non-prisoner cases",1425,103.1,127.0
+2023-03-01,2023,court_pro_se,Federal civil cases,"Pro se plaintiffs, non-prisoner cases",1682,121.7,128.7
+2023-04-01,2023,court_pro_se,Federal civil cases,"Pro se plaintiffs, non-prisoner cases",1632,118.1,130.5
+2023-05-01,2023,court_pro_se,Federal civil cases,"Pro se plaintiffs, non-prisoner cases",1804,130.5,132.3
+2023-06-01,2023,court_pro_se,Federal civil cases,"Pro se plaintiffs, non-prisoner cases",1806,130.7,134.2
+2023-07-01,2023,court_pro_se,Federal civil cases,"Pro se plaintiffs, non-prisoner cases",1740,125.9,136.1
+2023-08-01,2023,court_pro_se,Federal civil cases,"Pro se plaintiffs, non-prisoner cases",2153,155.8,138.0
+2023-09-01,2023,court_pro_se,Federal civil cases,"Pro se plaintiffs, non-prisoner cases",2016,145.8,140.0
+2023-10-01,2024,court_pro_se,Federal civil cases,"Pro se plaintiffs, non-prisoner cases",2133,154.3,142.0
+2023-11-01,2024,court_pro_se,Federal civil cases,"Pro se plaintiffs, non-prisoner cases",1878,135.9,144.0
+2023-12-01,2024,court_pro_se,Federal civil cases,"Pro se plaintiffs, non-prisoner cases",1918,138.8,146.1
+2024-01-01,2024,court_pro_se,Federal civil cases,"Pro se plaintiffs, non-prisoner cases",1924,139.2,148.3
+2024-02-01,2024,court_pro_se,Federal civil cases,"Pro se plaintiffs, non-prisoner cases",1767,127.8,150.4
+2024-03-01,2024,court_pro_se,Federal civil cases,"Pro se plaintiffs, non-prisoner cases",1895,137.1,152.6
+2024-04-01,2024,court_pro_se,Federal civil cases,"Pro se plaintiffs, non-prisoner cases",2070,149.8,154.9
+2024-05-01,2024,court_pro_se,Federal civil cases,"Pro se plaintiffs, non-prisoner cases",2137,154.6,157.1
+2024-06-01,2024,court_pro_se,Federal civil cases,"Pro se plaintiffs, non-prisoner cases",1879,135.9,159.5
+2024-07-01,2024,court_pro_se,Federal civil cases,"Pro se plaintiffs, non-prisoner cases",2091,151.3,161.8
+2024-08-01,2024,court_pro_se,Federal civil cases,"Pro se plaintiffs, non-prisoner cases",2107,152.4,164.2
+2024-09-01,2024,court_pro_se,Federal civil cases,"Pro se plaintiffs, non-prisoner cases",2120,153.4,166.6
+2024-10-01,2025,court_pro_se,Federal civil cases,"Pro se plaintiffs, non-prisoner cases",2189,158.4,169.0
+2024-11-01,2025,court_pro_se,Federal civil cases,"Pro se plaintiffs, non-prisoner cases",2027,146.6,171.4
+2024-12-01,2025,court_pro_se,Federal civil cases,"Pro se plaintiffs, non-prisoner cases",2346,169.7,173.9
+2025-01-01,2025,court_pro_se,Federal civil cases,"Pro se plaintiffs, non-prisoner cases",2376,171.9,176.4
+2025-02-01,2025,court_pro_se,Federal civil cases,"Pro se plaintiffs, non-prisoner cases",2471,178.8,178.9
+2025-03-01,2025,court_pro_se,Federal civil cases,"Pro se plaintiffs, non-prisoner cases",2537,183.5,181.4
+2025-04-01,2025,court_pro_se,Federal civil cases,"Pro se plaintiffs, non-prisoner cases",2588,187.2,184.0
+2025-05-01,2025,court_pro_se,Federal civil cases,"Pro se plaintiffs, non-prisoner cases",2812,203.4,186.5
+2025-06-01,2025,court_pro_se,Federal civil cases,"Pro se plaintiffs, non-prisoner cases",2990,216.3,189.1
+2025-07-01,2025,court_pro_se,Federal civil cases,"Pro se plaintiffs, non-prisoner cases",3195,231.1,191.7
+2025-08-01,2025,court_pro_se,Federal civil cases,"Pro se plaintiffs, non-prisoner cases",3141,227.2,194.2
+2025-09-01,2025,court_pro_se,Federal civil cases,"Pro se plaintiffs, non-prisoner cases",3251,235.2,196.8
+2025-10-01,2026,court_pro_se,Federal civil cases,"Pro se plaintiffs, non-prisoner cases",3121,225.8,199.4
+2025-11-01,2026,court_pro_se,Federal civil cases,"Pro se plaintiffs, non-prisoner cases",2394,173.2,202.0
+2025-12-01,2026,court_pro_se,Federal civil cases,"Pro se plaintiffs, non-prisoner cases",3280,237.3,204.6
+2026-01-01,2026,court_pro_se,Federal civil cases,"Pro se plaintiffs, non-prisoner cases",2937,212.5,207.2
+2026-02-01,2026,court_pro_se,Federal civil cases,"Pro se plaintiffs, non-prisoner cases",2741,198.3,209.8
+2026-03-01,2026,court_pro_se,Federal civil cases,"Pro se plaintiffs, non-prisoner cases",3089,223.5,212.5
+2026-04-01,2026,court_pro_se,Federal civil cases,"Pro se plaintiffs, non-prisoner cases",3430,248.1,215.1
+2026-05-01,2026,court_pro_se,Federal civil cases,"Pro se plaintiffs, non-prisoner cases",3151,228.0,217.7
+2026-06-01,2026,court_pro_se,Federal civil cases,"Pro se plaintiffs, non-prisoner cases",3140,227.2,220.3
+2026-07-01,2026,court_pro_se,Federal civil cases,"Pro se plaintiffs, non-prisoner cases",3287,237.8,222.9
+2026-08-01,2026,court_pro_se,Federal civil cases,"Pro se plaintiffs, non-prisoner cases",3080,222.8,225.5
+2026-09-01,2026,court_pro_se,Federal civil cases,"Pro se plaintiffs, non-prisoner cases",3246,234.8,228.1
+2009-10-01,2010,tm_unrepresented,Trademark applications,Applications with no attorney,6207,63.7,61.4
+2009-11-01,2010,tm_unrepresented,Trademark applications,Applications with no attorney,5550,57.0,61.5
+2009-12-01,2010,tm_unrepresented,Trademark applications,Applications with no attorney,5636,57.8,61.6
+2010-01-01,2010,tm_unrepresented,Trademark applications,Applications with no attorney,5925,60.8,61.7
+2010-02-01,2010,tm_unrepresented,Trademark applications,Applications with no attorney,6432,66.0,61.8
+2010-03-01,2010,tm_unrepresented,Trademark applications,Applications with no attorney,7376,75.7,61.9
+2010-04-01,2010,tm_unrepresented,Trademark applications,Applications with no attorney,6491,66.6,62.0
+2010-05-01,2010,tm_unrepresented,Trademark applications,Applications with no attorney,6382,65.5,62.1
+2010-06-01,2010,tm_unrepresented,Trademark applications,Applications with no attorney,6417,65.9,62.2
+2010-07-01,2010,tm_unrepresented,Trademark applications,Applications with no attorney,5515,56.6,62.3
+2010-08-01,2010,tm_unrepresented,Trademark applications,Applications with no attorney,5834,59.9,62.4
+2010-09-01,2010,tm_unrepresented,Trademark applications,Applications with no attorney,5895,60.5,62.5
+2010-10-01,2011,tm_unrepresented,Trademark applications,Applications with no attorney,5980,61.4,62.6
+2010-11-01,2011,tm_unrepresented,Trademark applications,Applications with no attorney,5534,56.8,62.7
+2010-12-01,2011,tm_unrepresented,Trademark applications,Applications with no attorney,4986,51.2,62.8
+2011-01-01,2011,tm_unrepresented,Trademark applications,Applications with no attorney,5951,61.1,62.9
+2011-02-01,2011,tm_unrepresented,Trademark applications,Applications with no attorney,6052,62.1,63.0
+2011-03-01,2011,tm_unrepresented,Trademark applications,Applications with no attorney,7783,79.9,63.1
+2011-04-01,2011,tm_unrepresented,Trademark applications,Applications with no attorney,6963,71.5,63.2
+2011-05-01,2011,tm_unrepresented,Trademark applications,Applications with no attorney,6903,70.8,63.4
+2011-06-01,2011,tm_unrepresented,Trademark applications,Applications with no attorney,6943,71.3,63.5
+2011-07-01,2011,tm_unrepresented,Trademark applications,Applications with no attorney,6327,64.9,63.6
+2011-08-01,2011,tm_unrepresented,Trademark applications,Applications with no attorney,7038,72.2,63.7
+2011-09-01,2011,tm_unrepresented,Trademark applications,Applications with no attorney,6383,65.5,63.8
+2011-10-01,2012,tm_unrepresented,Trademark applications,Applications with no attorney,5860,60.1,63.9
+2011-11-01,2012,tm_unrepresented,Trademark applications,Applications with no attorney,5898,60.5,64.0
+2011-12-01,2012,tm_unrepresented,Trademark applications,Applications with no attorney,5351,54.9,64.2
+2012-01-01,2012,tm_unrepresented,Trademark applications,Applications with no attorney,5865,60.2,64.3
+2012-02-01,2012,tm_unrepresented,Trademark applications,Applications with no attorney,6721,69.0,64.4
+2012-03-01,2012,tm_unrepresented,Trademark applications,Applications with no attorney,7368,75.6,64.5
+2012-04-01,2012,tm_unrepresented,Trademark applications,Applications with no attorney,6869,70.5,64.7
+2012-05-01,2012,tm_unrepresented,Trademark applications,Applications with no attorney,6937,71.2,64.8
+2012-06-01,2012,tm_unrepresented,Trademark applications,Applications with no attorney,6220,63.8,65.0
+2012-07-01,2012,tm_unrepresented,Trademark applications,Applications with no attorney,6474,66.4,65.1
+2012-08-01,2012,tm_unrepresented,Trademark applications,Applications with no attorney,6768,69.5,65.2
+2012-09-01,2012,tm_unrepresented,Trademark applications,Applications with no attorney,5740,58.9,65.4
+2012-10-01,2013,tm_unrepresented,Trademark applications,Applications with no attorney,6442,66.1,65.6
+2012-11-01,2013,tm_unrepresented,Trademark applications,Applications with no attorney,5521,56.7,65.7
+2012-12-01,2013,tm_unrepresented,Trademark applications,Applications with no attorney,5040,51.7,65.9
+2013-01-01,2013,tm_unrepresented,Trademark applications,Applications with no attorney,6054,62.1,66.1
+2013-02-01,2013,tm_unrepresented,Trademark applications,Applications with no attorney,6154,63.2,66.3
+2013-03-01,2013,tm_unrepresented,Trademark applications,Applications with no attorney,6711,68.9,66.5
+2013-04-01,2013,tm_unrepresented,Trademark applications,Applications with no attorney,6961,71.4,66.7
+2013-05-01,2013,tm_unrepresented,Trademark applications,Applications with no attorney,7050,72.4,66.9
+2013-06-01,2013,tm_unrepresented,Trademark applications,Applications with no attorney,6126,62.9,67.1
+2013-07-01,2013,tm_unrepresented,Trademark applications,Applications with no attorney,6411,65.8,67.3
+2013-08-01,2013,tm_unrepresented,Trademark applications,Applications with no attorney,6878,70.6,67.6
+2013-09-01,2013,tm_unrepresented,Trademark applications,Applications with no attorney,6180,63.4,67.8
+2013-10-01,2014,tm_unrepresented,Trademark applications,Applications with no attorney,6409,65.8,68.0
+2013-11-01,2014,tm_unrepresented,Trademark applications,Applications with no attorney,5682,58.3,68.3
+2013-12-01,2014,tm_unrepresented,Trademark applications,Applications with no attorney,5343,54.8,68.6
+2014-01-01,2014,tm_unrepresented,Trademark applications,Applications with no attorney,6600,67.7,68.8
+2014-02-01,2014,tm_unrepresented,Trademark applications,Applications with no attorney,6455,66.2,69.1
+2014-03-01,2014,tm_unrepresented,Trademark applications,Applications with no attorney,7232,74.2,69.4
+2014-04-01,2014,tm_unrepresented,Trademark applications,Applications with no attorney,6613,67.9,69.7
+2014-05-01,2014,tm_unrepresented,Trademark applications,Applications with no attorney,6494,66.6,70.0
+2014-06-01,2014,tm_unrepresented,Trademark applications,Applications with no attorney,6252,64.2,70.3
+2014-07-01,2014,tm_unrepresented,Trademark applications,Applications with no attorney,6745,69.2,70.7
+2014-08-01,2014,tm_unrepresented,Trademark applications,Applications with no attorney,6492,66.6,71.0
+2014-09-01,2014,tm_unrepresented,Trademark applications,Applications with no attorney,7425,76.2,71.3
+2014-10-01,2015,tm_unrepresented,Trademark applications,Applications with no attorney,7247,74.4,71.7
+2014-11-01,2015,tm_unrepresented,Trademark applications,Applications with no attorney,5862,60.2,72.1
+2014-12-01,2015,tm_unrepresented,Trademark applications,Applications with no attorney,5519,56.6,72.4
+2015-01-01,2015,tm_unrepresented,Trademark applications,Applications with no attorney,6466,66.4,72.8
+2015-02-01,2015,tm_unrepresented,Trademark applications,Applications with no attorney,7047,72.3,73.2
+2015-03-01,2015,tm_unrepresented,Trademark applications,Applications with no attorney,8353,85.7,73.6
+2015-04-01,2015,tm_unrepresented,Trademark applications,Applications with no attorney,7841,80.5,74.0
+2015-05-01,2015,tm_unrepresented,Trademark applications,Applications with no attorney,7409,76.0,74.4
+2015-06-01,2015,tm_unrepresented,Trademark applications,Applications with no attorney,7557,77.6,74.8
+2015-07-01,2015,tm_unrepresented,Trademark applications,Applications with no attorney,7387,75.8,75.2
+2015-08-01,2015,tm_unrepresented,Trademark applications,Applications with no attorney,7197,73.9,75.6
+2015-09-01,2015,tm_unrepresented,Trademark applications,Applications with no attorney,7293,74.8,76.1
+2015-10-01,2016,tm_unrepresented,Trademark applications,Applications with no attorney,7096,72.8,76.5
+2015-11-01,2016,tm_unrepresented,Trademark applications,Applications with no attorney,6676,68.5,77.0
+2015-12-01,2016,tm_unrepresented,Trademark applications,Applications with no attorney,6485,66.6,77.4
+2016-01-01,2016,tm_unrepresented,Trademark applications,Applications with no attorney,7045,72.3,77.8
+2016-02-01,2016,tm_unrepresented,Trademark applications,Applications with no attorney,7758,79.6,78.3
+2016-03-01,2016,tm_unrepresented,Trademark applications,Applications with no attorney,8723,89.5,78.8
+2016-04-01,2016,tm_unrepresented,Trademark applications,Applications with no attorney,8155,83.7,79.2
+2016-05-01,2016,tm_unrepresented,Trademark applications,Applications with no attorney,8037,82.5,79.7
+2016-06-01,2016,tm_unrepresented,Trademark applications,Applications with no attorney,7714,79.2,80.2
+2016-07-01,2016,tm_unrepresented,Trademark applications,Applications with no attorney,7401,76.0,80.6
+2016-08-01,2016,tm_unrepresented,Trademark applications,Applications with no attorney,8056,82.7,81.1
+2016-09-01,2016,tm_unrepresented,Trademark applications,Applications with no attorney,7396,75.9,81.6
+2016-10-01,2017,tm_unrepresented,Trademark applications,Applications with no attorney,7016,72.0,82.1
+2016-11-01,2017,tm_unrepresented,Trademark applications,Applications with no attorney,6827,70.1,82.6
+2016-12-01,2017,tm_unrepresented,Trademark applications,Applications with no attorney,6788,69.7,83.1
+2017-01-01,2017,tm_unrepresented,Trademark applications,Applications with no attorney,7806,80.1,83.5
+2017-02-01,2017,tm_unrepresented,Trademark applications,Applications with no attorney,8057,82.7,84.0
+2017-03-01,2017,tm_unrepresented,Trademark applications,Applications with no attorney,9548,98.0,84.5
+2017-04-01,2017,tm_unrepresented,Trademark applications,Applications with no attorney,8499,87.2,85.0
+2017-05-01,2017,tm_unrepresented,Trademark applications,Applications with no attorney,8897,91.3,85.5
+2017-06-01,2017,tm_unrepresented,Trademark applications,Applications with no attorney,9378,96.2,86.0
+2017-07-01,2017,tm_unrepresented,Trademark applications,Applications with no attorney,8407,86.3,86.4
+2017-08-01,2017,tm_unrepresented,Trademark applications,Applications with no attorney,9460,97.1,86.9
+2017-09-01,2017,tm_unrepresented,Trademark applications,Applications with no attorney,7774,79.8,87.4
+2017-10-01,2018,tm_unrepresented,Trademark applications,Applications with no attorney,8546,87.7,87.8
+2017-11-01,2018,tm_unrepresented,Trademark applications,Applications with no attorney,7959,81.7,88.3
+2017-12-01,2018,tm_unrepresented,Trademark applications,Applications with no attorney,7411,76.1,88.8
+2018-01-01,2018,tm_unrepresented,Trademark applications,Applications with no attorney,8800,90.3,89.2
+2018-02-01,2018,tm_unrepresented,Trademark applications,Applications with no attorney,8561,87.9,89.7
+2018-03-01,2018,tm_unrepresented,Trademark applications,Applications with no attorney,9948,102.1,90.1
+2018-04-01,2018,tm_unrepresented,Trademark applications,Applications with no attorney,9649,99.0,90.5
+2018-05-01,2018,tm_unrepresented,Trademark applications,Applications with no attorney,9829,100.9,91.0
+2018-06-01,2018,tm_unrepresented,Trademark applications,Applications with no attorney,9005,92.4,91.4
+2018-07-01,2018,tm_unrepresented,Trademark applications,Applications with no attorney,8832,90.6,91.8
+2018-08-01,2018,tm_unrepresented,Trademark applications,Applications with no attorney,9329,95.7,92.2
+2018-09-01,2018,tm_unrepresented,Trademark applications,Applications with no attorney,8419,86.4,92.6
+2018-10-01,2019,tm_unrepresented,Trademark applications,Applications with no attorney,8720,89.5,93.0
+2018-11-01,2019,tm_unrepresented,Trademark applications,Applications with no attorney,7698,79.0,93.4
+2018-12-01,2019,tm_unrepresented,Trademark applications,Applications with no attorney,7255,74.5,93.7
+2019-01-01,2019,tm_unrepresented,Trademark applications,Applications with no attorney,8504,87.3,94.1
+2019-02-01,2019,tm_unrepresented,Trademark applications,Applications with no attorney,9199,94.4,94.4
+2019-03-01,2019,tm_unrepresented,Trademark applications,Applications with no attorney,10693,109.7,94.8
+2019-04-01,2019,tm_unrepresented,Trademark applications,Applications with no attorney,9903,101.6,95.1
+2019-05-01,2019,tm_unrepresented,Trademark applications,Applications with no attorney,10545,108.2,95.4
+2019-06-01,2019,tm_unrepresented,Trademark applications,Applications with no attorney,8633,88.6,95.7
+2019-07-01,2019,tm_unrepresented,Trademark applications,Applications with no attorney,9651,99.0,96.0
+2019-08-01,2019,tm_unrepresented,Trademark applications,Applications with no attorney,9148,93.9,96.3
+2019-09-01,2019,tm_unrepresented,Trademark applications,Applications with no attorney,8839,90.7,96.5
+2019-10-01,2020,tm_unrepresented,Trademark applications,Applications with no attorney,9339,95.8,96.8
+2019-11-01,2020,tm_unrepresented,Trademark applications,Applications with no attorney,8233,84.5,97.0
+2019-12-01,2020,tm_unrepresented,Trademark applications,Applications with no attorney,7713,79.2,97.2
+2020-01-01,2020,tm_unrepresented,Trademark applications,Applications with no attorney,9423,96.7,97.4
+2020-02-01,2020,tm_unrepresented,Trademark applications,Applications with no attorney,8880,91.1,97.6
+2020-03-01,2020,tm_unrepresented,Trademark applications,Applications with no attorney,9491,97.4,97.7
+2020-04-01,2020,tm_unrepresented,Trademark applications,Applications with no attorney,10971,112.6,97.9
+2020-05-01,2020,tm_unrepresented,Trademark applications,Applications with no attorney,12307,126.3,98.0
+2020-06-01,2020,tm_unrepresented,Trademark applications,Applications with no attorney,13346,137.0,98.1
+2020-07-01,2020,tm_unrepresented,Trademark applications,Applications with no attorney,14370,147.5,98.2
+2020-08-01,2020,tm_unrepresented,Trademark applications,Applications with no attorney,14638,150.2,98.2
+2020-09-01,2020,tm_unrepresented,Trademark applications,Applications with no attorney,14250,146.2,98.3
+2020-10-01,2021,tm_unrepresented,Trademark applications,Applications with no attorney,13825,141.9,98.3
+2020-11-01,2021,tm_unrepresented,Trademark applications,Applications with no attorney,11045,113.3,98.3
+2020-12-01,2021,tm_unrepresented,Trademark applications,Applications with no attorney,13711,140.7,98.3
+2021-01-01,2021,tm_unrepresented,Trademark applications,Applications with no attorney,11437,117.4,98.2
+2021-02-01,2021,tm_unrepresented,Trademark applications,Applications with no attorney,10804,110.9,98.2
+2021-03-01,2021,tm_unrepresented,Trademark applications,Applications with no attorney,13078,134.2,98.1
+2021-04-01,2021,tm_unrepresented,Trademark applications,Applications with no attorney,12483,128.1,98.0
+2021-05-01,2021,tm_unrepresented,Trademark applications,Applications with no attorney,11251,115.5,98.0
+2021-06-01,2021,tm_unrepresented,Trademark applications,Applications with no attorney,10857,111.4,97.9
+2021-07-01,2021,tm_unrepresented,Trademark applications,Applications with no attorney,9692,99.5,97.8
+2021-08-01,2021,tm_unrepresented,Trademark applications,Applications with no attorney,9502,97.5,97.7
+2021-09-01,2021,tm_unrepresented,Trademark applications,Applications with no attorney,9018,92.5,97.6
+2021-10-01,2022,tm_unrepresented,Trademark applications,Applications with no attorney,9040,92.8,97.5
+2021-11-01,2022,tm_unrepresented,Trademark applications,Applications with no attorney,8494,87.2,97.5
+2021-12-01,2022,tm_unrepresented,Trademark applications,Applications with no attorney,8163,83.8,97.4
+2022-01-01,2022,tm_unrepresented,Trademark applications,Applications with no attorney,8840,90.7,97.3
+2022-02-01,2022,tm_unrepresented,Trademark applications,Applications with no attorney,8180,83.9,97.3
+2022-03-01,2022,tm_unrepresented,Trademark applications,Applications with no attorney,9726,99.8,97.3
+2022-04-01,2022,tm_unrepresented,Trademark applications,Applications with no attorney,8802,90.3,97.3
+2022-05-01,2022,tm_unrepresented,Trademark applications,Applications with no attorney,8141,83.5,97.3
+2022-06-01,2022,tm_unrepresented,Trademark applications,Applications with no attorney,8274,84.9,97.4
+2022-07-01,2022,tm_unrepresented,Trademark applications,Applications with no attorney,7563,77.6,97.5
+2022-08-01,2022,tm_unrepresented,Trademark applications,Applications with no attorney,7454,76.5,97.6
+2022-09-01,2022,tm_unrepresented,Trademark applications,Applications with no attorney,7237,74.3,97.7
+2022-10-01,2023,tm_unrepresented,Trademark applications,Applications with no attorney,7157,73.4,97.9
+2022-11-01,2023,tm_unrepresented,Trademark applications,Applications with no attorney,7356,75.5,98.1
+2022-12-01,2023,tm_unrepresented,Trademark applications,Applications with no attorney,7035,72.2,98.3
+2023-01-01,2023,tm_unrepresented,Trademark applications,Applications with no attorney,7852,80.6,98.6
+2023-02-01,2023,tm_unrepresented,Trademark applications,Applications with no attorney,8033,82.4,98.9
+2023-03-01,2023,tm_unrepresented,Trademark applications,Applications with no attorney,9560,98.1,99.3
+2023-04-01,2023,tm_unrepresented,Trademark applications,Applications with no attorney,8736,89.7,99.7
+2023-05-01,2023,tm_unrepresented,Trademark applications,Applications with no attorney,8803,90.3,100.1
+2023-06-01,2023,tm_unrepresented,Trademark applications,Applications with no attorney,8490,87.1,100.6
+2023-07-01,2023,tm_unrepresented,Trademark applications,Applications with no attorney,7746,79.5,101.1
+2023-08-01,2023,tm_unrepresented,Trademark applications,Applications with no attorney,9264,95.1,101.7
+2023-09-01,2023,tm_unrepresented,Trademark applications,Applications with no attorney,8383,86.0,102.3
+2023-10-01,2024,tm_unrepresented,Trademark applications,Applications with no attorney,7897,81.0,103.0
+2023-11-01,2024,tm_unrepresented,Trademark applications,Applications with no attorney,7870,80.8,103.7
+2023-12-01,2024,tm_unrepresented,Trademark applications,Applications with no attorney,8341,85.6,104.4
+2024-01-01,2024,tm_unrepresented,Trademark applications,Applications with no attorney,9293,95.4,105.2
+2024-02-01,2024,tm_unrepresented,Trademark applications,Applications with no attorney,9366,96.1,106.0
+2024-03-01,2024,tm_unrepresented,Trademark applications,Applications with no attorney,10066,103.3,106.9
+2024-04-01,2024,tm_unrepresented,Trademark applications,Applications with no attorney,9659,99.1,107.8
+2024-05-01,2024,tm_unrepresented,Trademark applications,Applications with no attorney,9490,97.4,108.8
+2024-06-01,2024,tm_unrepresented,Trademark applications,Applications with no attorney,8610,88.4,109.8
+2024-07-01,2024,tm_unrepresented,Trademark applications,Applications with no attorney,9275,95.2,110.8
+2024-08-01,2024,tm_unrepresented,Trademark applications,Applications with no attorney,9517,97.7,111.9
+2024-09-01,2024,tm_unrepresented,Trademark applications,Applications with no attorney,9695,99.5,113.0
+2024-10-01,2025,tm_unrepresented,Trademark applications,Applications with no attorney,10074,103.4,114.2
+2024-11-01,2025,tm_unrepresented,Trademark applications,Applications with no attorney,8887,91.2,115.4
+2024-12-01,2025,tm_unrepresented,Trademark applications,Applications with no attorney,9419,96.7,116.6
+2025-01-01,2025,tm_unrepresented,Trademark applications,Applications with no attorney,10057,103.2,117.9
+2025-02-01,2025,tm_unrepresented,Trademark applications,Applications with no attorney,8782,90.1,119.2
+2025-03-01,2025,tm_unrepresented,Trademark applications,Applications with no attorney,10376,106.5,120.5
+2025-04-01,2025,tm_unrepresented,Trademark applications,Applications with no attorney,11238,115.3,121.9
+2025-05-01,2025,tm_unrepresented,Trademark applications,Applications with no attorney,11217,115.1,123.2
+2025-06-01,2025,tm_unrepresented,Trademark applications,Applications with no attorney,11486,117.9,124.7
+2025-07-01,2025,tm_unrepresented,Trademark applications,Applications with no attorney,12549,128.8,126.1
+2025-08-01,2025,tm_unrepresented,Trademark applications,Applications with no attorney,12710,130.4,127.5
+2025-09-01,2025,tm_unrepresented,Trademark applications,Applications with no attorney,12693,130.3,129.0
+2025-10-01,2026,tm_unrepresented,Trademark applications,Applications with no attorney,13140,134.8,130.5
+2025-11-01,2026,tm_unrepresented,Trademark applications,Applications with no attorney,12705,130.4,132.0
+2025-12-01,2026,tm_unrepresented,Trademark applications,Applications with no attorney,13661,140.2,133.5
+2026-01-01,2026,tm_unrepresented,Trademark applications,Applications with no attorney,15229,156.3,135.0
+2026-02-01,2026,tm_unrepresented,Trademark applications,Applications with no attorney,15117,155.1,136.6
+2026-03-01,2026,tm_unrepresented,Trademark applications,Applications with no attorney,19344,198.5,138.1
+2026-04-01,2026,tm_unrepresented,Trademark applications,Applications with no attorney,17905,183.7,139.6
+2026-05-01,2026,tm_unrepresented,Trademark applications,Applications with no attorney,16709,171.5,141.2
+2026-06-01,2026,tm_unrepresented,Trademark applications,Applications with no attorney,16092,165.1,142.7
+2026-07-01,2026,tm_unrepresented,Trademark applications,Applications with no attorney,16065,164.9,144.3
+2026-08-01,2026,tm_unrepresented,Trademark applications,Applications with no attorney,15740,161.5,145.8
+2026-09-01,2026,tm_unrepresented,Trademark applications,Applications with no attorney,15853,162.7,147.4
