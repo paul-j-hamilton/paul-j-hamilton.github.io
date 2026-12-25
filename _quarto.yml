@@ -2,6 +2,8 @@ project:
   type: website
   output-dir: _site
   resources:
+    # Keeps the pjh.fyi domain set each time the site is published.
+    - CNAME
     - assets/**
     # Shinylive export of the Shiny apps in demos/_source (scripts/export_demos.R).
     - demos/apps/**
@@ -12,8 +14,12 @@ project:
 website:
   title: "Paul J. Hamilton"
   description: "Transparent investigations built from public data."
-  site-url: https://paul-j-hamilton.github.io
+  site-url: https://pjh.fyi
+  favicon: assets/marks/favicon.png
+  # A full address, so that it also works for pages in subfolders.
+  image: https://pjh.fyi/assets/images/social-card.png
   open-graph: true
+  twitter-card: true
   page-navigation: true
   navbar:
     left:

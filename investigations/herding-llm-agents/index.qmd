@@ -4,7 +4,7 @@ subtitle: "Classic information cascade experiments, replayed with LLM agents and
 date: 2026-12-24
 date-modified: last-modified
 categories: [herding, generative AI, innovation]
-image: herding-llm-agents.svg
+image: herding-llm-agents.png
 page-layout: article
 toc: true
 metadata-files: [data/processed/facts.yml]
@@ -457,7 +457,7 @@ Anderson and Holt do not spell out when they count a cascade as formed. I count 
 
 # Crowds that make mistakes {#unreliable}
 
-Opus's perfect score has a flattering explanation and an unflattering one. Perhaps it weighs the evidence. Or perhaps it has learned that in games like this one you follow the first two matching guesses. To tell them apart, I changed how much the crowd deserves to be trusted.
+Opus's consistency has a flattering explanation and an unflattering one. Perhaps it weighs the evidence. Or perhaps it has learned that in games like this one you follow the first two matching guesses. To tell them apart, I changed how much the crowd deserves to be trusted.
 
 In this version of the symmetric game, agents are told that each other participant works out the best guess but has a fixed chance of announcing the opposite by accident. The earlier guesses come from scripted players who behave exactly that way. If the chance is 10%, two matching guesses still outweigh your own ball. If it is 30%, two are no longer enough, but three are.
 
@@ -508,11 +508,11 @@ Agents were asked mainly about situations where the possible strategies disagree
 
 In these games the AI agents did what economic theory says rational players should do, and did it more consistently than people. The more capable model did it without a single mistake.
 
-That is not entirely good news. When people stubbornly trust their own evidence, they are making a mistake, but a useful one: it tells everyone after them something new. A cascade of perfect reasoners reveals nothing after the first few guesses. Better reasoning by each agent does not fix this, because the problem is not in the reasoning. It lies in what the agents can see of one another. They see the choices, not the evidence behind them.
+That is not entirely good news. When people stubbornly trust their own evidence, they are making a mistake, but a useful one: it tells everyone after them something new. A cascade of individually optimal choices reveals nothing after the first few guesses. Better reasoning by each agent does not fix this, because the problem is not in the reasoning. It lies in what the agents can see of one another. They see the choices, not the evidence behind them.
 
 This matters if AI agents come to help choose what to research. Many agents looking at the same record of what others are working on could converge on the same few directions, each for good reasons. This experiment does not show that happening. An urn has one right answer and no benefit from variety, while research has neither of those features, and real agents could share their evidence as well as their choices. What it does show is that making the agents smarter would not, by itself, prevent it.
 
-Three limits are worth repeating. Both models come from one company, and others may behave differently. The models may recognize the game. And the agents were given exact probabilities, which nobody has when choosing a research project.
+Three limits are worth repeating. Both models come from one company, and others may behave differently. The models may behave differently in settings they don't recognize. And the agents were given exact probabilities, which nobody has when choosing a research project.
 
 # References
 

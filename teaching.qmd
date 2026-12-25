@@ -1,5 +1,10 @@
 ---
 title: "Teaching"
+description-meta: "Teaching experience and teaching cases by Paul J. Hamilton."
+open-graph:
+  description: "Teaching experience and teaching cases by Paul J. Hamilton."
+twitter-card:
+  description: "Teaching experience and teaching cases by Paul J. Hamilton."
 page-layout: article
 toc: false
 ---

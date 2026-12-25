@@ -1,5 +1,10 @@
 ---
 title: "Research"
+description-meta: "Working papers and projects by Paul J. Hamilton on innovation, R&D and entrepreneurship."
+open-graph:
+  description: "Working papers and projects by Paul J. Hamilton on innovation, R&D and entrepreneurship."
+twitter-card:
+  description: "Working papers and projects by Paul J. Hamilton on innovation, R&D and entrepreneurship."
 page-layout: article
 toc: false
 ---

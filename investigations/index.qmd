@@ -1,5 +1,10 @@
 ---
 title: "Investigations"
+description-meta: "Short data analyses and small experiments by Paul J. Hamilton, published with sources and code."
+open-graph:
+  description: "Short data analyses and small experiments by Paul J. Hamilton, published with sources and code."
+twitter-card:
+  description: "Short data analyses and small experiments by Paul J. Hamilton, published with sources and code."
 page-layout: article
 toc: false
 listing:

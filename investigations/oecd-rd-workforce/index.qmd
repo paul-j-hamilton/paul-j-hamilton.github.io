@@ -4,7 +4,7 @@ subtitle: "Researchers and R&D staff as a share of employment, country by countr
 date: 2026-09-29
 date-modified: last-modified
 categories: [R&D labor force, innovation, growth]
-image: rd-workforce.svg
+image: rd-workforce.png
 page-layout: article
 toc: true
 metadata-files: [data/processed/facts.yml]

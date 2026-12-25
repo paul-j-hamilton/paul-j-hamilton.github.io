@@ -1,5 +1,11 @@
 ---
 pagetitle: "Paul J. Hamilton"
+description-meta: "PhD candidate at Harvard Business School studying innovation, entrepreneurship, R&D and information technology."
+image: assets/images/social-card.png
+open-graph:
+  description: "PhD candidate at Harvard Business School studying innovation, entrepreneurship, R&D and information technology."
+twitter-card:
+  description: "PhD candidate at Harvard Business School studying innovation, entrepreneurship, R&D and information technology."
 page-layout: article
 toc: false
 ---
