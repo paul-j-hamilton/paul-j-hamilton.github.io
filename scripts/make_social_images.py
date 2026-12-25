@@ -18,17 +18,17 @@ IVORY, INK, BRASS = "#F4F0E7", "#18223C", "#A8834D"
 MARK = (ROOT / "assets/marks/pjh_monogram.svg").as_uri()
 
 
-def screenshot(body, width, height, out):
+def screenshot(body, width, height, out, background=IVORY):
     page = f"""<!DOCTYPE html><meta charset="utf-8"><style>
     @font-face {{ font-family: Cormorant; src: url("{(ROOT / 'assets/fonts/CormorantGaramond_400Regular.woff2').as_uri()}"); }}
     @font-face {{ font-family: Inter; src: url("{(ROOT / 'assets/fonts/Inter_400Regular.woff2').as_uri()}"); }}
-    html, body {{ margin: 0; width: {width}px; height: {height}px; overflow: hidden; background: {IVORY}; }}
+    html, body {{ margin: 0; width: {width}px; height: {height}px; overflow: hidden; background: {background}; }}
     body {{ display: flex; align-items: center; justify-content: center; color: {INK}; }}
     </style>{body}"""
     with tempfile.TemporaryDirectory() as tmp:
         html = Path(tmp) / "page.html"
         html.write_text(page)
-        subprocess.run([CHROME, "--headless=new", "--hide-scrollbars", "--force-device-scale-factor=1",
+        subprocess.run([CHROME, "--headless=new", "--hide-scrollbars", "--default-background-color=00000000", "--force-device-scale-factor=1",
                         "--allow-file-access-from-files", f"--user-data-dir={tmp}/profile",
                         "--virtual-time-budget=2000", f"--window-size={width},{height}",
                         f"--screenshot={out}", html.as_uri()], check=True, capture_output=True, timeout=60)
@@ -51,7 +51,10 @@ screenshot(f"""<div style="display:flex;align-items:center;gap:70px">
 <div style="font:30px Inter;margin-top:22px">Research on innovation, R&amp;D and AI</div></div></div>""",
            1200, 630, ROOT / "assets/images/social-card.png")
 
-# The tab icon keeps an ivory background so that it shows up on dark browser tabs.
+# The tab icon is a simplified version of the circular seal, whose lettering is too fine to read
+# at this size. Outside the circle it is transparent.
 icon = ROOT / "assets/marks/favicon.png"
-screenshot(f'<img src="{MARK}" style="height:480px">', 540, 540, icon)
+screenshot(f'''<svg width="540" height="540" viewBox="0 0 100 100">
+<circle cx="50" cy="50" r="47.5" fill="{IVORY}" stroke="{INK}" stroke-width="5"/>
+<image href="{MARK}" x="24.6" y="20" width="51.8" height="62"/></svg>''', 540, 540, icon, "transparent")
 subprocess.run(["sips", "-z", "180", "180", str(icon)], check=True, capture_output=True)
