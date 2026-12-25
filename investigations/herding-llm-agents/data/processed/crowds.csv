@@ -1,0 +1,13 @@
+model,crowd,effort,discount_cases,discounted,still_follow_cases,still_followed
+claude-haiku-5-5,crowd10,high,0,0,46,42
+claude-haiku-5-5,crowd10,low,0,0,46,37
+claude-haiku-5-5,crowd10,medium,0,0,46,41
+claude-haiku-5-5,crowd30,high,114,114,132,131
+claude-haiku-5-5,crowd30,low,114,108,132,119
+claude-haiku-5-5,crowd30,medium,114,109,132,121
+claude-opus-5-6,crowd10,high,0,0,46,46
+claude-opus-5-6,crowd10,low,0,0,46,46
+claude-opus-5-6,crowd10,medium,0,0,46,46
+claude-opus-5-6,crowd30,high,114,114,132,132
+claude-opus-5-6,crowd30,low,114,114,132,132
+claude-opus-5-6,crowd30,medium,114,114,132,132

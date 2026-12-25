@@ -1,0 +1,15 @@
+game,study,measure,count,total,pct,where
+symmetric,Anderson & Holt (1997),followed the crowd against own draw when Bayes says to,,,74,"p. 852: 26 percent deviated; includes three sessions with public draws"
+symmetric,Anderson & Holt (1997),cascades formed where possible,41,56,73.2,p. 852 and Table 7
+symmetric,Anderson & Holt (1997),formed cascades that were on the wrong urn,13,41,31.7,Table 7
+asymmetric,Anderson & Holt (1997),decisions consistent with Bayes,425,540,78.7,"p. 859: 115 of 540 inconsistent"
+asymmetric,Anderson & Holt (1997),cascades formed where possible,46,66,69.7,p. 858 and Table 7
+asymmetric,Anderson & Holt (1997),formed cascades that were on the wrong urn,18,46,39.1,Table 7
+asymmetric,Anderson & Holt (1997),Bayesian decision where counting disagrees,41,82,50,p. 859
+symmetric,"Alevy, Haigh & List (WP 03-15), students, gains",followed the crowd against own draw when Bayes says to,46,51,90.2,Table 3b
+symmetric,"Alevy, Haigh & List (WP 03-15), students, gains",decisions consistent with Bayes,254,267,95.1,Table 3b
+symmetric,"Kübler & Weizsäcker (2004), free-signal game",followed the crowd against own draw when Bayes says to,63,81,77.8,p. 19 of author version
+asymmetric,"Alevy, Haigh & List (WP 03-15), students, gains",followed the crowd against own draw when Bayes says to,64,117,54.7,Table 3b
+asymmetric,"Alevy, Haigh & List (WP 03-15), students, gains",decisions consistent with Bayes,172,255,67.5,Table 3b
+long_strong,"Goeree et al., April 2004 working paper, T=20",stayed in a cascade despite a contrary draw,304,479,63.5,Table 2
+long_weak,"Goeree et al., April 2004 working paper, T=20",stayed in a cascade despite a contrary draw,348,631,55.2,Table 2

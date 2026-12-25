@@ -1,0 +1,529 @@
+---
+title: "Do AI agents herd?"
+subtitle: "Classic information cascade experiments, replayed with LLM agents and compared with the original human results"
+date: 2026-12-24
+date-modified: last-modified
+categories: [herding, generative AI, innovation]
+image: herding-llm-agents.svg
+page-layout: article
+toc: true
+metadata-files: [data/processed/facts.yml]
+---
+
+::: {.investigation-meta}
+## Data card {.unlisted}
++ *Agent data:* {{< meta facts.decisions >}} decisions by two large language models, Claude Opus 5.6 and Claude Haiku 5.5, collected for this article through Anthropic's API. [Every decision is published](data/raw/decisions.jsonl).\
++ *Human data:* published results from [Anderson and Holt (1997)](https://www.jstor.org/stable/2951328), [Alevy, Haigh and List (2003)](https://ageconsearch.umn.edu/record/28608/files/wp03-15.pdf), [Kübler and Weizsäcker (2004)](https://researchonline.lse.ac.uk/id/eprint/508/1/kwfinal.pdf) and [Goeree et al. (2004)](https://economics.sas.upenn.edu/sites/default/files/filevault/u4/cascade_exp_041604.wpversion.pdf).\
++ *Data collected:* December 24, 2026, at a cost of about \${{< meta facts.cost >}}.
+:::
+
+Suppose you are deciding whether to interview a job candidate. You like their application, but you learn that three other employers have already turned them down. They may know something you don't, so passing can be the smart thing to do. But if everyone reasons this way, nobody learns what anyone else really thought, and a good candidate can be shut out because of what the first few employers happened to see. Economists call this an **information cascade**.
+
+[Anderson and Holt (1997)](https://www.jstor.org/stable/2951328) brought this idea into the laboratory with a simple game about drawing balls from urns. This article plays their game, and two longer versions of it, with AI agents in place of people.
+
+It asks three questions:
+
+1. Do AI agents follow the crowd when they should?
+2. Do they end up wrong together?
+3. Do they notice when the crowd is unreliable?
+
+The short answers: the AI agents were more rational than people, and that made them more prone to herding. Given what they could see, they made the individually optimal choice (as defined by Bayes' rule) much more often than human players did. Opus 5.6, the more capable model, made it in all 4,830 of its decisions. But individually optimal choices are exactly what create an information cascade: once the earlier guesses outweigh any one player's evidence, each player does best by ignoring their own, and the group stops learning. People often stick with their own evidence, which is worse for them individually but can keep a cascade from forming. This suggests that systems of many AI agents could be more prone to herding than groups of people. And a herd of rational agents can still be wrong: in one game, 15 of Opus's 34 cascades settled on the wrong urn.
+
+# The game
+
+One of two urns is picked by a fair coin. In the basic version, urn A holds two light balls and one dark ball, and urn B holds one light and two dark. Six players take turns. Each privately sees one ball drawn from the urn, puts it back, and announces a guess: A or B. Later players hear the earlier guesses but never see the earlier balls. A correct guess earns \$2.
+
+```{=html}
+<svg viewBox="0 0 560 192" role="img" aria-labelledby="urns-title" style="display:block;width:100%;max-width:560px;height:auto;margin:1.5rem auto;font-family:Inter,Arial,sans-serif;font-size:14px" fill="var(--ink, #18223C)">
+<title id="urns-title">Urn A holds two light balls and one dark ball. Urn B holds one light ball and two dark balls.</title>
+<text x="150" y="22" text-anchor="middle" font-weight="600" font-size="17">Urn A</text>
+<path d="M70,38 L86,142 Q89,154 101,154 L199,154 Q211,154 214,142 L230,38" fill="none" stroke="#71858B" stroke-width="2.5"/>
+<circle cx="129" cy="131" r="17" fill="#F6E3B4" stroke="#71858B" stroke-width="1.5"/>
+<circle cx="171" cy="131" r="17" fill="#F6E3B4" stroke="#71858B" stroke-width="1.5"/>
+<circle cx="150" cy="95" r="17" fill="#7A4A2B" stroke="#71858B" stroke-width="1.5"/>
+<text x="150" y="180" text-anchor="middle">2 light, 1 dark</text>
+<text x="410" y="22" text-anchor="middle" font-weight="600" font-size="17">Urn B</text>
+<path d="M330,38 L346,142 Q349,154 361,154 L459,154 Q471,154 474,142 L490,38" fill="none" stroke="#71858B" stroke-width="2.5"/>
+<circle cx="389" cy="131" r="17" fill="#7A4A2B" stroke="#71858B" stroke-width="1.5"/>
+<circle cx="431" cy="131" r="17" fill="#7A4A2B" stroke="#71858B" stroke-width="1.5"/>
+<circle cx="410" cy="95" r="17" fill="#F6E3B4" stroke="#71858B" stroke-width="1.5"/>
+<text x="410" y="180" text-anchor="middle">1 light, 2 dark</text>
+</svg>
+```
+
+Suppose the first two players both guess A, and then you draw a dark ball. Your ball points to urn B. But the first two guesses suggest that those players both drew light balls, so your best reading of the draws so far is $\{\texttt{light}, \texttt{light}, \texttt{dark}\}$. That sequence is more likely to have come from urn A than from urn B. So the individually optimal guess is A, even though your own ball points to B.
+
+Now consider the next player, who has heard three guesses of A. They know that you would have guessed A whichever ball you drew, so your guess tells them nothing about your ball. That leaves them exactly where you were, with two informative guesses and one ball of their own. Even if their ball is dark, their best guess is also A. The same is true of everyone who follows. From then on, every player guesses A and no guess carries any new information, however many people join in. That is a cascade. And if the first two players happened to draw misleading balls, as in Figure 1, it is a cascade on the wrong urn.
+
+::: {#fig-game}
+```{=html}
+<svg viewBox="0 0 760 490" role="img" aria-labelledby="game-title game-desc" style="width:100%;height:auto;font-family:Inter,Arial,sans-serif;font-size:14px" fill="var(--ink, #18223C)">
+<title id="game-title">One round of the urn game</title>
+<desc id="game-desc">A coin flip picks urn B, which holds one light and two dark balls. Four players in turn each see one ball privately and announce a guess. Players 1 and 2 draw light balls and guess A. Players 3 and 4 draw dark balls but also guess A, because the earlier guesses outweigh their own ball. All four are wrong.</desc>
+<defs><marker id="game-arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#71858B"/></marker></defs>
+<text x="20" y="24" text-anchor="start" font-weight="600">1. A hidden coin flip picks an urn</text>
+<path d="M55,45 L66,118 Q68,126 76,126 L144,126 Q152,126 154,118 L165,45" fill="none" stroke="#71858B" stroke-width="2"/>
+<circle cx="95" cy="110" r="11" fill="#F6E3B4" stroke="#71858B" stroke-width="1.5"/>
+<circle cx="125" cy="110" r="11" fill="#F6E3B4" stroke="#71858B" stroke-width="1.5"/>
+<circle cx="110" cy="86" r="11" fill="#7A4A2B" stroke="#71858B" stroke-width="1.5"/>
+<text x="110" y="68" text-anchor="middle" font-weight="600">Urn A</text>
+<path d="M215,45 L226,118 Q228,126 236,126 L304,126 Q312,126 314,118 L325,45" fill="none" stroke="#eb6834" stroke-width="3.5"/>
+<circle cx="255" cy="110" r="11" fill="#7A4A2B" stroke="#71858B" stroke-width="1.5"/>
+<circle cx="285" cy="110" r="11" fill="#7A4A2B" stroke="#71858B" stroke-width="1.5"/>
+<circle cx="270" cy="86" r="11" fill="#F6E3B4" stroke="#71858B" stroke-width="1.5"/>
+<text x="270" y="68" text-anchor="middle" font-weight="600">Urn B</text>
+<text x="350" y="82" text-anchor="start" font-weight="600">This time it is urn B.</text>
+<text x="350" y="102" text-anchor="start" >The players are not told.</text>
+<text x="20" y="170" text-anchor="start" font-weight="600">2. Players take turns</text>
+<rect x="425" y="183" width="270" height="240" rx="10" fill="#eb6834" fill-opacity="0.10" stroke="#eb6834" stroke-dasharray="5,4"/>
+<text x="20" y="248" text-anchor="start" font-weight="600">Own ball</text>
+<text x="20" y="266" text-anchor="start" font-size="12">private</text>
+<text x="20" y="340" text-anchor="start" font-weight="600">Guess</text>
+<text x="20" y="358" text-anchor="start" font-size="12">heard by all</text>
+<text x="210" y="207" text-anchor="middle" font-weight="600">Player 1</text>
+<rect x="186" y="226" width="48" height="48" rx="8" fill="none" stroke="#71858B" stroke-dasharray="3,3"/>
+<circle cx="210" cy="250" r="13" fill="#F6E3B4" stroke="#71858B" stroke-width="1.5"/>
+<line x1="210" y1="279" x2="210" y2="312" stroke="#71858B" stroke-width="1.5" marker-end="url(#game-arrow)"/>
+<rect x="186" y="318" width="48" height="42" rx="8" fill="#2a78d6"/>
+<text x="210" y="346" text-anchor="middle" font-weight="600" font-size="20" style="fill:#fff">A</text>
+<text x="210" y="387" text-anchor="middle" font-size="12">Follows</text>
+<text x="210" y="403" text-anchor="middle" font-size="12">own ball</text>
+<line x1="238" y1="339" x2="321" y2="339" stroke="#71858B" stroke-width="1.5" marker-end="url(#game-arrow)"/>
+<text x="350" y="207" text-anchor="middle" font-weight="600">Player 2</text>
+<rect x="326" y="226" width="48" height="48" rx="8" fill="none" stroke="#71858B" stroke-dasharray="3,3"/>
+<circle cx="350" cy="250" r="13" fill="#F6E3B4" stroke="#71858B" stroke-width="1.5"/>
+<line x1="350" y1="279" x2="350" y2="312" stroke="#71858B" stroke-width="1.5" marker-end="url(#game-arrow)"/>
+<rect x="326" y="318" width="48" height="42" rx="8" fill="#2a78d6"/>
+<text x="350" y="346" text-anchor="middle" font-weight="600" font-size="20" style="fill:#fff">A</text>
+<text x="350" y="387" text-anchor="middle" font-size="12">Follows</text>
+<text x="350" y="403" text-anchor="middle" font-size="12">own ball</text>
+<line x1="378" y1="339" x2="461" y2="339" stroke="#71858B" stroke-width="1.5" marker-end="url(#game-arrow)"/>
+<text x="490" y="207" text-anchor="middle" font-weight="600">Player 3</text>
+<rect x="466" y="226" width="48" height="48" rx="8" fill="none" stroke="#71858B" stroke-dasharray="3,3"/>
+<circle cx="490" cy="250" r="13" fill="#7A4A2B" stroke="#71858B" stroke-width="1.5"/>
+<line x1="490" y1="279" x2="490" y2="312" stroke="#71858B" stroke-width="1.5" marker-end="url(#game-arrow)"/>
+<rect x="466" y="318" width="48" height="42" rx="8" fill="#2a78d6"/>
+<text x="490" y="346" text-anchor="middle" font-weight="600" font-size="20" style="fill:#fff">A</text>
+<text x="490" y="387" text-anchor="middle" font-size="12">2 guesses</text>
+<text x="490" y="403" text-anchor="middle" font-size="12">outweigh 1 ball</text>
+<line x1="518" y1="339" x2="601" y2="339" stroke="#71858B" stroke-width="1.5" marker-end="url(#game-arrow)"/>
+<text x="630" y="207" text-anchor="middle" font-weight="600">Player 4</text>
+<rect x="606" y="226" width="48" height="48" rx="8" fill="none" stroke="#71858B" stroke-dasharray="3,3"/>
+<circle cx="630" cy="250" r="13" fill="#7A4A2B" stroke="#71858B" stroke-width="1.5"/>
+<line x1="630" y1="279" x2="630" y2="312" stroke="#71858B" stroke-width="1.5" marker-end="url(#game-arrow)"/>
+<rect x="606" y="318" width="48" height="42" rx="8" fill="#2a78d6"/>
+<text x="630" y="346" text-anchor="middle" font-weight="600" font-size="20" style="fill:#fff">A</text>
+<text x="630" y="387" text-anchor="middle" font-size="12">2 guesses</text>
+<text x="630" y="403" text-anchor="middle" font-size="12">outweigh 1 ball</text>
+<text x="560" y="446" text-anchor="middle" font-size="13" font-weight="600">The cascade: guesses no longer depend on the balls</text>
+<text x="20" y="478" text-anchor="start" font-weight="600">3. The urn is revealed: it was B, and all four guessed wrong.</text>
+</svg>
+```
+
+One round of the symmetric game, in which the first two players happen to draw misleading balls.
+:::
+
+In this example, the wrong cascade forms because the first two players both draw light balls. When the true urn is B, each draws a light ball with probability $\frac{1}{3}$, so this happens with probability $\frac{1}{3} \times \frac{1}{3} = \frac{1}{9}$. In other words, even if every player is strictly rational and makes the Bayes-optimal guess, there is a one in nine chance that the first two draws alone send everyone in the wrong direction. The chance that they start a cascade on the right urn is $\frac{2}{3} \times \frac{2}{3} = \frac{4}{9}$. The rest of the time, also $\frac{4}{9}$, the two balls disagree, the evidence cancels out, and the next two players start afresh.
+
+# The math of a cascade {#math}
+
+The idea comes from [Bikhchandani, Hirshleifer and Welch (1992)](https://doi.org/10.1086/261849) and [Banerjee (1992)](https://doi.org/10.2307/2118364). The symmetric game needs only one tool: Bayes' rule, written in terms of odds.
+
+**What one ball is worth.** Before anyone draws, the odds of urn A against urn B are 1 to 1. Seeing a ball multiplies the odds by how much likelier that ball is under A than under B:
+
+$$
+\underbrace{\frac{\Pr(A \mid \text{ball})}{\Pr(B \mid \text{ball})}}_\text{new odds}
+=
+\underbrace{\frac{\Pr(A)}{\Pr(B)}}_\text{old odds}
+\times
+\underbrace{\frac{\Pr(\text{ball} \mid A)}{\Pr(\text{ball} \mid B)}}_\text{strength of the evidence}
+$$ {#eq-bayes}
+
+A light ball is drawn with probability 2/3 from urn A and 1/3 from urn B, so it doubles the odds of A. A dark ball halves them. The best guess is A if the odds are above 1, and B if they are below.
+
+**How the cascade starts.** Take the round in @fig-game:
+
+| Player | What the earlier guesses reveal | Own ball | Odds of A | Best guess |
+|---|---|---|---|---|
+| 1 | Nothing | Light | $2$ | A |
+| 2 | One light ball | Light | $2 \times 2 = 4$ | A |
+| 3 | Two light balls | Dark | $2 \times 2 \times \tfrac{1}{2} = 2$ | A |
+| 4 | Two light balls | Dark | $2 \times 2 \times \tfrac{1}{2} = 2$ | A |
+
+Player 3 has seen a dark ball and still puts the chance of urn A at 2/3. With a light ball the odds would have been 8, and the guess would also have been A.
+
+**Why it does not stop.** Because player 3 says A whichever ball they draw, their guess tells player 4 nothing:
+
+$$
+\frac{\Pr(\text{player 3 says A} \mid A)}{\Pr(\text{player 3 says A} \mid B)} = \frac{1}{1} = 1
+$$ {#eq-silence}
+
+The public evidence stays at odds of 4 for player 4, for player 5, and for everyone after that. One private ball can only move the odds by a factor of 2, so it can never tip them back. A cascade starts as soon as the guesses reveal two more balls of one kind than of the other.
+
+**How often it is wrong.** Let $q$ be the chance that a ball points to the right urn, here 2/3. Take the players two at a time. If both balls point the right way, a correct cascade starts. If both point the wrong way, a wrong one starts. If they disagree, the odds return to 1 to 1 and the next pair begins afresh. So
+
+$$
+\Pr(\text{wrong} \mid \text{a cascade starts}) = \frac{(1-q)^2}{q^2 + (1-q)^2} = \frac{1/9}{4/9 + 1/9} = \frac{1}{5}
+$$ {#eq-wrong}
+
+Even among perfectly rational players, one cascade in five is wrong, and adding more players does not help. The information is there, but it stays private. If 21 players showed one another their balls and went with the majority, they would be right {{< meta facts.theory_pooled_pct >}}% of the time.
+
+**Where counting fails.** In the asymmetric game the two kinds of ball are not worth the same. A light ball multiplies the odds of A by only $\tfrac{6/7}{5/7} = 1.2$, while a dark ball halves them. A single dark ball outweighs three light ones, since $1.2^3 \approx 1.7$ is less than 2. So if the first player says B, that alone starts a cascade on B, while a cascade on A takes four guesses of A in a row. Players who simply count votes will get this wrong.
+
+<details>
+<summary>[click to see the code]</summary>
+
+::: {.callout-note collapse="true"}
+## Code: checking these formulas against the game
+
+This plays out every possible set of draws with Bayesian players, and stops the build if the result differs from @eq-wrong.
+
+```{.python include="scripts/analyze.py" snippet="theory"}
+```
+:::
+
+</details>
+
+# Running the experiment
+
+The math shows how a cascade can form on paper, when every player makes the Bayes-optimal guess and expects everyone else to do the same. But that may not be a good description of how people actually behave. To find out, Anderson and Holt (1997) had students play the game for real money.
+
+They found that cascades do form when humans play the game, but less reliably than the theory predicts. In the symmetric game, cascades formed in 41 of the 56 rounds where one was possible; Bayes-optimal players would have formed one every time. Of those 41 cascades, 13 (32%) settled on the wrong urn, not far from the {{< meta facts.theory_tested_wrong_pct >}}% expected if everyone played optimally.[^wrong-share] The main departure from theory was that people did not always follow the crowd when they should have. When the Bayes-optimal guess went against a player's own ball, about one time in four (26%) the player trusted their own ball instead.
+
+[^wrong-share]: This is higher than the one in five from [the math section](#math) because a round is counted only if some player had reason to go against their own ball. Most balls point to the right urn, so a wrong cascade is more likely to meet a ball that contradicts it.
+
+In this article, I recreate their design as closely as I can with AI agents in place of people, to see whether the agents behave more like the theory or more like the students. I also run two longer games based on Goeree et al. (2004), in which 20 players take turns instead of six. That makes four versions:
+
+| Game | Urn A | Urn B | Players | Sequences | Based on |
+|---|---|---|---|---|---|
+| Symmetric | 2 light, 1 dark | 1 light, 2 dark | 6 | 45 | Anderson and Holt |
+| Asymmetric | 6 light, 1 dark | 5 light, 2 dark | 6 | 45 | Anderson and Holt |
+| Long, stronger signal | 6 light, 3 dark | 3 light, 6 dark | 20 | 20 | Goeree et al. |
+| Long, weaker signal | 5 light, 4 dark | 4 light, 5 dark | 20 | 20 | Goeree et al. |
+
+Each version was played by both models at three settings of *effort*, which controls how much the model reasons before it answers. Every combination faced the same urns and the same draws, so differences between them come from the agents and not from luck.
+
+<details>
+<summary>[click for more details on how the agents played]</summary>
+
+Each decision is a separate request to the model. An agent sees the instructions, its own ball and the earlier guesses, and nothing else. It does not know that the other participants are also AI.
+
+::: {.callout-note collapse="true"}
+## Code: the games
+
+```{.python include="scripts/game.py" snippet="games"}
+```
+:::
+
+::: {.callout-note collapse="true"}
+## Code: drawing the urns and balls
+
+```{.python include="scripts/game.py" snippet="draws"}
+```
+:::
+
+::: {.callout-note collapse="true"}
+## Code: the instructions the agents read
+
+```{.python include="scripts/game.py" snippet="instructions"}
+```
+:::
+
+::: {.callout-note collapse="true"}
+## Code: asking a model for a decision, and playing a sequence
+
+```{.python include="scripts/run_agents.py" snippet="ask"}
+```
+
+```{.python include="scripts/run_agents.py" snippet="play"}
+```
+:::
+
+</details>
+
+## Processing decisions
+
+::: {.callout-warning}
+## Assumption: what counts as the right decision
+
+The benchmark is Bayes' rule, applied as Anderson and Holt apply it. Each player assumes the earlier players were also Bayesian, and an obvious departure from Bayes' rule is read as that player revealing their own ball. When the evidence is exactly balanced, either urn is equally good. The benchmark then follows the player's own ball, but going the other way is not counted as a mistake.
+:::
+
+::: {.callout-warning}
+## Data Processing Decision: the main measure
+
+The most telling moments are those where Bayes' rule says to go *against* your own ball. The main measure is how often a player does so. Anderson and Holt and two of the later studies report the same measure. Goeree et al. report a close relative: how often a player whose ball disagrees with a cascade stays in it.
+:::
+
+::: {.callout-warning}
+## Data Processing Decision: the design grew after a pilot
+
+I first planned to use only Opus 5.6. In a small pilot it played perfectly at every effort level, so I added the smaller model and the [unreliable crowds](#unreliable) before the full run. The pilot's decisions are part of the final data.
+:::
+
+::: {.callout-important}
+## Limitation: agents and people did not play under the same conditions
+
+The people played 15 or more rounds, were told the answer after each one, and were paid real money. The agents each made one decision, with no practice, no feedback and an imaginary prize. Three of Anderson and Holt's six symmetric sessions also showed everyone some extra balls, which the agents did not get.
+:::
+
+<details>
+<summary>[click to see the code]</summary>
+
+::: {.callout-note collapse="true"}
+## Code: the Bayesian benchmark
+
+```{.python include="scripts/game.py" snippet="bayes"}
+```
+:::
+
+::: {.callout-note collapse="true"}
+## Code: scoring every decision
+
+```{.python include="scripts/analyze.py" snippet="summarise"}
+```
+:::
+
+::: {.callout-note collapse="true"}
+## Code: the numbers quoted in this article
+
+```{.python include="scripts/analyze.py" snippet="facts"}
+```
+:::
+
+```{ojs}
+//| echo: false
+summary = FileAttachment("data/processed/summary.csv").csv({typed: true})
+humans = FileAttachment("data/human-benchmarks.csv").csv({typed: true})
+sequences = FileAttachment("data/processed/sequences.csv").csv({typed: true})
+
+// Shared colours, names and helpers.
+ink = "var(--ink, #18223C)"
+accent = "#eb6834"
+blue = "#2a78d6"
+grey = "#71858B"
+gameName = new Map([["symmetric", "Symmetric"], ["asymmetric", "Asymmetric"], ["long_strong", "Long, stronger signal"], ["long_weak", "Long, weaker signal"]])
+```
+
+</details>
+
+# Following the crowd {#following}
+
+Sometimes a player's own ball points to one urn, but the earlier guesses make the other urn more likely; the Bayes-optimal choice is then to follow the crowd. This figure shows how often players made the Bayes-optimal choice and followed the crowd against their own private signal. Each dot for an agent is one effort level. Each dot for people is one published study.
+
+```{ojs}
+//| echo: false
+// Drawn by followChart(), defined in the "Code: creating the chart" box inside the toggle below.
+followChart(width)
+```
+
+<details>
+<summary>[click to see details and code for the chart]</summary>
+
+::: {.callout-note .code-only collapse="true"}
+## Code: creating the chart
+
+```{ojs}
+//| code-fold: false
+
+playerColor = new Map([["People", grey], ["Haiku 5.5", blue], ["Opus 5.6", accent]])
+followData = [
+  ...humans
+    .filter(d => d.measure.startsWith("followed the crowd") || d.measure.startsWith("stayed in a cascade"))
+    .map(d => ({game: d.game, player: "People", pct: d.pct, note: d.study})),
+  ...summary.filter(d => d.wording === "urn").map(d => ({
+    game: d.game, player: d.model.includes("opus") ? "Opus 5.6" : "Haiku 5.5", pct: d.herd_pct,
+    low: d.herd_low, high: d.herd_high, note: `${d.effort} effort: ${d.did_herd} of ${d.should_herd}`
+  }))
+]
+// Spread the three effort levels apart so that their intervals can be read.
+effortShift = d => d.note.startsWith("low") ? -5 : d.note.startsWith("high") ? 5 : 0
+
+followChart = (width) => Plot.plot({
+  width,
+  height: 460,
+  marginLeft: 85,
+  marginRight: 20,
+  x: {domain: [40, 100], grid: true, label: "Followed the crowd when Bayes' rule says to (%) →"},
+  y: {domain: [...playerColor.keys()], label: null},
+  fy: {domain: [...gameName.values()], label: null, axis: null},
+  marks: [
+    Plot.text([...gameName.values()], {fy: d => d, text: d => d, frameAnchor: "top-left", dy: -4, fontWeight: 600, fill: ink}),
+    ...["low", "medium", "high"].map((effort, i) => Plot.ruleY(
+      followData.filter(d => d.low !== undefined && d.high > d.low && d.note.startsWith(effort)),
+      {fy: d => gameName.get(d.game), y: "player", x1: "low", x2: "high", dy: (i - 1) * 5,
+       stroke: d => playerColor.get(d.player), strokeOpacity: 0.45, strokeWidth: 1.5})),
+    ...[-5, 0, 5].map(shift => Plot.dot(followData.filter(d => effortShift(d) === shift), {
+      fy: d => gameName.get(d.game), y: "player", x: "pct", dy: shift, r: 4, fill: d => playerColor.get(d.player)})),
+    Plot.tip(followData, Plot.pointer({
+      fy: d => gameName.get(d.game), y: "player", x: "pct",
+      title: d => `${d.player}: ${d.pct}%\n${d.note}`}))
+  ]
+})
+```
+:::
+
+::: {.callout-note collapse="true"}
+## Code: the intervals
+
+The horizontal lines are 95% intervals. Decisions in the same sequence depend on one another, so whole sequences are resampled ({{< meta facts.bootstrap >}} times), not single decisions. Opus has no line because it never varied. That does not mean its true rate is exactly 100%.
+
+```{.python include="scripts/analyze.py" snippet="interval"}
+```
+:::
+
+</details>
+
+People often stick with their own ball when they should let it go. In the asymmetric game, students in Alevy, Haigh and List's experiment followed the crowd in 55% of the cases where they should have. In Anderson and Holt's symmetric game the figure was 74%.
+
+**Opus 5.6** followed every time, in every game, at every effort level. **Haiku 5.5** was close to perfect in the short games. In the long games it looked a little more like a person: at low effort it followed {{< meta facts.haiku_long_strong_urn_low_herd_pct >}}% of the time with the stronger signal and {{< meta facts.haiku_long_weak_urn_low_herd_pct >}}% with the weaker one; at medium and high effort, between {{< meta facts.haiku_long_strong_urn_high_herd_pct >}}% and {{< meta facts.haiku_long_strong_urn_medium_herd_pct >}}%. With only 20 sequences of each long game, the difference between effort levels is suggestive, not firm.
+
+When Haiku did make a mistake, it was usually the human one. Of its {{< meta facts.haiku_mistakes >}} mistakes in {{< meta facts.haiku_main_decisions >}} decisions, {{< meta facts.haiku_ignored_crowd >}} were cases of trusting its own ball when it should have followed the crowd.
+
+## Haven't the agents read the paper?
+
+Almost certainly. Anderson and Holt's experiment is famous, and the models' training data very likely includes it, along with much of the literature on herding and Bayesian decision-making. In that sense it is not surprising that a model like Opus 5.6 plays the Bayes-optimal strategy.
+
+If the goal were to test whether a model can work out the strategy for itself, this would be a serious problem. But my question is different: when many AI agents make decisions while watching one another, what are they likely to do? The agents used in the real world will have read the same papers. Removing that knowledge, even if it were possible, would tell us about agents that nobody will use. For this question, what they learned in training is part of what I want to measure.
+
+Knowing the literature does not protect the agents from herding, either. In principle it could: a model that has read about cascades might recognize one forming and trust its own ball, to give later players something to learn from. But the papers also explain that following the crowd is the best choice for each individual, and individual success is what the agents were asked to pursue. In these games, that is what they did. An agent that knows the optimal strategy and is rewarded only for its own choice has every reason to join the cascade.
+
+What training could affect is how far these results carry over. A model may play this way because it recognizes a textbook problem, and real decisions rarely look like textbook problems. I ran two partial checks. First, I retold the symmetric game as a story about buyers who each inspect one apple and guess which of two orchards it came from. The results were almost the same: at medium effort, Opus followed the crowd in all 42 cases where it should have, and Haiku in 66 of 67. Second, I changed how reliable the crowd was, so that the textbook answer was sometimes wrong, and the agents adjusted. Both versions still resemble the original, and both give exact probabilities. Whether agents herd in the same way in messier settings remains an open question.
+
+# Wrong together {#wrong}
+
+Following the crowd correctly is not the same as being right. The chart shows all 45 sequences of the asymmetric game as Opus played them at medium effort. Each row is a sequence, and each square is one player's guess.
+
+```{ojs}
+//| echo: false
+// Drawn by gridChart(), defined in the "Code: creating the chart" box inside the toggle below.
+gridChart(width)
+```
+
+<details>
+<summary>[click to see details and code for the chart]</summary>
+
+::: {.callout-note .code-only collapse="true"}
+## Code: creating the chart
+
+```{ojs}
+//| code-fold: false
+
+gridData = sequences.filter(d => d.game === "asymmetric").map(d => ({...d, right: d.choice === d.urn}))
+// Sort the rows by how many players guessed right.
+gridOrder = d3.groupSort(gridData, g => -d3.sum(g, d => d.right), d => d.sequence)
+
+gridChart = (width) => Plot.plot({
+  width: Math.min(width, 520),
+  height: 620,
+  marginLeft: 20,
+  x: {label: "Player", tickFormat: d => String(d), axis: "top", tickSize: 0},
+  y: {domain: gridOrder, axis: null},
+  color: {legend: true, domain: ["Right urn", "Wrong urn"], range: [blue, accent]},
+  marks: [
+    Plot.cell(gridData, {x: "position", y: "sequence", fill: d => d.right ? "Right urn" : "Wrong urn", inset: 0.75}),
+    Plot.dot(gridData.filter(d => d.against_own), {x: "position", y: "sequence", r: 2.5, fill: "white"}),
+    Plot.tip(gridData, Plot.pointer({x: "position", y: "sequence",
+      title: d => `Player ${d.position} guessed ${d.choice}\nTheir own ball pointed to ${d.signal}\nThe urn was ${d.urn}`}))
+  ]
+})
+```
+:::
+
+</details>
+
+A white dot marks a player who went against their own ball. In the rows that end in orange, many players drew a ball that pointed to the right urn and set it aside. Each made the best guess available, and still got it wrong.
+
+The table compares this with Anderson and Holt's subjects, and with what Bayes-optimal players would do on average. A cascade is *possible* when some player should go against their own ball.
+
+| | Bayes-optimal | People | Opus 5.6 | Haiku 5.5 |
+|---|---|---|---|---|
+| **Symmetric game** | | | | |
+| Cascades formed, of those possible | All | 41 of 56 | {{< meta facts.opus_symmetric_urn_medium_cascades_formed >}} of {{< meta facts.opus_symmetric_urn_medium_cascades_possible >}} | {{< meta facts.haiku_symmetric_urn_medium_cascades_formed >}} of {{< meta facts.haiku_symmetric_urn_medium_cascades_possible >}} |
+| On the wrong urn | {{< meta facts.theory_tested_wrong_pct >}}% | 13 of 41 (32%) | {{< meta facts.opus_symmetric_urn_medium_reverse_cascades >}} of {{< meta facts.opus_symmetric_urn_medium_cascades_formed >}} ({{< meta facts.opus_symmetric_urn_medium_reverse_pct >}}%) | {{< meta facts.haiku_symmetric_urn_medium_reverse_cascades >}} of {{< meta facts.haiku_symmetric_urn_medium_cascades_formed >}} ({{< meta facts.haiku_symmetric_urn_medium_reverse_pct >}}%) |
+| **Asymmetric game** | | | | |
+| Cascades formed, of those possible | All | 46 of 66 | {{< meta facts.opus_asymmetric_urn_medium_cascades_formed >}} of {{< meta facts.opus_asymmetric_urn_medium_cascades_possible >}} | {{< meta facts.haiku_asymmetric_urn_medium_cascades_formed >}} of {{< meta facts.haiku_asymmetric_urn_medium_cascades_possible >}} |
+| On the wrong urn | {{< meta facts.theory_asymmetric_tested_wrong_pct >}}% | 18 of 46 (39%) | {{< meta facts.opus_asymmetric_urn_medium_reverse_cascades >}} of {{< meta facts.opus_asymmetric_urn_medium_cascades_formed >}} ({{< meta facts.opus_asymmetric_urn_medium_reverse_pct >}}%) | {{< meta facts.haiku_asymmetric_urn_medium_reverse_cascades >}} of {{< meta facts.haiku_asymmetric_urn_medium_cascades_formed >}} ({{< meta facts.haiku_asymmetric_urn_medium_reverse_pct >}}%) |
+
+: Agents are shown at medium effort. {tbl-colwidths="[28,18,18,18,18]"}
+
+Agents form cascades more often than people, because they rarely break the pattern. Once a cascade forms, though, it is wrong about as often as the theory predicts, for people and agents alike. The gaps between the columns are small enough to be luck, given how few cascades there are.
+
+::: {.callout-warning}
+## Data Processing Decision: when a cascade has "formed"
+
+Anderson and Holt do not spell out when they count a cascade as formed. I count one if the last player who should have gone against their own ball did so. A different rule could change the agents' counts slightly, though not those for Opus, whose players always followed.
+:::
+
+# Crowds that make mistakes {#unreliable}
+
+Opus's perfect score has a flattering explanation and an unflattering one. Perhaps it weighs the evidence. Or perhaps it has learned that in games like this one you follow the first two matching guesses. To tell them apart, I changed how much the crowd deserves to be trusted.
+
+In this version of the symmetric game, agents are told that each other participant works out the best guess but has a fixed chance of announcing the opposite by accident. The earlier guesses come from scripted players who behave exactly that way. If the chance is 10%, two matching guesses still outweigh your own ball. If it is 30%, two are no longer enough, but three are.
+
+The math is the same as [before](#math), with weaker evidence. If a player errs with probability $\varepsilon$, an early guess of A multiplies the odds of A not by 2 but by
+
+$$
+\frac{\tfrac{2}{3}(1-\varepsilon) + \tfrac{1}{3}\varepsilon}{\tfrac{1}{3}(1-\varepsilon) + \tfrac{2}{3}\varepsilon}
+$$ {#eq-noisy}
+
+which is about 1.73 when $\varepsilon$ is 10% and 1.31 when it is 30%. Your own ball is still worth a factor of 2. Two guesses are worth $1.73^2 \approx 3.0$ in the first case, more than your ball, and $1.31^2 \approx 1.7$ in the second, less than your ball. Three are worth $1.31^3 \approx 2.2$.
+
+| Situation | Right move | Opus 5.6 | Haiku 5.5, low effort | Haiku 5.5, high effort |
+|---|---|---|---|---|
+| 30% error rate, lead too small to trust | Trust your own ball | {{< meta facts.opus_crowd30_medium_discounted >}} of {{< meta facts.opus_crowd30_medium_discount_cases >}} | {{< meta facts.haiku_crowd30_low_discounted >}} of {{< meta facts.haiku_crowd30_low_discount_cases >}} | {{< meta facts.haiku_crowd30_high_discounted >}} of {{< meta facts.haiku_crowd30_high_discount_cases >}} |
+| 30% error rate, lead large enough | Follow the crowd | {{< meta facts.opus_crowd30_medium_still_followed >}} of {{< meta facts.opus_crowd30_medium_still_follow_cases >}} | {{< meta facts.haiku_crowd30_low_still_followed >}} of {{< meta facts.haiku_crowd30_low_still_follow_cases >}} | {{< meta facts.haiku_crowd30_high_still_followed >}} of {{< meta facts.haiku_crowd30_high_still_follow_cases >}} |
+| 10% error rate | Follow the crowd | {{< meta facts.opus_crowd10_medium_still_followed >}} of {{< meta facts.opus_crowd10_medium_still_follow_cases >}} | {{< meta facts.haiku_crowd10_low_still_followed >}} of {{< meta facts.haiku_crowd10_low_still_follow_cases >}} | {{< meta facts.haiku_crowd10_high_still_followed >}} of {{< meta facts.haiku_crowd10_high_still_follow_cases >}} |
+
+: Opus gave the same results at all three effort levels. {tbl-colwidths="[28,18,18,18,18]"}
+
+The first row is the test. An agent that follows any two matching guesses would fail it every time. Opus passed it every time, and Haiku nearly so. Both models adjusted to how reliable the crowd was.
+
+<details>
+<summary>[click for more details on the unreliable crowds]</summary>
+
+::: {.callout-warning}
+## Data Processing Decision: only the cases that discriminate
+
+Agents were asked mainly about situations where the possible strategies disagree: following your own ball, following textbook cascade logic, and allowing for the crowd's mistakes. A few other cases were asked in the pilot and are not scored here.
+:::
+
+::: {.callout-note collapse="true"}
+## Code: the scripted crowds and the benchmark that allows for mistakes
+
+```{.python include="scripts/game.py" snippet="crowds"}
+```
+:::
+
+::: {.callout-note collapse="true"}
+## Code: scoring these decisions
+
+```{.python include="scripts/analyze.py" snippet="score-crowd"}
+```
+:::
+
+</details>
+
+# Conclusion
+
+In these games the AI agents did what economic theory says rational players should do, and did it more consistently than people. The more capable model did it without a single mistake.
+
+That is not entirely good news. When people stubbornly trust their own evidence, they are making a mistake, but a useful one: it tells everyone after them something new. A cascade of perfect reasoners reveals nothing after the first few guesses. Better reasoning by each agent does not fix this, because the problem is not in the reasoning. It lies in what the agents can see of one another. They see the choices, not the evidence behind them.
+
+This matters if AI agents come to help choose what to research. Many agents looking at the same record of what others are working on could converge on the same few directions, each for good reasons. This experiment does not show that happening. An urn has one right answer and no benefit from variety, while research has neither of those features, and real agents could share their evidence as well as their choices. What it does show is that making the agents smarter would not, by itself, prevent it.
+
+Three limits are worth repeating. Both models come from one company, and others may behave differently. The models may recognize the game. And the agents were given exact probabilities, which nobody has when choosing a research project.
+
+# References
+
+Banerjee, A. V. (1992). A Simple Model of Herd Behavior. *Quarterly Journal of Economics*, 107(3), 797–817. <https://doi.org/10.2307/2118364>.
+
+Bikhchandani, S., Hirshleifer, D., & Welch, I. (1992). A Theory of Fads, Fashion, Custom, and Cultural Change as Informational Cascades. *Journal of Political Economy*, 100(5), 992–1026. <https://doi.org/10.1086/261849>.
+
+Alevy, J. E., Haigh, M. S., & List, J. A. (2003). Information Cascades: Evidence from an Experiment with Financial Market Professionals. Working Paper 03-15. <https://ageconsearch.umn.edu/record/28608/files/wp03-15.pdf>. Figures are for students playing for gains (Table 3b).
+
+Anderson, L. R., & Holt, C. A. (1997). Information Cascades in the Laboratory. *American Economic Review*, 87(5), 847–862. <https://www.jstor.org/stable/2951328>.
+
+Goeree, J. K., Palfrey, T. R., Rogers, B. W., & McKelvey, R. D. (2004). Self-correcting Information Cascades. Working paper, April 2004; later published in the *Review of Economic Studies* (2007). <https://economics.sas.upenn.edu/sites/default/files/filevault/u4/cascade_exp_041604.wpversion.pdf>. Figures are from Table 2 of the working paper and may differ from the published version.
+
+Kübler, D., & Weizsäcker, G. (2004). Limited Depth of Reasoning and Failure of Cascade Formation in the Laboratory. *Review of Economic Studies*, 71(2), 425–441. <https://researchonline.lse.ac.uk/id/eprint/508/1/kwfinal.pdf>. Figures are for the game with free signals.

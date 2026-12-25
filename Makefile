@@ -16,6 +16,9 @@ reproduce:
 	python3 investigations/trademark-self-filing/scripts/make_thumbnail.py
 	python3 investigations/sed-phd-industry/scripts/analyze.py
 	python3 investigations/sed-phd-industry/scripts/make_thumbnail.py
+	# The agents' decisions are committed; collecting them again costs money (see run_agents.py).
+	python3 investigations/herding-llm-agents/scripts/analyze.py
+	python3 investigations/herding-llm-agents/scripts/make_thumbnail.py
 	# The appeals analysis reads the pro se filings tables, so it runs after it.
 	python3 investigations/pro-se-appeals/scripts/analyze.py
 	python3 investigations/cfpb-complaints/scripts/analyze.py

@@ -1,0 +1,18 @@
+- id: anderson-holt-1997
+  title: "Information Cascades in the Laboratory. American Economic Review 87(5), 847-862"
+  original_url: "https://www.jstor.org/stable/2951328"
+  retrieved_at: "2026-12-24"
+  notes: "Read in full from a library copy, which is not redistributed here. Six symmetric and six asymmetric sessions of 15 periods with six players. Three symmetric sessions added public draws, which we do not run."
+- id: alevy-haigh-list
+  title: "Information Cascades: Evidence from an Experiment with Financial Market Professionals (WP 03-15)"
+  original_url: "https://ageconsearch.umn.edu/record/28608/files/wp03-15.pdf"
+  retrieved_at: "2026-12-24"
+  notes: "Uses Anderson and Holt's symmetric and asymmetric urns. Our instructions are adapted from its appendix, not copied."
+- id: kubler-weizsacker-2004
+  title: "Limited Depth of Reasoning and Failure of Cascade Formation in the Laboratory (author version)"
+  original_url: "https://researchonline.lse.ac.uk/id/eprint/508/1/kwfinal.pdf"
+  retrieved_at: "2026-12-24"
+- id: goeree-et-al-2007
+  title: "Self-correcting Information Cascades (April 2004 working paper; published figures may differ)"
+  original_url: "https://economics.sas.upenn.edu/sites/default/files/filevault/u4/cascade_exp_041604.wpversion.pdf"
+  retrieved_at: "2026-12-24"
