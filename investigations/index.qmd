@@ -15,4 +15,6 @@ listing:
   filter-ui: false
 ---
 
-Short, transparent pieces built from public data. Each one publishes its sources, code and revision history.
+Some questions are interesting but don't add up to a full academic research paper. The answer might be a single chart, a description of a trend, or a small experiment --- this page is where I put them.
+
+I write these pieces because I want to know the answer, and because they often help me find or sharpen the questions behind my research papers. They are not peer reviewed, and most are descriptive: they show what is happening more than they explain why. Each one publishes its sources, code and revision history, so you can check the work or build on it.
