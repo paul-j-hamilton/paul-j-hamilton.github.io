@@ -72,6 +72,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <script src="../../site_libs/quarto-search/fuse.min.js"></script>
 <script src="../../site_libs/quarto-search/quarto-search.js"></script>
 <meta name="quarto:offset" content="../../">
+<link href="../../assets/marks/favicon.png" rel="icon" type="image/png">
 <script src="../../site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="../../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
 <script src="../../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
@@ -150,8 +151,14 @@ window.Quarto = {
 <link rel="stylesheet" href="../../styles.css">
 <meta property="og:title" content="Do AI agents herd? – Paul J. Hamilton">
 <meta property="og:description" content="Classic information cascade experiments, replayed with LLM agents and compared with the original human results">
-<meta property="og:image" content="https://paul-j-hamilton.github.io/investigations/herding-llm-agents/herding-llm-agents.svg">
+<meta property="og:image" content="https://pjh.fyi/investigations/herding-llm-agents/herding-llm-agents.png">
 <meta property="og:site_name" content="Paul J. Hamilton">
+<meta property="og:image:height" content="630">
+<meta property="og:image:width" content="1200">
+<meta name="twitter:title" content="Do AI agents herd? – Paul J. Hamilton">
+<meta name="twitter:description" content="Classic information cascade experiments, replayed with LLM agents and compared with the original human results">
+<meta name="twitter:image" content="https://pjh.fyi/investigations/herding-llm-agents/herding-llm-agents.png">
+<meta name="twitter:card" content="summary_large_image">
 </head>
 
 <body class="nav-fixed quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a><script id="quarto-html-before-body" type="application/javascript">
@@ -1532,7 +1539,7 @@ Figure&nbsp;1: One round of the symmetric game, in which the first two players h
 </section>
 <section id="unreliable" class="level1">
 <h1>Crowds that make mistakes</h1>
-<p>Opus’s perfect score has a flattering explanation and an unflattering one. Perhaps it weighs the evidence. Or perhaps it has learned that in games like this one you follow the first two matching guesses. To tell them apart, I changed how much the crowd deserves to be trusted.</p>
+<p>Opus’s consistency has a flattering explanation and an unflattering one. Perhaps it weighs the evidence. Or perhaps it has learned that in games like this one you follow the first two matching guesses. To tell them apart, I changed how much the crowd deserves to be trusted.</p>
 <p>In this version of the symmetric game, agents are told that each other participant works out the best guess but has a fixed chance of announcing the opposite by accident. The earlier guesses come from scripted players who behave exactly that way. If the chance is 10%, two matching guesses still outweigh your own ball. If it is 30%, two are no longer enough, but three are.</p>
 <p>The math is the same as <a href="#math">before</a>, with weaker evidence. If a player errs with probability <span class="math inline">\(\varepsilon\)</span>, an early guess of A multiplies the odds of A not by 2 but by</p>
 <p><span id="eq-noisy"><span class="math display">\[
@@ -1684,9 +1691,9 @@ Figure&nbsp;1: One round of the symmetric game, in which the first two players h
 <section id="conclusion" class="level1">
 <h1>Conclusion</h1>
 <p>In these games the AI agents did what economic theory says rational players should do, and did it more consistently than people. The more capable model did it without a single mistake.</p>
-<p>That is not entirely good news. When people stubbornly trust their own evidence, they are making a mistake, but a useful one: it tells everyone after them something new. A cascade of perfect reasoners reveals nothing after the first few guesses. Better reasoning by each agent does not fix this, because the problem is not in the reasoning. It lies in what the agents can see of one another. They see the choices, not the evidence behind them.</p>
+<p>That is not entirely good news. When people stubbornly trust their own evidence, they are making a mistake, but a useful one: it tells everyone after them something new. A cascade of individually optimal choices reveals nothing after the first few guesses. Better reasoning by each agent does not fix this, because the problem is not in the reasoning. It lies in what the agents can see of one another. They see the choices, not the evidence behind them.</p>
 <p>This matters if AI agents come to help choose what to research. Many agents looking at the same record of what others are working on could converge on the same few directions, each for good reasons. This experiment does not show that happening. An urn has one right answer and no benefit from variety, while research has neither of those features, and real agents could share their evidence as well as their choices. What it does show is that making the agents smarter would not, by itself, prevent it.</p>
-<p>Three limits are worth repeating. Both models come from one company, and others may behave differently. The models may recognize the game. And the agents were given exact probabilities, which nobody has when choosing a research project.</p>
+<p>Three limits are worth repeating. Both models come from one company, and others may behave differently. The models may behave differently in settings they don’t recognize. And the agents were given exact probabilities, which nobody has when choosing a research project.</p>
 </section>
 <section id="references" class="level1">
 <h1>References</h1>
@@ -1839,7 +1846,7 @@ window._ojs.runtime.interpretFromScriptTags();
     }
       var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
       var mailtoRegex = new RegExp(/^mailto:/);
-        var filterRegex = new RegExp("https:\/\/paul-j-hamilton\.github\.io");
+        var filterRegex = new RegExp("https:\/\/pjh\.fyi");
       const newWindowLabel = "(opens in a new tab)";
       const newWindowNoteId = "quarto-ext-newwindow-label";
       // Links reference one hidden label through aria-describedby, so the
