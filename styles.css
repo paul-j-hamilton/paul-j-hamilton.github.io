@@ -674,6 +674,8 @@ main form[class*="oi-"] input {
 
 .pub p {
   margin: 0;
+  font-size: 0.88rem;
+  line-height: 1.5;
 }
 
 .pub-title,
@@ -700,6 +702,12 @@ main form[class*="oi-"] input {
   font-size: 0.74rem;
   letter-spacing: 0.06em;
   text-transform: uppercase;
+}
+
+.pub-related {
+  display: block;
+  margin-top: 0.3rem;
+  font-style: italic;
 }
 
 /* A code cell whose result is shown elsewhere on the page: keep its code, hide its own output. */
