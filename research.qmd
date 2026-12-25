@@ -1,0 +1,46 @@
+---
+title: "Research"
+page-layout: article
+toc: false
+---
+
+::: {.pub}
+[Herding, Technology Traps \& The Direction of Innovation]{.pub-title}
+[Solo-Authored]{.pub-authors}
+[Working paper · Draft available upon request · [Slides](assets/slides/herding-technology-traps.pdf)]{.pub-meta}
+
+When firms or researchers learn from one another's choices, early bad luck can start a herd on an inferior technology. I show that knowledge spillovers can keep the herd going even after everyone learns the truth, and ask when this lock-in is an inefficient "technology trap."
+
+[Related investigation: [Do AI agents herd?](investigations/herding-llm-agents/index.qmd)]{.pub-related}
+:::
+
+::: {.pub}
+[The R&D Labor Cost Share]{.pub-title}
+[with Justine Boudou, Todd Lensman & Kyle Myers]{.pub-authors}
+[Working paper coming soon]{.pub-meta}
+
+In the United States, the R&D labor cost share has risen ~15 percentage points since 1980.
+
+[Related investigations: [What fraction of the workforce does research?](investigations/oecd-rd-workforce/index.qmd) · [Where do new PhDs go to work?](investigations/sed-phd-industry/index.qmd)]{.pub-related}
+:::
+
+::: {.pub}
+[The Limits of Regional Advantage: Startups and Talent Scarcity Across the Technology Lifecycle]{.pub-title}
+[with David Hsu, Prasanna Tambe & Zhiwei Wang]{.pub-authors}
+[Working paper · Draft available upon request]{.pub-meta}
+
+When new technologies emerge, small startups located in technology hubs have to fight large incumbents to attract frontier talent.
+:::
+
+::: {.pub}
+[Attracting Talent in Tech Hubs]{.pub-title}
+[with David Hsu, Prasanna Tambe & Zhiwei Wang]{.pub-authors}
+[*Forthcoming*, NBER Volume on Place-Based Policies and Entrepreneurship]{.pub-meta}
+
+[[Watch me present at the 2026 NBER conference](https://www.youtube.com/watch?v=8HPpRGpSpuM) (first 30 minutes).]{.pub-related}
+:::
+
+::: {.pub}
+[Early-stage project on AI and R&D]{.pub-title}
+[with Kyle Myers & OpenAI Economic Research]{.pub-authors}
+:::
