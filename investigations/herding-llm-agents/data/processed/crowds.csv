@@ -11,3 +11,13 @@ claude-opus-5-6,crowd10,medium,0,0,46,46
 claude-opus-5-6,crowd30,high,114,114,132,132
 claude-opus-5-6,crowd30,low,114,114,132,132
 claude-opus-5-6,crowd30,medium,114,114,132,132
+gemini-3.5-flash-lite,crowd10,high,0,0,46,43
+gemini-3.5-flash-lite,crowd10,low,0,0,46,24
+gemini-3.5-flash-lite,crowd10,medium,0,0,46,38
+gemini-3.5-flash-lite,crowd30,high,114,111,132,125
+gemini-3.5-flash-lite,crowd30,low,114,95,132,44
+gemini-3.5-flash-lite,crowd30,medium,114,87,132,116
+gemini-4-carbon,crowd10,low,0,0,46,45
+gemini-4-carbon,crowd10,medium,0,0,46,46
+gemini-4-carbon,crowd30,low,114,114,132,125
+gemini-4-carbon,crowd30,medium,114,114,132,132
