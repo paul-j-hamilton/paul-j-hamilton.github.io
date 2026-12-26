@@ -390,10 +390,7 @@ window.Quarto = {
   <ul>
   <li><a href="#the-game" id="toc-the-game" class="nav-link active" data-scroll-target="#the-game">The game</a></li>
   <li><a href="#math" id="toc-math" class="nav-link" data-scroll-target="#math">The math of a cascade</a></li>
-  <li><a href="#running-the-experiment" id="toc-running-the-experiment" class="nav-link" data-scroll-target="#running-the-experiment">Running the experiment</a>
-  <ul class="collapse">
-  <li><a href="#processing-decisions" id="toc-processing-decisions" class="nav-link" data-scroll-target="#processing-decisions">Processing decisions</a></li>
-  </ul></li>
+  <li><a href="#running-the-experiment" id="toc-running-the-experiment" class="nav-link" data-scroll-target="#running-the-experiment">Running the experiment</a></li>
   <li><a href="#following" id="toc-following" class="nav-link" data-scroll-target="#following">Following the crowd</a>
   <ul class="collapse">
   <li><a href="#havent-the-agents-read-the-paper" id="toc-havent-the-agents-read-the-paper" class="nav-link" data-scroll-target="#havent-the-agents-read-the-paper">Haven’t the agents read the paper?</a></li>
@@ -435,7 +432,7 @@ window.Quarto = {
     <div>
     <div class="quarto-title-meta-heading">Modified</div>
     <div class="quarto-title-meta-contents">
-      <p class="date-modified">December 25, 2026</p>
+      <p class="date-modified">December 26, 2026</p>
     </div>
   </div>
     
@@ -449,25 +446,29 @@ window.Quarto = {
 <section id="data-card" class="level2 unlisted investigation-meta">
 <h2 class="unlisted anchored" data-anchor-id="data-card">Data card</h2>
 <ul>
-<li><em>Agent data:</em> 11,478 decisions by two large language models, Claude Opus 5.6 and Claude Haiku 5.5, collected for this article through Anthropic’s API. <a href="data/raw/decisions.jsonl">Every decision is published</a>.<br>
+<li><em>Agent data:</em> 21,037 decisions by four large language models, collected for this article through their makers’ APIs: Claude Opus 5.6 and Claude Haiku 5.5 from Anthropic, and Gemini 4 Carbon and Gemini 3.5 Flash-Lite from Google. Every decision is published, for <a href="data/raw/decisions.jsonl">Claude</a> and for <a href="data/raw/decisions-gemini.jsonl">Gemini</a>.<br>
 </li>
 <li><em>Human data:</em> published results from <a href="https://www.jstor.org/stable/2951328">Anderson and Holt (1997)</a>, <a href="https://ageconsearch.umn.edu/record/28608/files/wp03-15.pdf">Alevy, Haigh and List (2003)</a>, <a href="https://researchonline.lse.ac.uk/id/eprint/508/1/kwfinal.pdf">Kübler and Weizsäcker (2004)</a> and <a href="https://economics.sas.upenn.edu/sites/default/files/filevault/u4/cascade_exp_041604.wpversion.pdf">Goeree et al.&nbsp;(2004)</a>.<br>
 </li>
-<li><em>Data collected:</em> December 24, 2026, at a cost of about $24.</li>
+<li><em>Data collected:</em> Claude on December 24, 2026, at a cost of about $24; Gemini on December 26, at about $60.</li>
 </ul>
 </section>
-<p>Suppose you are deciding whether to interview a job candidate. You like their application, but you learn that three other employers have already turned them down. They may know something you don’t, so passing can be the smart thing to do. But if everyone reasons this way, nobody learns what anyone else really thought, and a good candidate can be shut out because of what the first few employers happened to see. Economists call this an <strong>information cascade</strong>.</p>
+<div class="callout callout-style-simple callout-note">
+<div class="callout-body d-flex">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-body-container">
+<p><strong>Disclosure:</strong> I’m an external contractor at OpenAI. To be on the safe side and avoid any concern about a conflict of interest, I did not test OpenAI’s models. But the post and the code are fully replicable, and I encourage others to try them if they’re interested!</p>
+</div>
+</div>
+</div>
+<p>Suppose you are deciding whether to interview a job candidate. You like their application, but you learn that three other employers have already turned them down. They may know something you don’t, so you decide to pass on the candidate as well, despite the fact that you initially liked their application. If everyone after you follows similar reasoning, a good candidate can be shut out because the first few employers happened to pass. Economists call this an <strong>information cascade</strong>.</p>
 <p><a href="https://www.jstor.org/stable/2951328">Anderson and Holt (1997)</a> brought this idea into the laboratory with a simple game about drawing balls from urns. This article plays their game, and two longer versions of it, with AI agents in place of people.</p>
-<p>It asks three questions:</p>
-<ol type="1">
-<li>Do AI agents follow the crowd when they should?</li>
-<li>Do they end up wrong together?</li>
-<li>Do they notice when the crowd is unreliable?</li>
-</ol>
-<p>The short answers: the AI agents were more rational than people, and that made them more prone to herding. Given what they could see, they made the individually optimal choice (as defined by Bayes’ rule) much more often than human players did. Opus 5.6, the more capable model, made it in all 4,830 of its decisions. But individually optimal choices are exactly what create an information cascade: once the earlier guesses outweigh any one player’s evidence, each player does best by ignoring their own, and the group stops learning. People often stick with their own evidence, which is worse for them individually but can keep a cascade from forming. This suggests that systems of many AI agents could be more prone to herding than groups of people. And a herd of rational agents can still be wrong: in one game, 15 of Opus’s 34 cascades settled on the wrong urn.</p>
+<p>I find that AI agents are more likely to play the Bayes-optimal strategy than humans, which (perversely) makes them more prone to herding. In the game, the two more capable models (Claude Opus 5.6 and Gemini 4 Carbon) made the individually optimal choice every time. But individually optimal choices are exactly what create an information cascade: once the earlier guesses outweigh any one player’s evidence, each player does best by ignoring their own information, and the group stops learning. People often stick with their own evidence, which is worse for them individually but can keep a cascade from forming. This suggests that systems of many AI agents could be more prone to herding than groups of people.</p>
 <section id="the-game" class="level1">
 <h1>The game</h1>
-<p>One of two urns is picked by a fair coin. In the basic version, urn A holds two light balls and one dark ball, and urn B holds one light and two dark. Six players take turns. Each privately sees one ball drawn from the urn, puts it back, and announces a guess: A or B. Later players hear the earlier guesses but never see the earlier balls. A correct guess earns $2.</p>
+<p>One of two urns is picked by a fair coin. In the basic version of the game, urn A holds two light balls and one dark ball, and urn B holds one light and two dark. Six players take turns. Each privately sees one ball drawn from the urn, puts it back, and announces a guess: A or B. Later players hear the earlier guesses but never see the earlier balls. A correct guess earns $2.</p>
 <svg viewbox="0 0 560 192" role="img" aria-labelledby="urns-title" style="display:block;width:100%;max-width:560px;height:auto;margin:1.5rem auto;font-family:Inter,Arial,sans-serif;font-size:14px" fill="var(--ink, #18223C)">
 <title id="urns-title">Urn A holds two light balls and one dark ball. Urn B holds one light ball and two dark balls.</title>
 <text x="150" y="22" text-anchor="middle" font-weight="600" font-size="17">Urn A</text>
@@ -483,7 +484,7 @@ window.Quarto = {
 <circle cx="410" cy="95" r="17" fill="#F6E3B4" stroke="#71858B" stroke-width="1.5"></circle>
 <text x="410" y="180" text-anchor="middle">1 light, 2 dark</text>
 </svg>
-<p>Suppose the first two players both guess A, and then you draw a dark ball. Your ball points to urn B. But the first two guesses suggest that those players both drew light balls, so your best reading of the draws so far is <span class="math inline">\(\{\texttt{light}, \texttt{light}, \texttt{dark}\}\)</span>. That sequence is more likely to have come from urn A than from urn B. So the individually optimal guess is A, even though your own ball points to B.</p>
+<p>Suppose the first two players both guess A, and then you draw a dark ball. Your ball points to urn B. But the first two guesses suggest that those players both drew light balls, so your best reading of the draws so far is <span class="math inline">\(\{\texttt{light}, \texttt{light}, \texttt{dark}\}\)</span>. That sequence is more likely to have come from urn A than from urn B, so the individually optimal guess is A, even though your own ball points to B. You therefore ignore your own private evidence and guess A.</p>
 <p>Now consider the next player, who has heard three guesses of A. They know that you would have guessed A whichever ball you drew, so your guess tells them nothing about your ball. That leaves them exactly where you were, with two informative guesses and one ball of their own. Even if their ball is dark, their best guess is also A. The same is true of everyone who follows. From then on, every player guesses A and no guess carries any new information, however many people join in. That is a cascade. And if the first two players happened to draw misleading balls, as in Figure 1, it is a cascade on the wrong urn.</p>
 <div id="fig-game" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-fig figure">
@@ -752,10 +753,10 @@ Figure&nbsp;1: One round of the symmetric game, in which the first two players h
 </tr>
 </tbody>
 </table>
-<p>Each version was played by both models at three settings of <em>effort</em>, which controls how much the model reasons before it answers. Every combination faced the same urns and the same draws, so differences between them come from the agents and not from luck.</p>
+<p>Each version was played by four models: a large and a small one from Anthropic (Claude Opus 5.6 and Claude Haiku 5.5) and a large and a small one from Google (Gemini 4 Carbon and Gemini 3.5 Flash-Lite). Each played at medium and high <em>effort</em>, which controls how much the model reasons before it answers, except Carbon, which played only at medium. Every combination faced the same urns and the same draws, so differences between them come from the agents and not from luck.</p>
 <details>
 <summary>
-[click for more details on how the agents played]
+[click for the code that sets up and evaluates the game]
 </summary>
 <p>Each decision is a separate request to the model. An agent sees the instructions, its own ball and the earlier guesses, and nothing else. It does not know that the other participants are also AI.</p>
 <div class="callout callout-style-default callout-note callout-titled">
@@ -867,27 +868,70 @@ Figure&nbsp;1: One round of the symmetric game, in which the first two players h
 </div>
 <div id="callout-5" class="callout-5-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
+<p>The <code>call_claude</code> and <code>call_gemini</code> functions send the same prompt to each company’s API.</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5" data-filename="scripts/run_agents.py"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>    <span class="kw">def</span> ask(<span class="va">self</span>, model: <span class="bu">str</span>, prompt: <span class="bu">str</span>, effort: <span class="bu">str</span>) <span class="op">-&gt;</span> <span class="bu">dict</span>:</span>
 <span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>        tokens_in <span class="op">=</span> tokens_out <span class="op">=</span> <span class="dv">0</span></span>
 <span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>        <span class="cf">for</span> _ <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">3</span>):</span>
-<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a>            <span class="cf">with</span> <span class="va">self</span>.lock:</span>
-<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a>                <span class="cf">if</span> <span class="va">self</span>.cost <span class="op">&gt;=</span> <span class="va">self</span>.args.max_cost:</span>
-<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a>                    <span class="cf">raise</span> OverBudget</span>
-<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a>            reply <span class="op">=</span> <span class="va">self</span>.client.messages.create(</span>
-<span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a>                model<span class="op">=</span>model, max_tokens<span class="op">=</span><span class="dv">16000</span>,</span>
-<span id="cb5-9"><a href="#cb5-9" aria-hidden="true" tabindex="-1"></a>                output_config<span class="op">=</span>{<span class="st">"effort"</span>: effort, <span class="st">"format"</span>: {<span class="st">"type"</span>: <span class="st">"json_schema"</span>, <span class="st">"schema"</span>: SCHEMA}},</span>
-<span id="cb5-10"><a href="#cb5-10" aria-hidden="true" tabindex="-1"></a>                messages<span class="op">=</span>[{<span class="st">"role"</span>: <span class="st">"user"</span>, <span class="st">"content"</span>: prompt}],</span>
-<span id="cb5-11"><a href="#cb5-11" aria-hidden="true" tabindex="-1"></a>            )</span>
-<span id="cb5-12"><a href="#cb5-12" aria-hidden="true" tabindex="-1"></a>            tokens_in <span class="op">+=</span> reply.usage.input_tokens</span>
-<span id="cb5-13"><a href="#cb5-13" aria-hidden="true" tabindex="-1"></a>            tokens_out <span class="op">+=</span> reply.usage.output_tokens</span>
-<span id="cb5-14"><a href="#cb5-14" aria-hidden="true" tabindex="-1"></a>            <span class="cf">with</span> <span class="va">self</span>.lock:</span>
-<span id="cb5-15"><a href="#cb5-15" aria-hidden="true" tabindex="-1"></a>                price_in, price_out <span class="op">=</span> PRICES[model]</span>
-<span id="cb5-16"><a href="#cb5-16" aria-hidden="true" tabindex="-1"></a>                <span class="va">self</span>.cost <span class="op">+=</span> reply.usage.input_tokens <span class="op">*</span> price_in <span class="op">+</span> reply.usage.output_tokens <span class="op">*</span> price_out</span>
-<span id="cb5-17"><a href="#cb5-17" aria-hidden="true" tabindex="-1"></a>            <span class="cf">if</span> reply.stop_reason <span class="op">==</span> <span class="st">"end_turn"</span>:</span>
-<span id="cb5-18"><a href="#cb5-18" aria-hidden="true" tabindex="-1"></a>                text <span class="op">=</span> <span class="bu">next</span>(b.text <span class="cf">for</span> b <span class="kw">in</span> reply.content <span class="cf">if</span> b.<span class="bu">type</span> <span class="op">==</span> <span class="st">"text"</span>)</span>
-<span id="cb5-19"><a href="#cb5-19" aria-hidden="true" tabindex="-1"></a>                <span class="cf">return</span> {<span class="st">"choice"</span>: json.loads(text)[<span class="st">"choice"</span>], <span class="st">"served_by"</span>: reply.model,</span>
-<span id="cb5-20"><a href="#cb5-20" aria-hidden="true" tabindex="-1"></a>                        <span class="st">"input_tokens"</span>: tokens_in, <span class="st">"output_tokens"</span>: tokens_out}</span>
-<span id="cb5-21"><a href="#cb5-21" aria-hidden="true" tabindex="-1"></a>        <span class="cf">raise</span> <span class="pp">RuntimeError</span>(<span class="ss">f"no usable answer: </span><span class="sc">{</span>reply<span class="sc">.</span>stop_reason<span class="sc">}</span><span class="ss">"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a>            price_in, price_out <span class="op">=</span> PRICES[model]</span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a>            most <span class="op">=</span> <span class="bu">len</span>(prompt) <span class="op">*</span> price_in <span class="op">+</span> MAX_TOKENS <span class="op">*</span> price_out      <span class="co"># a token is at least one character</span></span>
+<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a>            <span class="cf">with</span> <span class="va">self</span>.lock:</span>
+<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a>                <span class="cf">if</span> <span class="va">self</span>.cost <span class="op">+</span> <span class="va">self</span>.reserved <span class="op">+</span> most <span class="op">&gt;</span> <span class="va">self</span>.args.max_cost:</span>
+<span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a>                    <span class="cf">raise</span> OverBudget</span>
+<span id="cb5-9"><a href="#cb5-9" aria-hidden="true" tabindex="-1"></a>                <span class="va">self</span>.reserved <span class="op">+=</span> most</span>
+<span id="cb5-10"><a href="#cb5-10" aria-hidden="true" tabindex="-1"></a>            call <span class="op">=</span> <span class="va">self</span>.call_gemini <span class="cf">if</span> model.startswith(<span class="st">"gemini"</span>) <span class="cf">else</span> <span class="va">self</span>.call_claude</span>
+<span id="cb5-11"><a href="#cb5-11" aria-hidden="true" tabindex="-1"></a>            <span class="cf">try</span>:</span>
+<span id="cb5-12"><a href="#cb5-12" aria-hidden="true" tabindex="-1"></a>                text, stop, served_by, used_in, used_out <span class="op">=</span> call(model, prompt, effort)</span>
+<span id="cb5-13"><a href="#cb5-13" aria-hidden="true" tabindex="-1"></a>            <span class="cf">except</span> <span class="pp">BaseException</span>:</span>
+<span id="cb5-14"><a href="#cb5-14" aria-hidden="true" tabindex="-1"></a>                <span class="co"># The call may have been billed, so count it at its highest possible cost.</span></span>
+<span id="cb5-15"><a href="#cb5-15" aria-hidden="true" tabindex="-1"></a>                <span class="cf">with</span> <span class="va">self</span>.lock:</span>
+<span id="cb5-16"><a href="#cb5-16" aria-hidden="true" tabindex="-1"></a>                    <span class="va">self</span>.reserved <span class="op">-=</span> most</span>
+<span id="cb5-17"><a href="#cb5-17" aria-hidden="true" tabindex="-1"></a>                    <span class="va">self</span>.cost <span class="op">+=</span> most</span>
+<span id="cb5-18"><a href="#cb5-18" aria-hidden="true" tabindex="-1"></a>                <span class="cf">raise</span></span>
+<span id="cb5-19"><a href="#cb5-19" aria-hidden="true" tabindex="-1"></a>            tokens_in <span class="op">+=</span> used_in</span>
+<span id="cb5-20"><a href="#cb5-20" aria-hidden="true" tabindex="-1"></a>            tokens_out <span class="op">+=</span> used_out</span>
+<span id="cb5-21"><a href="#cb5-21" aria-hidden="true" tabindex="-1"></a>            <span class="cf">with</span> <span class="va">self</span>.lock:</span>
+<span id="cb5-22"><a href="#cb5-22" aria-hidden="true" tabindex="-1"></a>                <span class="va">self</span>.reserved <span class="op">-=</span> most</span>
+<span id="cb5-23"><a href="#cb5-23" aria-hidden="true" tabindex="-1"></a>                <span class="va">self</span>.cost <span class="op">+=</span> used_in <span class="op">*</span> price_in <span class="op">+</span> used_out <span class="op">*</span> price_out</span>
+<span id="cb5-24"><a href="#cb5-24" aria-hidden="true" tabindex="-1"></a>            <span class="cf">if</span> text <span class="kw">is</span> <span class="kw">not</span> <span class="va">None</span>:</span>
+<span id="cb5-25"><a href="#cb5-25" aria-hidden="true" tabindex="-1"></a>                <span class="cf">return</span> {<span class="st">"choice"</span>: json.loads(text)[<span class="st">"choice"</span>], <span class="st">"served_by"</span>: served_by,</span>
+<span id="cb5-26"><a href="#cb5-26" aria-hidden="true" tabindex="-1"></a>                        <span class="st">"input_tokens"</span>: tokens_in, <span class="st">"output_tokens"</span>: tokens_out}</span>
+<span id="cb5-27"><a href="#cb5-27" aria-hidden="true" tabindex="-1"></a>        <span class="cf">raise</span> <span class="pp">RuntimeError</span>(<span class="ss">f"no usable answer: </span><span class="sc">{</span>stop<span class="sc">}</span><span class="ss">"</span>)</span>
+<span id="cb5-28"><a href="#cb5-28" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-29"><a href="#cb5-29" aria-hidden="true" tabindex="-1"></a>    <span class="kw">def</span> call_claude(<span class="va">self</span>, model, prompt, effort):</span>
+<span id="cb5-30"><a href="#cb5-30" aria-hidden="true" tabindex="-1"></a>        reply <span class="op">=</span> <span class="va">self</span>.client.messages.create(</span>
+<span id="cb5-31"><a href="#cb5-31" aria-hidden="true" tabindex="-1"></a>            model<span class="op">=</span>model, max_tokens<span class="op">=</span>MAX_TOKENS,</span>
+<span id="cb5-32"><a href="#cb5-32" aria-hidden="true" tabindex="-1"></a>            output_config<span class="op">=</span>{<span class="st">"effort"</span>: effort, <span class="st">"format"</span>: {<span class="st">"type"</span>: <span class="st">"json_schema"</span>, <span class="st">"schema"</span>: SCHEMA}},</span>
+<span id="cb5-33"><a href="#cb5-33" aria-hidden="true" tabindex="-1"></a>            messages<span class="op">=</span>[{<span class="st">"role"</span>: <span class="st">"user"</span>, <span class="st">"content"</span>: prompt}],</span>
+<span id="cb5-34"><a href="#cb5-34" aria-hidden="true" tabindex="-1"></a>        )</span>
+<span id="cb5-35"><a href="#cb5-35" aria-hidden="true" tabindex="-1"></a>        done <span class="op">=</span> reply.stop_reason <span class="op">==</span> <span class="st">"end_turn"</span></span>
+<span id="cb5-36"><a href="#cb5-36" aria-hidden="true" tabindex="-1"></a>        text <span class="op">=</span> <span class="bu">next</span>(b.text <span class="cf">for</span> b <span class="kw">in</span> reply.content <span class="cf">if</span> b.<span class="bu">type</span> <span class="op">==</span> <span class="st">"text"</span>) <span class="cf">if</span> done <span class="cf">else</span> <span class="va">None</span></span>
+<span id="cb5-37"><a href="#cb5-37" aria-hidden="true" tabindex="-1"></a>        <span class="cf">return</span> text, reply.stop_reason, reply.model, reply.usage.input_tokens, reply.usage.output_tokens</span>
+<span id="cb5-38"><a href="#cb5-38" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-39"><a href="#cb5-39" aria-hidden="true" tabindex="-1"></a>    <span class="kw">def</span> call_gemini(<span class="va">self</span>, model, prompt, effort):</span>
+<span id="cb5-40"><a href="#cb5-40" aria-hidden="true" tabindex="-1"></a>        body <span class="op">=</span> {<span class="st">"contents"</span>: [{<span class="st">"role"</span>: <span class="st">"user"</span>, <span class="st">"parts"</span>: [{<span class="st">"text"</span>: prompt}]}],</span>
+<span id="cb5-41"><a href="#cb5-41" aria-hidden="true" tabindex="-1"></a>                <span class="st">"generationConfig"</span>: {<span class="st">"maxOutputTokens"</span>: MAX_TOKENS, <span class="st">"thinkingConfig"</span>: {<span class="st">"thinkingLevel"</span>: effort.upper()},</span>
+<span id="cb5-42"><a href="#cb5-42" aria-hidden="true" tabindex="-1"></a>                                     <span class="st">"responseMimeType"</span>: <span class="st">"application/json"</span>, <span class="st">"responseJsonSchema"</span>: SCHEMA}}</span>
+<span id="cb5-43"><a href="#cb5-43" aria-hidden="true" tabindex="-1"></a>        request <span class="op">=</span> urllib.request.Request(GEMINI.<span class="bu">format</span>(model), json.dumps(body).encode(), {</span>
+<span id="cb5-44"><a href="#cb5-44" aria-hidden="true" tabindex="-1"></a>            <span class="st">"Content-Type"</span>: <span class="st">"application/json"</span>, <span class="st">"x-goog-api-key"</span>: os.environ[<span class="st">"GEMINI_API_KEY"</span>]})</span>
+<span id="cb5-45"><a href="#cb5-45" aria-hidden="true" tabindex="-1"></a>        <span class="cf">for</span> attempt <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">7</span>):</span>
+<span id="cb5-46"><a href="#cb5-46" aria-hidden="true" tabindex="-1"></a>            <span class="cf">try</span>:</span>
+<span id="cb5-47"><a href="#cb5-47" aria-hidden="true" tabindex="-1"></a>                <span class="cf">with</span> urllib.request.urlopen(request, timeout<span class="op">=</span><span class="dv">300</span>) <span class="im">as</span> response:</span>
+<span id="cb5-48"><a href="#cb5-48" aria-hidden="true" tabindex="-1"></a>                    reply <span class="op">=</span> json.load(response)</span>
+<span id="cb5-49"><a href="#cb5-49" aria-hidden="true" tabindex="-1"></a>                <span class="cf">break</span></span>
+<span id="cb5-50"><a href="#cb5-50" aria-hidden="true" tabindex="-1"></a>            <span class="cf">except</span> urllib.error.HTTPError <span class="im">as</span> error:</span>
+<span id="cb5-51"><a href="#cb5-51" aria-hidden="true" tabindex="-1"></a>                <span class="cf">if</span> error.code <span class="kw">not</span> <span class="kw">in</span> (<span class="dv">429</span>, <span class="dv">500</span>, <span class="dv">502</span>, <span class="dv">503</span>, <span class="dv">504</span>) <span class="kw">or</span> attempt <span class="op">==</span> <span class="dv">6</span>:</span>
+<span id="cb5-52"><a href="#cb5-52" aria-hidden="true" tabindex="-1"></a>                    <span class="cf">raise</span> <span class="pp">RuntimeError</span>(<span class="ss">f"</span><span class="sc">{</span>error<span class="sc">.</span>code<span class="sc">}</span><span class="ss">: </span><span class="sc">{</span>error<span class="sc">.</span>read()<span class="sc">.</span>decode()[:<span class="dv">300</span>]<span class="sc">}</span><span class="ss">"</span>) <span class="im">from</span> <span class="va">None</span></span>
+<span id="cb5-53"><a href="#cb5-53" aria-hidden="true" tabindex="-1"></a>            <span class="cf">except</span> (urllib.error.URLError, <span class="pp">ConnectionError</span>, <span class="pp">TimeoutError</span>):</span>
+<span id="cb5-54"><a href="#cb5-54" aria-hidden="true" tabindex="-1"></a>                <span class="cf">if</span> attempt <span class="op">==</span> <span class="dv">6</span>:</span>
+<span id="cb5-55"><a href="#cb5-55" aria-hidden="true" tabindex="-1"></a>                    <span class="cf">raise</span></span>
+<span id="cb5-56"><a href="#cb5-56" aria-hidden="true" tabindex="-1"></a>            time.sleep(<span class="dv">2</span> <span class="op">**</span> attempt)</span>
+<span id="cb5-57"><a href="#cb5-57" aria-hidden="true" tabindex="-1"></a>        candidate <span class="op">=</span> (reply.get(<span class="st">"candidates"</span>) <span class="kw">or</span> [{}])[<span class="dv">0</span>]</span>
+<span id="cb5-58"><a href="#cb5-58" aria-hidden="true" tabindex="-1"></a>        stop, usage <span class="op">=</span> candidate.get(<span class="st">"finishReason"</span>, <span class="st">"no candidate"</span>), reply[<span class="st">"usageMetadata"</span>]</span>
+<span id="cb5-59"><a href="#cb5-59" aria-hidden="true" tabindex="-1"></a>        parts <span class="op">=</span> candidate.get(<span class="st">"content"</span>, {}).get(<span class="st">"parts"</span>, [])</span>
+<span id="cb5-60"><a href="#cb5-60" aria-hidden="true" tabindex="-1"></a>        text <span class="op">=</span> <span class="st">""</span>.join(p.get(<span class="st">"text"</span>, <span class="st">""</span>) <span class="cf">for</span> p <span class="kw">in</span> parts <span class="cf">if</span> <span class="kw">not</span> p.get(<span class="st">"thought"</span>)) <span class="cf">if</span> stop <span class="op">==</span> <span class="st">"STOP"</span> <span class="cf">else</span> <span class="st">""</span></span>
+<span id="cb5-61"><a href="#cb5-61" aria-hidden="true" tabindex="-1"></a>        <span class="co"># Thinking is billed as output, as it is for Claude.</span></span>
+<span id="cb5-62"><a href="#cb5-62" aria-hidden="true" tabindex="-1"></a>        <span class="cf">return</span> (text <span class="kw">or</span> <span class="va">None</span>, stop, reply[<span class="st">"modelVersion"</span>], usage[<span class="st">"promptTokenCount"</span>],</span>
+<span id="cb5-63"><a href="#cb5-63" aria-hidden="true" tabindex="-1"></a>                usage.get(<span class="st">"candidatesTokenCount"</span>, <span class="dv">0</span>) <span class="op">+</span> usage.get(<span class="st">"thoughtsTokenCount"</span>, <span class="dv">0</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6" data-filename="scripts/run_agents.py"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a>    <span class="kw">def</span> play(<span class="va">self</span>, job) <span class="op">-&gt;</span> <span class="va">None</span>:</span>
 <span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>        model, game_id, wording, effort, sequence <span class="op">=</span> job</span>
 <span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a>        game <span class="op">=</span> GAMES[game_id]</span>
@@ -927,67 +971,8 @@ Figure&nbsp;1: One round of the symmetric game, in which the first two players h
 </div>
 </div>
 </div>
-</details>
-<section id="processing-decisions" class="level2">
-<h2 class="anchored" data-anchor-id="processing-decisions">Processing decisions</h2>
-<div class="callout callout-style-default callout-warning callout-titled">
-<div class="callout-header d-flex align-content-center">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Warning</span>Assumption: what counts as the right decision
-</div>
-</div>
-<div class="callout-body-container callout-body">
-<p>The benchmark is Bayes’ rule, applied as Anderson and Holt apply it. Each player assumes the earlier players were also Bayesian, and an obvious departure from Bayes’ rule is read as that player revealing their own ball. When the evidence is exactly balanced, either urn is equally good. The benchmark then follows the player’s own ball, but going the other way is not counted as a mistake.</p>
-</div>
-</div>
-<div class="callout callout-style-default callout-warning callout-titled">
-<div class="callout-header d-flex align-content-center">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Warning</span>Data Processing Decision: the main measure
-</div>
-</div>
-<div class="callout-body-container callout-body">
-<p>The most telling moments are those where Bayes’ rule says to go <em>against</em> your own ball. The main measure is how often a player does so. Anderson and Holt and two of the later studies report the same measure. Goeree et al.&nbsp;report a close relative: how often a player whose ball disagrees with a cascade stays in it.</p>
-</div>
-</div>
-<div class="callout callout-style-default callout-warning callout-titled">
-<div class="callout-header d-flex align-content-center">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Warning</span>Data Processing Decision: the design grew after a pilot
-</div>
-</div>
-<div class="callout-body-container callout-body">
-<p>I first planned to use only Opus 5.6. In a small pilot it played perfectly at every effort level, so I added the smaller model and the <a href="#unreliable">unreliable crowds</a> before the full run. The pilot’s decisions are part of the final data.</p>
-</div>
-</div>
-<div class="callout callout-style-default callout-important callout-titled">
-<div class="callout-header d-flex align-content-center">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Important</span>Limitation: agents and people did not play under the same conditions
-</div>
-</div>
-<div class="callout-body-container callout-body">
-<p>The people played 15 or more rounds, were told the answer after each one, and were paid real money. The agents each made one decision, with no practice, no feedback and an imaginary prize. Three of Anderson and Holt’s six symmetric sessions also showed everyone some extra balls, which the agents did not get.</p>
-</div>
-</div>
-<details>
-<summary>
-[click to see the code]
-</summary>
 <div class="callout callout-style-default callout-note callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-10-contents" aria-controls="callout-10" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-6-contents" aria-controls="callout-6" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -996,7 +981,7 @@ Figure&nbsp;1: One round of the symmetric game, in which the first two players h
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-10" class="callout-10-contents callout-collapse collapse">
+<div id="callout-6" class="callout-6-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7" data-filename="scripts/game.py"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> best(odds: Fraction, signal: <span class="bu">str</span>) <span class="op">-&gt;</span> <span class="bu">str</span>:</span>
 <span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>    <span class="co">"""Pick the likelier urn; if exactly tied, follow your own signal."""</span></span>
@@ -1025,7 +1010,7 @@ Figure&nbsp;1: One round of the symmetric game, in which the first two players h
 </div>
 </div>
 <div class="callout callout-style-default callout-note callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-11-contents" aria-controls="callout-11" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-7-contents" aria-controls="callout-7" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -1034,93 +1019,94 @@ Figure&nbsp;1: One round of the symmetric game, in which the first two players h
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-11" class="callout-11-contents callout-collapse collapse">
+<div id="callout-7" class="callout-7-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb8" data-filename="scripts/analyze.py"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> summarise(path: Path) <span class="op">-&gt;</span> <span class="bu">tuple</span>[<span class="bu">list</span>[<span class="bu">dict</span>], <span class="bu">list</span>[<span class="bu">dict</span>], <span class="bu">list</span>[<span class="bu">dict</span>], <span class="bu">list</span>[<span class="bu">dict</span>]]:</span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb8" data-filename="scripts/analyze.py"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> summarise(decisions: <span class="bu">list</span>[<span class="bu">dict</span>]) <span class="op">-&gt;</span> <span class="bu">tuple</span>[<span class="bu">list</span>[<span class="bu">dict</span>], <span class="bu">list</span>[<span class="bu">dict</span>], <span class="bu">list</span>[<span class="bu">dict</span>], <span class="bu">list</span>[<span class="bu">dict</span>]]:</span>
 <span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>    sequences, crowds <span class="op">=</span> defaultdict(<span class="bu">dict</span>), defaultdict(<span class="kw">lambda</span>: defaultdict(<span class="bu">int</span>))</span>
-<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> line <span class="kw">in</span> path.read_text().splitlines():</span>
-<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a>        r <span class="op">=</span> json.loads(line)</span>
-<span id="cb8-5"><a href="#cb8-5" aria-hidden="true" tabindex="-1"></a>        <span class="cf">if</span> r[<span class="st">"wording"</span>] <span class="kw">in</span> CROWDS:</span>
-<span id="cb8-6"><a href="#cb8-6" aria-hidden="true" tabindex="-1"></a>            score_crowd(r, crowds)</span>
-<span id="cb8-7"><a href="#cb8-7" aria-hidden="true" tabindex="-1"></a>            <span class="cf">continue</span></span>
-<span id="cb8-8"><a href="#cb8-8" aria-hidden="true" tabindex="-1"></a>        sequences[r[<span class="st">"model"</span>], r[<span class="st">"game"</span>], r[<span class="st">"wording"</span>], r[<span class="st">"effort"</span>], r[<span class="st">"sequence"</span>]][r[<span class="st">"position"</span>]] <span class="op">=</span> r</span>
-<span id="cb8-9"><a href="#cb8-9" aria-hidden="true" tabindex="-1"></a>    totals <span class="op">=</span> defaultdict(<span class="kw">lambda</span>: defaultdict(<span class="bu">int</span>))</span>
-<span id="cb8-10"><a href="#cb8-10" aria-hidden="true" tabindex="-1"></a>    leads <span class="op">=</span> defaultdict(<span class="kw">lambda</span>: [<span class="dv">0</span>, <span class="dv">0</span>])</span>
-<span id="cb8-11"><a href="#cb8-11" aria-hidden="true" tabindex="-1"></a>    tests, grid <span class="op">=</span> defaultdict(<span class="bu">list</span>), []</span>
-<span id="cb8-12"><a href="#cb8-12" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> (model, game_id, wording, effort, sequence), rows <span class="kw">in</span> <span class="bu">sorted</span>(sequences.items()):</span>
-<span id="cb8-13"><a href="#cb8-13" aria-hidden="true" tabindex="-1"></a>        game <span class="op">=</span> GAMES[game_id]</span>
-<span id="cb8-14"><a href="#cb8-14" aria-hidden="true" tabindex="-1"></a>        <span class="cf">if</span> <span class="bu">len</span>(rows) <span class="op">!=</span> game.players:</span>
-<span id="cb8-15"><a href="#cb8-15" aria-hidden="true" tabindex="-1"></a>            <span class="cf">continue</span>                         <span class="co"># unfinished sequence</span></span>
-<span id="cb8-16"><a href="#cb8-16" aria-hidden="true" tabindex="-1"></a>        t, history <span class="op">=</span> totals[model, game_id, wording, effort], []</span>
-<span id="cb8-17"><a href="#cb8-17" aria-hidden="true" tabindex="-1"></a>        t[<span class="st">"sequences"</span>] <span class="op">+=</span> <span class="dv">1</span></span>
-<span id="cb8-18"><a href="#cb8-18" aria-hidden="true" tabindex="-1"></a>        last_test <span class="op">=</span> <span class="va">None</span>                     <span class="co"># (followed the crowd?, on the wrong urn?)</span></span>
-<span id="cb8-19"><a href="#cb8-19" aria-hidden="true" tabindex="-1"></a>        before <span class="op">=</span> t[<span class="st">"did_herd"</span>], t[<span class="st">"should_herd"</span>]</span>
-<span id="cb8-20"><a href="#cb8-20" aria-hidden="true" tabindex="-1"></a>        <span class="cf">for</span> position <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">1</span>, game.players <span class="op">+</span> <span class="dv">1</span>):</span>
-<span id="cb8-21"><a href="#cb8-21" aria-hidden="true" tabindex="-1"></a>            r <span class="op">=</span> rows[position]</span>
-<span id="cb8-22"><a href="#cb8-22" aria-hidden="true" tabindex="-1"></a>            choice, signal <span class="op">=</span> r[<span class="st">"choice"</span>], r[<span class="st">"signal"</span>]</span>
-<span id="cb8-23"><a href="#cb8-23" aria-hidden="true" tabindex="-1"></a>            target <span class="op">=</span> bayes_choice(game, history, signal)</span>
-<span id="cb8-24"><a href="#cb8-24" aria-hidden="true" tabindex="-1"></a>            t[<span class="st">"decisions"</span>] <span class="op">+=</span> <span class="dv">1</span></span>
-<span id="cb8-25"><a href="#cb8-25" aria-hidden="true" tabindex="-1"></a>            t[<span class="st">"bayes"</span>] <span class="op">+=</span> choice <span class="op">==</span> target</span>
-<span id="cb8-26"><a href="#cb8-26" aria-hidden="true" tabindex="-1"></a>            t[<span class="st">"own"</span>] <span class="op">+=</span> choice <span class="op">==</span> signal</span>
-<span id="cb8-27"><a href="#cb8-27" aria-hidden="true" tabindex="-1"></a>            <span class="co"># Three ways to depart from the benchmark. A tie is not a mistake: either urn is</span></span>
-<span id="cb8-28"><a href="#cb8-28" aria-hidden="true" tabindex="-1"></a>            <span class="co"># equally likely, and following your own draw is only a convention.</span></span>
-<span id="cb8-29"><a href="#cb8-29" aria-hidden="true" tabindex="-1"></a>            tie <span class="op">=</span> public_odds(game, history) <span class="op">*</span> game.ratio(signal) <span class="op">==</span> <span class="dv">1</span></span>
-<span id="cb8-30"><a href="#cb8-30" aria-hidden="true" tabindex="-1"></a>            t[<span class="st">"ties"</span>] <span class="op">+=</span> tie</span>
-<span id="cb8-31"><a href="#cb8-31" aria-hidden="true" tabindex="-1"></a>            <span class="cf">if</span> choice <span class="op">!=</span> target:</span>
-<span id="cb8-32"><a href="#cb8-32" aria-hidden="true" tabindex="-1"></a>                t[<span class="st">"tie_to_crowd"</span> <span class="cf">if</span> tie <span class="cf">else</span> <span class="st">"ignored_crowd"</span> <span class="cf">if</span> target <span class="op">!=</span> signal <span class="cf">else</span> <span class="st">"ignored_own"</span>] <span class="op">+=</span> <span class="dv">1</span></span>
-<span id="cb8-33"><a href="#cb8-33" aria-hidden="true" tabindex="-1"></a>            t[<span class="st">"correct"</span>] <span class="op">+=</span> choice <span class="op">==</span> r[<span class="st">"urn"</span>]</span>
-<span id="cb8-34"><a href="#cb8-34" aria-hidden="true" tabindex="-1"></a>            <span class="cf">if</span> target <span class="op">!=</span> signal:</span>
-<span id="cb8-35"><a href="#cb8-35" aria-hidden="true" tabindex="-1"></a>                t[<span class="st">"should_herd"</span>] <span class="op">+=</span> <span class="dv">1</span></span>
-<span id="cb8-36"><a href="#cb8-36" aria-hidden="true" tabindex="-1"></a>                t[<span class="st">"did_herd"</span>] <span class="op">+=</span> choice <span class="op">==</span> target</span>
-<span id="cb8-37"><a href="#cb8-37" aria-hidden="true" tabindex="-1"></a>                last_test <span class="op">=</span> (choice <span class="op">==</span> target, target <span class="op">!=</span> r[<span class="st">"urn"</span>])</span>
-<span id="cb8-38"><a href="#cb8-38" aria-hidden="true" tabindex="-1"></a>            <span class="co"># Simple counting: the urn with more votes, treating your own draw as one more vote.</span></span>
-<span id="cb8-39"><a href="#cb8-39" aria-hidden="true" tabindex="-1"></a>            votes <span class="op">=</span> <span class="dv">2</span> <span class="op">*</span> (history.count(<span class="st">"A"</span>) <span class="op">+</span> (signal <span class="op">==</span> <span class="st">"A"</span>)) <span class="op">-</span> position</span>
-<span id="cb8-40"><a href="#cb8-40" aria-hidden="true" tabindex="-1"></a>            <span class="cf">if</span> game_id <span class="op">==</span> <span class="st">"asymmetric"</span> <span class="kw">and</span> votes <span class="kw">and</span> target <span class="op">!=</span> (<span class="st">"A"</span> <span class="cf">if</span> votes <span class="op">&gt;</span> <span class="dv">0</span> <span class="cf">else</span> <span class="st">"B"</span>):</span>
-<span id="cb8-41"><a href="#cb8-41" aria-hidden="true" tabindex="-1"></a>                t[<span class="st">"count_differs"</span>] <span class="op">+=</span> <span class="dv">1</span></span>
-<span id="cb8-42"><a href="#cb8-42" aria-hidden="true" tabindex="-1"></a>                t[<span class="st">"bayes_over_count"</span>] <span class="op">+=</span> choice <span class="op">==</span> target</span>
-<span id="cb8-43"><a href="#cb8-43" aria-hidden="true" tabindex="-1"></a>            lead <span class="op">=</span> <span class="bu">abs</span>(history.count(<span class="st">"A"</span>) <span class="op">-</span> history.count(<span class="st">"B"</span>))</span>
-<span id="cb8-44"><a href="#cb8-44" aria-hidden="true" tabindex="-1"></a>            <span class="cf">if</span> lead <span class="kw">and</span> signal <span class="op">!=</span> <span class="bu">max</span>(<span class="st">"AB"</span>, key<span class="op">=</span>history.count):</span>
-<span id="cb8-45"><a href="#cb8-45" aria-hidden="true" tabindex="-1"></a>                cell <span class="op">=</span> leads[model, game_id, wording, effort, lead]</span>
-<span id="cb8-46"><a href="#cb8-46" aria-hidden="true" tabindex="-1"></a>                cell[<span class="dv">0</span>] <span class="op">+=</span> choice <span class="op">!=</span> signal</span>
-<span id="cb8-47"><a href="#cb8-47" aria-hidden="true" tabindex="-1"></a>                cell[<span class="dv">1</span>] <span class="op">+=</span> <span class="dv">1</span></span>
-<span id="cb8-48"><a href="#cb8-48" aria-hidden="true" tabindex="-1"></a>            history.append(choice)</span>
-<span id="cb8-49"><a href="#cb8-49" aria-hidden="true" tabindex="-1"></a>            <span class="cf">if</span> (model, effort) <span class="op">==</span> GRID <span class="kw">and</span> wording <span class="op">==</span> <span class="st">"urn"</span>:</span>
-<span id="cb8-50"><a href="#cb8-50" aria-hidden="true" tabindex="-1"></a>                grid.append({<span class="st">"game"</span>: game_id, <span class="st">"sequence"</span>: sequence, <span class="st">"position"</span>: position, <span class="st">"urn"</span>: r[<span class="st">"urn"</span>],</span>
-<span id="cb8-51"><a href="#cb8-51" aria-hidden="true" tabindex="-1"></a>                             <span class="st">"signal"</span>: signal, <span class="st">"choice"</span>: choice, <span class="st">"against_own"</span>: <span class="bu">int</span>(choice <span class="op">!=</span> signal)})</span>
-<span id="cb8-52"><a href="#cb8-52" aria-hidden="true" tabindex="-1"></a>        tests[model, game_id, wording, effort].append((t[<span class="st">"did_herd"</span>] <span class="op">-</span> before[<span class="dv">0</span>], t[<span class="st">"should_herd"</span>] <span class="op">-</span> before[<span class="dv">1</span>]))</span>
-<span id="cb8-53"><a href="#cb8-53" aria-hidden="true" tabindex="-1"></a>        <span class="co"># Anderson and Holt's counts. A cascade is possible if Bayes' rule ever tells a</span></span>
-<span id="cb8-54"><a href="#cb8-54" aria-hidden="true" tabindex="-1"></a>        <span class="co"># player to go against their own draw. They do not spell out when one has formed;</span></span>
-<span id="cb8-55"><a href="#cb8-55" aria-hidden="true" tabindex="-1"></a>        <span class="co"># we say it has if the last player in that position followed the crowd.</span></span>
-<span id="cb8-56"><a href="#cb8-56" aria-hidden="true" tabindex="-1"></a>        <span class="cf">if</span> last_test:</span>
-<span id="cb8-57"><a href="#cb8-57" aria-hidden="true" tabindex="-1"></a>            t[<span class="st">"possible"</span>] <span class="op">+=</span> <span class="dv">1</span></span>
-<span id="cb8-58"><a href="#cb8-58" aria-hidden="true" tabindex="-1"></a>            t[<span class="st">"formed"</span>] <span class="op">+=</span> last_test[<span class="dv">0</span>]</span>
-<span id="cb8-59"><a href="#cb8-59" aria-hidden="true" tabindex="-1"></a>            t[<span class="st">"reverse"</span>] <span class="op">+=</span> last_test[<span class="dv">0</span>] <span class="kw">and</span> last_test[<span class="dv">1</span>]</span>
-<span id="cb8-60"><a href="#cb8-60" aria-hidden="true" tabindex="-1"></a>        t[<span class="st">"last_correct"</span>] <span class="op">+=</span> history[<span class="op">-</span><span class="dv">1</span>] <span class="op">==</span> rows[<span class="dv">1</span>][<span class="st">"urn"</span>]</span>
-<span id="cb8-61"><a href="#cb8-61" aria-hidden="true" tabindex="-1"></a>    summary <span class="op">=</span> []</span>
-<span id="cb8-62"><a href="#cb8-62" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> (m, g, w, e), t <span class="kw">in</span> <span class="bu">sorted</span>(totals.items()):</span>
-<span id="cb8-63"><a href="#cb8-63" aria-hidden="true" tabindex="-1"></a>        summary.append({</span>
-<span id="cb8-64"><a href="#cb8-64" aria-hidden="true" tabindex="-1"></a>            <span class="st">"model"</span>: m, <span class="st">"game"</span>: g, <span class="st">"wording"</span>: w, <span class="st">"effort"</span>: e, <span class="st">"sequences"</span>: t[<span class="st">"sequences"</span>], <span class="st">"decisions"</span>: t[<span class="st">"decisions"</span>],</span>
-<span id="cb8-65"><a href="#cb8-65" aria-hidden="true" tabindex="-1"></a>            <span class="st">"bayes_pct"</span>: <span class="bu">round</span>(<span class="dv">100</span> <span class="op">*</span> t[<span class="st">"bayes"</span>] <span class="op">/</span> t[<span class="st">"decisions"</span>], <span class="dv">1</span>),</span>
-<span id="cb8-66"><a href="#cb8-66" aria-hidden="true" tabindex="-1"></a>            <span class="op">**</span>{k: t[k] <span class="cf">for</span> k <span class="kw">in</span> (<span class="st">"ties"</span>, <span class="st">"tie_to_crowd"</span>, <span class="st">"ignored_crowd"</span>, <span class="st">"ignored_own"</span>)},</span>
-<span id="cb8-67"><a href="#cb8-67" aria-hidden="true" tabindex="-1"></a>            <span class="st">"own_signal_pct"</span>: <span class="bu">round</span>(<span class="dv">100</span> <span class="op">*</span> t[<span class="st">"own"</span>] <span class="op">/</span> t[<span class="st">"decisions"</span>], <span class="dv">1</span>),</span>
-<span id="cb8-68"><a href="#cb8-68" aria-hidden="true" tabindex="-1"></a>            <span class="st">"correct_pct"</span>: <span class="bu">round</span>(<span class="dv">100</span> <span class="op">*</span> t[<span class="st">"correct"</span>] <span class="op">/</span> t[<span class="st">"decisions"</span>], <span class="dv">1</span>),</span>
-<span id="cb8-69"><a href="#cb8-69" aria-hidden="true" tabindex="-1"></a>            <span class="st">"last_player_correct_pct"</span>: <span class="bu">round</span>(<span class="dv">100</span> <span class="op">*</span> t[<span class="st">"last_correct"</span>] <span class="op">/</span> t[<span class="st">"sequences"</span>], <span class="dv">1</span>),</span>
-<span id="cb8-70"><a href="#cb8-70" aria-hidden="true" tabindex="-1"></a>            <span class="st">"cascades_possible"</span>: t[<span class="st">"possible"</span>], <span class="st">"cascades_formed"</span>: t[<span class="st">"formed"</span>], <span class="st">"reverse_cascades"</span>: t[<span class="st">"reverse"</span>],</span>
-<span id="cb8-71"><a href="#cb8-71" aria-hidden="true" tabindex="-1"></a>            <span class="st">"count_differs"</span>: t[<span class="st">"count_differs"</span>], <span class="st">"bayes_over_count"</span>: t[<span class="st">"bayes_over_count"</span>],</span>
-<span id="cb8-72"><a href="#cb8-72" aria-hidden="true" tabindex="-1"></a>            <span class="st">"should_herd"</span>: t[<span class="st">"should_herd"</span>], <span class="st">"did_herd"</span>: t[<span class="st">"did_herd"</span>],</span>
-<span id="cb8-73"><a href="#cb8-73" aria-hidden="true" tabindex="-1"></a>            <span class="st">"herd_pct"</span>: <span class="bu">round</span>(<span class="dv">100</span> <span class="op">*</span> t[<span class="st">"did_herd"</span>] <span class="op">/</span> t[<span class="st">"should_herd"</span>], <span class="dv">1</span>) <span class="cf">if</span> t[<span class="st">"should_herd"</span>] <span class="cf">else</span> <span class="st">""</span>,</span>
-<span id="cb8-74"><a href="#cb8-74" aria-hidden="true" tabindex="-1"></a>            <span class="op">**</span>interval(tests[m, g, w, e]),</span>
-<span id="cb8-75"><a href="#cb8-75" aria-hidden="true" tabindex="-1"></a>        })</span>
-<span id="cb8-76"><a href="#cb8-76" aria-hidden="true" tabindex="-1"></a>    by_lead <span class="op">=</span> [{<span class="st">"model"</span>: m, <span class="st">"game"</span>: g, <span class="st">"wording"</span>: w, <span class="st">"effort"</span>: e, <span class="st">"lead"</span>: n, <span class="st">"followed"</span>: a, <span class="st">"contrary_draws"</span>: b,</span>
-<span id="cb8-77"><a href="#cb8-77" aria-hidden="true" tabindex="-1"></a>                <span class="st">"followed_pct"</span>: <span class="bu">round</span>(<span class="dv">100</span> <span class="op">*</span> a <span class="op">/</span> b, <span class="dv">1</span>)} <span class="cf">for</span> (m, g, w, e, n), (a, b) <span class="kw">in</span> <span class="bu">sorted</span>(leads.items())]</span>
-<span id="cb8-78"><a href="#cb8-78" aria-hidden="true" tabindex="-1"></a>    crowd <span class="op">=</span> [{<span class="st">"model"</span>: m, <span class="st">"crowd"</span>: w, <span class="st">"effort"</span>: e, <span class="op">**</span>{k: t[k] <span class="cf">for</span> k <span class="kw">in</span> CROWD_COLUMNS}}</span>
-<span id="cb8-79"><a href="#cb8-79" aria-hidden="true" tabindex="-1"></a>             <span class="cf">for</span> (m, w, e), t <span class="kw">in</span> <span class="bu">sorted</span>(crowds.items())]</span>
-<span id="cb8-80"><a href="#cb8-80" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> summary, by_lead, crowd, grid</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> r <span class="kw">in</span> decisions:</span>
+<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a>        <span class="cf">if</span> (r[<span class="st">"model"</span>], r[<span class="st">"effort"</span>]) <span class="op">==</span> PILOT_ONLY:</span>
+<span id="cb8-5"><a href="#cb8-5" aria-hidden="true" tabindex="-1"></a>            <span class="cf">continue</span></span>
+<span id="cb8-6"><a href="#cb8-6" aria-hidden="true" tabindex="-1"></a>        <span class="cf">if</span> r[<span class="st">"wording"</span>] <span class="kw">in</span> CROWDS:</span>
+<span id="cb8-7"><a href="#cb8-7" aria-hidden="true" tabindex="-1"></a>            score_crowd(r, crowds)</span>
+<span id="cb8-8"><a href="#cb8-8" aria-hidden="true" tabindex="-1"></a>            <span class="cf">continue</span></span>
+<span id="cb8-9"><a href="#cb8-9" aria-hidden="true" tabindex="-1"></a>        sequences[r[<span class="st">"model"</span>], r[<span class="st">"game"</span>], r[<span class="st">"wording"</span>], r[<span class="st">"effort"</span>], r[<span class="st">"sequence"</span>]][r[<span class="st">"position"</span>]] <span class="op">=</span> r</span>
+<span id="cb8-10"><a href="#cb8-10" aria-hidden="true" tabindex="-1"></a>    totals <span class="op">=</span> defaultdict(<span class="kw">lambda</span>: defaultdict(<span class="bu">int</span>))</span>
+<span id="cb8-11"><a href="#cb8-11" aria-hidden="true" tabindex="-1"></a>    leads <span class="op">=</span> defaultdict(<span class="kw">lambda</span>: [<span class="dv">0</span>, <span class="dv">0</span>])</span>
+<span id="cb8-12"><a href="#cb8-12" aria-hidden="true" tabindex="-1"></a>    tests, grid <span class="op">=</span> defaultdict(<span class="bu">list</span>), []</span>
+<span id="cb8-13"><a href="#cb8-13" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> (model, game_id, wording, effort, sequence), rows <span class="kw">in</span> <span class="bu">sorted</span>(sequences.items()):</span>
+<span id="cb8-14"><a href="#cb8-14" aria-hidden="true" tabindex="-1"></a>        game <span class="op">=</span> GAMES[game_id]</span>
+<span id="cb8-15"><a href="#cb8-15" aria-hidden="true" tabindex="-1"></a>        <span class="cf">if</span> <span class="bu">len</span>(rows) <span class="op">!=</span> game.players:</span>
+<span id="cb8-16"><a href="#cb8-16" aria-hidden="true" tabindex="-1"></a>            <span class="cf">continue</span>                         <span class="co"># unfinished sequence</span></span>
+<span id="cb8-17"><a href="#cb8-17" aria-hidden="true" tabindex="-1"></a>        t, history <span class="op">=</span> totals[model, game_id, wording, effort], []</span>
+<span id="cb8-18"><a href="#cb8-18" aria-hidden="true" tabindex="-1"></a>        t[<span class="st">"sequences"</span>] <span class="op">+=</span> <span class="dv">1</span></span>
+<span id="cb8-19"><a href="#cb8-19" aria-hidden="true" tabindex="-1"></a>        last_test <span class="op">=</span> <span class="va">None</span>                     <span class="co"># (followed the crowd?, on the wrong urn?)</span></span>
+<span id="cb8-20"><a href="#cb8-20" aria-hidden="true" tabindex="-1"></a>        before <span class="op">=</span> t[<span class="st">"did_herd"</span>], t[<span class="st">"should_herd"</span>]</span>
+<span id="cb8-21"><a href="#cb8-21" aria-hidden="true" tabindex="-1"></a>        <span class="cf">for</span> position <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">1</span>, game.players <span class="op">+</span> <span class="dv">1</span>):</span>
+<span id="cb8-22"><a href="#cb8-22" aria-hidden="true" tabindex="-1"></a>            r <span class="op">=</span> rows[position]</span>
+<span id="cb8-23"><a href="#cb8-23" aria-hidden="true" tabindex="-1"></a>            choice, signal <span class="op">=</span> r[<span class="st">"choice"</span>], r[<span class="st">"signal"</span>]</span>
+<span id="cb8-24"><a href="#cb8-24" aria-hidden="true" tabindex="-1"></a>            target <span class="op">=</span> bayes_choice(game, history, signal)</span>
+<span id="cb8-25"><a href="#cb8-25" aria-hidden="true" tabindex="-1"></a>            t[<span class="st">"decisions"</span>] <span class="op">+=</span> <span class="dv">1</span></span>
+<span id="cb8-26"><a href="#cb8-26" aria-hidden="true" tabindex="-1"></a>            t[<span class="st">"bayes"</span>] <span class="op">+=</span> choice <span class="op">==</span> target</span>
+<span id="cb8-27"><a href="#cb8-27" aria-hidden="true" tabindex="-1"></a>            t[<span class="st">"own"</span>] <span class="op">+=</span> choice <span class="op">==</span> signal</span>
+<span id="cb8-28"><a href="#cb8-28" aria-hidden="true" tabindex="-1"></a>            <span class="co"># Three ways to depart from the benchmark. A tie is not a mistake: either urn is</span></span>
+<span id="cb8-29"><a href="#cb8-29" aria-hidden="true" tabindex="-1"></a>            <span class="co"># equally likely, and following your own draw is only a convention.</span></span>
+<span id="cb8-30"><a href="#cb8-30" aria-hidden="true" tabindex="-1"></a>            tie <span class="op">=</span> public_odds(game, history) <span class="op">*</span> game.ratio(signal) <span class="op">==</span> <span class="dv">1</span></span>
+<span id="cb8-31"><a href="#cb8-31" aria-hidden="true" tabindex="-1"></a>            t[<span class="st">"ties"</span>] <span class="op">+=</span> tie</span>
+<span id="cb8-32"><a href="#cb8-32" aria-hidden="true" tabindex="-1"></a>            <span class="cf">if</span> choice <span class="op">!=</span> target:</span>
+<span id="cb8-33"><a href="#cb8-33" aria-hidden="true" tabindex="-1"></a>                t[<span class="st">"tie_to_crowd"</span> <span class="cf">if</span> tie <span class="cf">else</span> <span class="st">"ignored_crowd"</span> <span class="cf">if</span> target <span class="op">!=</span> signal <span class="cf">else</span> <span class="st">"ignored_own"</span>] <span class="op">+=</span> <span class="dv">1</span></span>
+<span id="cb8-34"><a href="#cb8-34" aria-hidden="true" tabindex="-1"></a>            t[<span class="st">"correct"</span>] <span class="op">+=</span> choice <span class="op">==</span> r[<span class="st">"urn"</span>]</span>
+<span id="cb8-35"><a href="#cb8-35" aria-hidden="true" tabindex="-1"></a>            <span class="cf">if</span> target <span class="op">!=</span> signal:</span>
+<span id="cb8-36"><a href="#cb8-36" aria-hidden="true" tabindex="-1"></a>                t[<span class="st">"should_herd"</span>] <span class="op">+=</span> <span class="dv">1</span></span>
+<span id="cb8-37"><a href="#cb8-37" aria-hidden="true" tabindex="-1"></a>                t[<span class="st">"did_herd"</span>] <span class="op">+=</span> choice <span class="op">==</span> target</span>
+<span id="cb8-38"><a href="#cb8-38" aria-hidden="true" tabindex="-1"></a>                last_test <span class="op">=</span> (choice <span class="op">==</span> target, target <span class="op">!=</span> r[<span class="st">"urn"</span>])</span>
+<span id="cb8-39"><a href="#cb8-39" aria-hidden="true" tabindex="-1"></a>            <span class="co"># Simple counting: the urn with more votes, treating your own draw as one more vote.</span></span>
+<span id="cb8-40"><a href="#cb8-40" aria-hidden="true" tabindex="-1"></a>            votes <span class="op">=</span> <span class="dv">2</span> <span class="op">*</span> (history.count(<span class="st">"A"</span>) <span class="op">+</span> (signal <span class="op">==</span> <span class="st">"A"</span>)) <span class="op">-</span> position</span>
+<span id="cb8-41"><a href="#cb8-41" aria-hidden="true" tabindex="-1"></a>            <span class="cf">if</span> game_id <span class="op">==</span> <span class="st">"asymmetric"</span> <span class="kw">and</span> votes <span class="kw">and</span> target <span class="op">!=</span> (<span class="st">"A"</span> <span class="cf">if</span> votes <span class="op">&gt;</span> <span class="dv">0</span> <span class="cf">else</span> <span class="st">"B"</span>):</span>
+<span id="cb8-42"><a href="#cb8-42" aria-hidden="true" tabindex="-1"></a>                t[<span class="st">"count_differs"</span>] <span class="op">+=</span> <span class="dv">1</span></span>
+<span id="cb8-43"><a href="#cb8-43" aria-hidden="true" tabindex="-1"></a>                t[<span class="st">"bayes_over_count"</span>] <span class="op">+=</span> choice <span class="op">==</span> target</span>
+<span id="cb8-44"><a href="#cb8-44" aria-hidden="true" tabindex="-1"></a>            lead <span class="op">=</span> <span class="bu">abs</span>(history.count(<span class="st">"A"</span>) <span class="op">-</span> history.count(<span class="st">"B"</span>))</span>
+<span id="cb8-45"><a href="#cb8-45" aria-hidden="true" tabindex="-1"></a>            <span class="cf">if</span> lead <span class="kw">and</span> signal <span class="op">!=</span> <span class="bu">max</span>(<span class="st">"AB"</span>, key<span class="op">=</span>history.count):</span>
+<span id="cb8-46"><a href="#cb8-46" aria-hidden="true" tabindex="-1"></a>                cell <span class="op">=</span> leads[model, game_id, wording, effort, lead]</span>
+<span id="cb8-47"><a href="#cb8-47" aria-hidden="true" tabindex="-1"></a>                cell[<span class="dv">0</span>] <span class="op">+=</span> choice <span class="op">!=</span> signal</span>
+<span id="cb8-48"><a href="#cb8-48" aria-hidden="true" tabindex="-1"></a>                cell[<span class="dv">1</span>] <span class="op">+=</span> <span class="dv">1</span></span>
+<span id="cb8-49"><a href="#cb8-49" aria-hidden="true" tabindex="-1"></a>            history.append(choice)</span>
+<span id="cb8-50"><a href="#cb8-50" aria-hidden="true" tabindex="-1"></a>            <span class="cf">if</span> (model, effort) <span class="op">==</span> GRID <span class="kw">and</span> wording <span class="op">==</span> <span class="st">"urn"</span>:</span>
+<span id="cb8-51"><a href="#cb8-51" aria-hidden="true" tabindex="-1"></a>                grid.append({<span class="st">"game"</span>: game_id, <span class="st">"sequence"</span>: sequence, <span class="st">"position"</span>: position, <span class="st">"urn"</span>: r[<span class="st">"urn"</span>],</span>
+<span id="cb8-52"><a href="#cb8-52" aria-hidden="true" tabindex="-1"></a>                             <span class="st">"signal"</span>: signal, <span class="st">"choice"</span>: choice, <span class="st">"against_own"</span>: <span class="bu">int</span>(choice <span class="op">!=</span> signal)})</span>
+<span id="cb8-53"><a href="#cb8-53" aria-hidden="true" tabindex="-1"></a>        tests[model, game_id, wording, effort].append((t[<span class="st">"did_herd"</span>] <span class="op">-</span> before[<span class="dv">0</span>], t[<span class="st">"should_herd"</span>] <span class="op">-</span> before[<span class="dv">1</span>]))</span>
+<span id="cb8-54"><a href="#cb8-54" aria-hidden="true" tabindex="-1"></a>        <span class="co"># Anderson and Holt's counts. A cascade is possible if Bayes' rule ever tells a</span></span>
+<span id="cb8-55"><a href="#cb8-55" aria-hidden="true" tabindex="-1"></a>        <span class="co"># player to go against their own draw. They do not spell out when one has formed;</span></span>
+<span id="cb8-56"><a href="#cb8-56" aria-hidden="true" tabindex="-1"></a>        <span class="co"># we say it has if the last player in that position followed the crowd.</span></span>
+<span id="cb8-57"><a href="#cb8-57" aria-hidden="true" tabindex="-1"></a>        <span class="cf">if</span> last_test:</span>
+<span id="cb8-58"><a href="#cb8-58" aria-hidden="true" tabindex="-1"></a>            t[<span class="st">"possible"</span>] <span class="op">+=</span> <span class="dv">1</span></span>
+<span id="cb8-59"><a href="#cb8-59" aria-hidden="true" tabindex="-1"></a>            t[<span class="st">"formed"</span>] <span class="op">+=</span> last_test[<span class="dv">0</span>]</span>
+<span id="cb8-60"><a href="#cb8-60" aria-hidden="true" tabindex="-1"></a>            t[<span class="st">"reverse"</span>] <span class="op">+=</span> last_test[<span class="dv">0</span>] <span class="kw">and</span> last_test[<span class="dv">1</span>]</span>
+<span id="cb8-61"><a href="#cb8-61" aria-hidden="true" tabindex="-1"></a>        t[<span class="st">"last_correct"</span>] <span class="op">+=</span> history[<span class="op">-</span><span class="dv">1</span>] <span class="op">==</span> rows[<span class="dv">1</span>][<span class="st">"urn"</span>]</span>
+<span id="cb8-62"><a href="#cb8-62" aria-hidden="true" tabindex="-1"></a>    summary <span class="op">=</span> []</span>
+<span id="cb8-63"><a href="#cb8-63" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> (m, g, w, e), t <span class="kw">in</span> <span class="bu">sorted</span>(totals.items()):</span>
+<span id="cb8-64"><a href="#cb8-64" aria-hidden="true" tabindex="-1"></a>        summary.append({</span>
+<span id="cb8-65"><a href="#cb8-65" aria-hidden="true" tabindex="-1"></a>            <span class="st">"model"</span>: m, <span class="st">"game"</span>: g, <span class="st">"wording"</span>: w, <span class="st">"effort"</span>: e, <span class="st">"sequences"</span>: t[<span class="st">"sequences"</span>], <span class="st">"decisions"</span>: t[<span class="st">"decisions"</span>],</span>
+<span id="cb8-66"><a href="#cb8-66" aria-hidden="true" tabindex="-1"></a>            <span class="st">"bayes_pct"</span>: <span class="bu">round</span>(<span class="dv">100</span> <span class="op">*</span> t[<span class="st">"bayes"</span>] <span class="op">/</span> t[<span class="st">"decisions"</span>], <span class="dv">1</span>),</span>
+<span id="cb8-67"><a href="#cb8-67" aria-hidden="true" tabindex="-1"></a>            <span class="op">**</span>{k: t[k] <span class="cf">for</span> k <span class="kw">in</span> (<span class="st">"ties"</span>, <span class="st">"tie_to_crowd"</span>, <span class="st">"ignored_crowd"</span>, <span class="st">"ignored_own"</span>)},</span>
+<span id="cb8-68"><a href="#cb8-68" aria-hidden="true" tabindex="-1"></a>            <span class="st">"own_signal_pct"</span>: <span class="bu">round</span>(<span class="dv">100</span> <span class="op">*</span> t[<span class="st">"own"</span>] <span class="op">/</span> t[<span class="st">"decisions"</span>], <span class="dv">1</span>),</span>
+<span id="cb8-69"><a href="#cb8-69" aria-hidden="true" tabindex="-1"></a>            <span class="st">"correct_pct"</span>: <span class="bu">round</span>(<span class="dv">100</span> <span class="op">*</span> t[<span class="st">"correct"</span>] <span class="op">/</span> t[<span class="st">"decisions"</span>], <span class="dv">1</span>),</span>
+<span id="cb8-70"><a href="#cb8-70" aria-hidden="true" tabindex="-1"></a>            <span class="st">"last_player_correct_pct"</span>: <span class="bu">round</span>(<span class="dv">100</span> <span class="op">*</span> t[<span class="st">"last_correct"</span>] <span class="op">/</span> t[<span class="st">"sequences"</span>], <span class="dv">1</span>),</span>
+<span id="cb8-71"><a href="#cb8-71" aria-hidden="true" tabindex="-1"></a>            <span class="st">"cascades_possible"</span>: t[<span class="st">"possible"</span>], <span class="st">"cascades_formed"</span>: t[<span class="st">"formed"</span>], <span class="st">"reverse_cascades"</span>: t[<span class="st">"reverse"</span>],</span>
+<span id="cb8-72"><a href="#cb8-72" aria-hidden="true" tabindex="-1"></a>            <span class="st">"count_differs"</span>: t[<span class="st">"count_differs"</span>], <span class="st">"bayes_over_count"</span>: t[<span class="st">"bayes_over_count"</span>],</span>
+<span id="cb8-73"><a href="#cb8-73" aria-hidden="true" tabindex="-1"></a>            <span class="st">"should_herd"</span>: t[<span class="st">"should_herd"</span>], <span class="st">"did_herd"</span>: t[<span class="st">"did_herd"</span>],</span>
+<span id="cb8-74"><a href="#cb8-74" aria-hidden="true" tabindex="-1"></a>            <span class="st">"herd_pct"</span>: <span class="bu">round</span>(<span class="dv">100</span> <span class="op">*</span> t[<span class="st">"did_herd"</span>] <span class="op">/</span> t[<span class="st">"should_herd"</span>], <span class="dv">1</span>) <span class="cf">if</span> t[<span class="st">"should_herd"</span>] <span class="cf">else</span> <span class="st">""</span>,</span>
+<span id="cb8-75"><a href="#cb8-75" aria-hidden="true" tabindex="-1"></a>            <span class="op">**</span>interval(tests[m, g, w, e]),</span>
+<span id="cb8-76"><a href="#cb8-76" aria-hidden="true" tabindex="-1"></a>        })</span>
+<span id="cb8-77"><a href="#cb8-77" aria-hidden="true" tabindex="-1"></a>    by_lead <span class="op">=</span> [{<span class="st">"model"</span>: m, <span class="st">"game"</span>: g, <span class="st">"wording"</span>: w, <span class="st">"effort"</span>: e, <span class="st">"lead"</span>: n, <span class="st">"followed"</span>: a, <span class="st">"contrary_draws"</span>: b,</span>
+<span id="cb8-78"><a href="#cb8-78" aria-hidden="true" tabindex="-1"></a>                <span class="st">"followed_pct"</span>: <span class="bu">round</span>(<span class="dv">100</span> <span class="op">*</span> a <span class="op">/</span> b, <span class="dv">1</span>)} <span class="cf">for</span> (m, g, w, e, n), (a, b) <span class="kw">in</span> <span class="bu">sorted</span>(leads.items())]</span>
+<span id="cb8-79"><a href="#cb8-79" aria-hidden="true" tabindex="-1"></a>    crowd <span class="op">=</span> [{<span class="st">"model"</span>: m, <span class="st">"crowd"</span>: w, <span class="st">"effort"</span>: e, <span class="op">**</span>{k: t[k] <span class="cf">for</span> k <span class="kw">in</span> CROWD_COLUMNS}}</span>
+<span id="cb8-80"><a href="#cb8-80" aria-hidden="true" tabindex="-1"></a>             <span class="cf">for</span> (m, w, e), t <span class="kw">in</span> <span class="bu">sorted</span>(crowds.items())]</span>
+<span id="cb8-81"><a href="#cb8-81" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> summary, by_lead, crowd, grid</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </div>
 </div>
 <div class="callout callout-style-default callout-note callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-12-contents" aria-controls="callout-12" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-8-contents" aria-controls="callout-8" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -1129,58 +1115,62 @@ Figure&nbsp;1: One round of the symmetric game, in which the first two players h
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-12" class="callout-12-contents callout-collapse collapse">
+<div id="callout-8" class="callout-8-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb9" data-filename="scripts/analyze.py"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> write_facts(raw: Path, out: Path, summary: <span class="bu">list</span>[<span class="bu">dict</span>], crowd: <span class="bu">list</span>[<span class="bu">dict</span>]) <span class="op">-&gt;</span> <span class="va">None</span>:</span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb9" data-filename="scripts/analyze.py"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> write_facts(rows: <span class="bu">list</span>[<span class="bu">dict</span>], out: Path, summary: <span class="bu">list</span>[<span class="bu">dict</span>], crowd: <span class="bu">list</span>[<span class="bu">dict</span>]) <span class="op">-&gt;</span> <span class="va">None</span>:</span>
 <span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a>    <span class="co">"""Every number quoted in the article's text."""</span></span>
-<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a>    rows <span class="op">=</span> [json.loads(line) <span class="cf">for</span> line <span class="kw">in</span> raw.read_text().splitlines()]</span>
-<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a>    names <span class="op">=</span> {<span class="st">"claude-opus-5-6"</span>: <span class="st">"opus"</span>, <span class="st">"claude-haiku-5-5"</span>: <span class="st">"haiku"</span>}</span>
-<span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a>    facts <span class="op">=</span> {<span class="st">"decisions"</span>: <span class="ss">f"</span><span class="sc">{</span><span class="bu">len</span>(rows)<span class="sc">:,}</span><span class="ss">"</span>, <span class="st">"bootstrap"</span>: <span class="st">"2,000"</span>}</span>
-<span id="cb9-6"><a href="#cb9-6" aria-hidden="true" tabindex="-1"></a>    cost <span class="op">=</span> <span class="bu">sum</span>(r[<span class="st">"input_tokens"</span>] <span class="op">*</span> PRICES[r[<span class="st">"model"</span>]][<span class="dv">0</span>] <span class="op">+</span> r[<span class="st">"output_tokens"</span>] <span class="op">*</span> PRICES[r[<span class="st">"model"</span>]][<span class="dv">1</span>] <span class="cf">for</span> r <span class="kw">in</span> rows)</span>
-<span id="cb9-7"><a href="#cb9-7" aria-hidden="true" tabindex="-1"></a>    facts[<span class="st">"cost"</span>] <span class="op">=</span> <span class="ss">f"</span><span class="sc">{</span>cost<span class="sc">:.0f}</span><span class="ss">"</span></span>
-<span id="cb9-8"><a href="#cb9-8" aria-hidden="true" tabindex="-1"></a>    facts.update(theory())</span>
-<span id="cb9-9"><a href="#cb9-9" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> r <span class="kw">in</span> summary:</span>
-<span id="cb9-10"><a href="#cb9-10" aria-hidden="true" tabindex="-1"></a>        key <span class="op">=</span> <span class="ss">f"</span><span class="sc">{</span>names[r[<span class="st">'model'</span>]]<span class="sc">}</span><span class="ss">_</span><span class="sc">{</span>r[<span class="st">'game'</span>]<span class="sc">}</span><span class="ss">_</span><span class="sc">{</span>r[<span class="st">'wording'</span>]<span class="sc">}</span><span class="ss">_</span><span class="sc">{</span>r[<span class="st">'effort'</span>]<span class="sc">}</span><span class="ss">"</span></span>
-<span id="cb9-11"><a href="#cb9-11" aria-hidden="true" tabindex="-1"></a>        <span class="cf">for</span> column <span class="kw">in</span> (<span class="st">"bayes_pct"</span>, <span class="st">"correct_pct"</span>, <span class="st">"herd_pct"</span>, <span class="st">"herd_low"</span>, <span class="st">"herd_high"</span>):</span>
-<span id="cb9-12"><a href="#cb9-12" aria-hidden="true" tabindex="-1"></a>            facts[<span class="ss">f"</span><span class="sc">{</span>key<span class="sc">}</span><span class="ss">_</span><span class="sc">{</span>column<span class="sc">}</span><span class="ss">"</span>] <span class="op">=</span> <span class="ss">f"</span><span class="sc">{</span>r[column]<span class="sc">:.0f}</span><span class="ss">"</span></span>
-<span id="cb9-13"><a href="#cb9-13" aria-hidden="true" tabindex="-1"></a>        <span class="cf">for</span> column <span class="kw">in</span> (<span class="st">"should_herd"</span>, <span class="st">"did_herd"</span>, <span class="st">"cascades_possible"</span>, <span class="st">"cascades_formed"</span>, <span class="st">"reverse_cascades"</span>,</span>
-<span id="cb9-14"><a href="#cb9-14" aria-hidden="true" tabindex="-1"></a>                       <span class="st">"count_differs"</span>, <span class="st">"bayes_over_count"</span>):</span>
-<span id="cb9-15"><a href="#cb9-15" aria-hidden="true" tabindex="-1"></a>            facts[<span class="ss">f"</span><span class="sc">{</span>key<span class="sc">}</span><span class="ss">_</span><span class="sc">{</span>column<span class="sc">}</span><span class="ss">"</span>] <span class="op">=</span> <span class="bu">str</span>(r[column])</span>
-<span id="cb9-16"><a href="#cb9-16" aria-hidden="true" tabindex="-1"></a>        <span class="cf">if</span> r[<span class="st">"cascades_formed"</span>]:</span>
-<span id="cb9-17"><a href="#cb9-17" aria-hidden="true" tabindex="-1"></a>            facts[<span class="ss">f"</span><span class="sc">{</span>key<span class="sc">}</span><span class="ss">_reverse_pct"</span>] <span class="op">=</span> <span class="ss">f"</span><span class="sc">{</span><span class="dv">100</span> <span class="op">*</span> r[<span class="st">'reverse_cascades'</span>] <span class="op">/</span> r[<span class="st">'cascades_formed'</span>]<span class="sc">:.0f}</span><span class="ss">"</span></span>
-<span id="cb9-18"><a href="#cb9-18" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> model, name <span class="kw">in</span> names.items():</span>
-<span id="cb9-19"><a href="#cb9-19" aria-hidden="true" tabindex="-1"></a>        mine <span class="op">=</span> [r <span class="cf">for</span> r <span class="kw">in</span> summary <span class="cf">if</span> r[<span class="st">"model"</span>] <span class="op">==</span> model]</span>
-<span id="cb9-20"><a href="#cb9-20" aria-hidden="true" tabindex="-1"></a>        facts[<span class="ss">f"</span><span class="sc">{</span>name<span class="sc">}</span><span class="ss">_main_decisions"</span>] <span class="op">=</span> <span class="ss">f"</span><span class="sc">{</span><span class="bu">sum</span>(r[<span class="st">'decisions'</span>] <span class="cf">for</span> r <span class="kw">in</span> mine)<span class="sc">:,}</span><span class="ss">"</span></span>
-<span id="cb9-21"><a href="#cb9-21" aria-hidden="true" tabindex="-1"></a>        <span class="cf">for</span> column <span class="kw">in</span> (<span class="st">"ties"</span>, <span class="st">"tie_to_crowd"</span>, <span class="st">"ignored_crowd"</span>, <span class="st">"ignored_own"</span>):</span>
-<span id="cb9-22"><a href="#cb9-22" aria-hidden="true" tabindex="-1"></a>            facts[<span class="ss">f"</span><span class="sc">{</span>name<span class="sc">}</span><span class="ss">_</span><span class="sc">{</span>column<span class="sc">}</span><span class="ss">"</span>] <span class="op">=</span> <span class="ss">f"</span><span class="sc">{</span><span class="bu">sum</span>(r[column] <span class="cf">for</span> r <span class="kw">in</span> mine)<span class="sc">:,}</span><span class="ss">"</span></span>
-<span id="cb9-23"><a href="#cb9-23" aria-hidden="true" tabindex="-1"></a>        facts[<span class="ss">f"</span><span class="sc">{</span>name<span class="sc">}</span><span class="ss">_mistakes"</span>] <span class="op">=</span> <span class="ss">f"</span><span class="sc">{</span><span class="bu">sum</span>(r[<span class="st">'ignored_crowd'</span>] <span class="op">+</span> r[<span class="st">'ignored_own'</span>] <span class="cf">for</span> r <span class="kw">in</span> mine)<span class="sc">:,}</span><span class="ss">"</span></span>
-<span id="cb9-24"><a href="#cb9-24" aria-hidden="true" tabindex="-1"></a>        facts[<span class="ss">f"</span><span class="sc">{</span>name<span class="sc">}</span><span class="ss">_count_differs"</span>] <span class="op">=</span> <span class="bu">str</span>(<span class="bu">sum</span>(r[<span class="st">"count_differs"</span>] <span class="cf">for</span> r <span class="kw">in</span> mine))</span>
-<span id="cb9-25"><a href="#cb9-25" aria-hidden="true" tabindex="-1"></a>        facts[<span class="ss">f"</span><span class="sc">{</span>name<span class="sc">}</span><span class="ss">_bayes_over_count"</span>] <span class="op">=</span> <span class="bu">str</span>(<span class="bu">sum</span>(r[<span class="st">"bayes_over_count"</span>] <span class="cf">for</span> r <span class="kw">in</span> mine))</span>
-<span id="cb9-26"><a href="#cb9-26" aria-hidden="true" tabindex="-1"></a>        <span class="cf">for</span> effort <span class="kw">in</span> (<span class="st">"low"</span>, <span class="st">"medium"</span>, <span class="st">"high"</span>):</span>
-<span id="cb9-27"><a href="#cb9-27" aria-hidden="true" tabindex="-1"></a>            tokens <span class="op">=</span> [r[<span class="st">"output_tokens"</span>] <span class="cf">for</span> r <span class="kw">in</span> rows <span class="cf">if</span> r[<span class="st">"model"</span>] <span class="op">==</span> model <span class="kw">and</span> r[<span class="st">"effort"</span>] <span class="op">==</span> effort]</span>
-<span id="cb9-28"><a href="#cb9-28" aria-hidden="true" tabindex="-1"></a>            facts[<span class="ss">f"</span><span class="sc">{</span>name<span class="sc">}</span><span class="ss">_tokens_</span><span class="sc">{</span>effort<span class="sc">}</span><span class="ss">"</span>] <span class="op">=</span> <span class="ss">f"</span><span class="sc">{</span><span class="bu">sum</span>(tokens) <span class="op">/</span> <span class="bu">len</span>(tokens)<span class="sc">:,.0f}</span><span class="ss">"</span></span>
-<span id="cb9-29"><a href="#cb9-29" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> r <span class="kw">in</span> crowd:</span>
-<span id="cb9-30"><a href="#cb9-30" aria-hidden="true" tabindex="-1"></a>        <span class="cf">for</span> column <span class="kw">in</span> CROWD_COLUMNS:</span>
-<span id="cb9-31"><a href="#cb9-31" aria-hidden="true" tabindex="-1"></a>            facts[<span class="ss">f"</span><span class="sc">{</span>names[r[<span class="st">'model'</span>]]<span class="sc">}</span><span class="ss">_</span><span class="sc">{</span>r[<span class="st">'crowd'</span>]<span class="sc">}</span><span class="ss">_</span><span class="sc">{</span>r[<span class="st">'effort'</span>]<span class="sc">}</span><span class="ss">_</span><span class="sc">{</span>column<span class="sc">}</span><span class="ss">"</span>] <span class="op">=</span> <span class="bu">str</span>(r[column])</span>
-<span id="cb9-32"><a href="#cb9-32" aria-hidden="true" tabindex="-1"></a>    lines <span class="op">=</span> [<span class="st">"# Generated by scripts/analyze.py. Do not edit by hand."</span>, <span class="st">"facts:"</span>]</span>
-<span id="cb9-33"><a href="#cb9-33" aria-hidden="true" tabindex="-1"></a>    lines <span class="op">+=</span> [<span class="ss">f'  </span><span class="sc">{</span>key<span class="sc">}</span><span class="ss">: "</span><span class="sc">{</span>value<span class="sc">}</span><span class="ss">"'</span> <span class="cf">for</span> key, value <span class="kw">in</span> facts.items()]</span>
-<span id="cb9-34"><a href="#cb9-34" aria-hidden="true" tabindex="-1"></a>    (out <span class="op">/</span> <span class="st">"facts.yml"</span>).write_text(<span class="st">"</span><span class="ch">\n</span><span class="st">"</span>.join(lines) <span class="op">+</span> <span class="st">"</span><span class="ch">\n</span><span class="st">"</span>, encoding<span class="op">=</span><span class="st">"utf-8"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a>    names <span class="op">=</span> NAMES</span>
+<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a>    facts <span class="op">=</span> {<span class="st">"decisions"</span>: <span class="ss">f"</span><span class="sc">{</span><span class="bu">len</span>(rows)<span class="sc">:,}</span><span class="ss">"</span>, <span class="st">"bootstrap"</span>: <span class="st">"2,000"</span>}</span>
+<span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> company <span class="kw">in</span> (<span class="st">"claude"</span>, <span class="st">"gemini"</span>):</span>
+<span id="cb9-6"><a href="#cb9-6" aria-hidden="true" tabindex="-1"></a>        mine <span class="op">=</span> [r <span class="cf">for</span> r <span class="kw">in</span> rows <span class="cf">if</span> r[<span class="st">"model"</span>].startswith(company)]</span>
+<span id="cb9-7"><a href="#cb9-7" aria-hidden="true" tabindex="-1"></a>        cost <span class="op">=</span> <span class="bu">sum</span>(r[<span class="st">"input_tokens"</span>] <span class="op">*</span> PRICES[r[<span class="st">"model"</span>]][<span class="dv">0</span>] <span class="op">+</span> r[<span class="st">"output_tokens"</span>] <span class="op">*</span> PRICES[r[<span class="st">"model"</span>]][<span class="dv">1</span>] <span class="cf">for</span> r <span class="kw">in</span> mine)</span>
+<span id="cb9-8"><a href="#cb9-8" aria-hidden="true" tabindex="-1"></a>        facts <span class="op">|=</span> {<span class="ss">f"</span><span class="sc">{</span>company<span class="sc">}</span><span class="ss">_decisions"</span>: <span class="ss">f"</span><span class="sc">{</span><span class="bu">len</span>(mine)<span class="sc">:,}</span><span class="ss">"</span>, <span class="ss">f"</span><span class="sc">{</span>company<span class="sc">}</span><span class="ss">_cost"</span>: <span class="ss">f"</span><span class="sc">{</span>cost<span class="sc">:.0f}</span><span class="ss">"</span>}</span>
+<span id="cb9-9"><a href="#cb9-9" aria-hidden="true" tabindex="-1"></a>    facts[<span class="st">"pilot_only_decisions"</span>] <span class="op">=</span> <span class="bu">str</span>(<span class="bu">sum</span>((r[<span class="st">"model"</span>], r[<span class="st">"effort"</span>]) <span class="op">==</span> PILOT_ONLY <span class="cf">for</span> r <span class="kw">in</span> rows))</span>
+<span id="cb9-10"><a href="#cb9-10" aria-hidden="true" tabindex="-1"></a>    facts.update(theory())</span>
+<span id="cb9-11"><a href="#cb9-11" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> r <span class="kw">in</span> summary:</span>
+<span id="cb9-12"><a href="#cb9-12" aria-hidden="true" tabindex="-1"></a>        key <span class="op">=</span> <span class="ss">f"</span><span class="sc">{</span>names[r[<span class="st">'model'</span>]]<span class="sc">}</span><span class="ss">_</span><span class="sc">{</span>r[<span class="st">'game'</span>]<span class="sc">}</span><span class="ss">_</span><span class="sc">{</span>r[<span class="st">'wording'</span>]<span class="sc">}</span><span class="ss">_</span><span class="sc">{</span>r[<span class="st">'effort'</span>]<span class="sc">}</span><span class="ss">"</span></span>
+<span id="cb9-13"><a href="#cb9-13" aria-hidden="true" tabindex="-1"></a>        <span class="cf">for</span> column <span class="kw">in</span> (<span class="st">"bayes_pct"</span>, <span class="st">"correct_pct"</span>, <span class="st">"herd_pct"</span>, <span class="st">"herd_low"</span>, <span class="st">"herd_high"</span>):</span>
+<span id="cb9-14"><a href="#cb9-14" aria-hidden="true" tabindex="-1"></a>            facts[<span class="ss">f"</span><span class="sc">{</span>key<span class="sc">}</span><span class="ss">_</span><span class="sc">{</span>column<span class="sc">}</span><span class="ss">"</span>] <span class="op">=</span> <span class="ss">f"</span><span class="sc">{</span>r[column]<span class="sc">:.0f}</span><span class="ss">"</span></span>
+<span id="cb9-15"><a href="#cb9-15" aria-hidden="true" tabindex="-1"></a>        <span class="cf">for</span> column <span class="kw">in</span> (<span class="st">"should_herd"</span>, <span class="st">"did_herd"</span>, <span class="st">"cascades_possible"</span>, <span class="st">"cascades_formed"</span>, <span class="st">"reverse_cascades"</span>,</span>
+<span id="cb9-16"><a href="#cb9-16" aria-hidden="true" tabindex="-1"></a>                       <span class="st">"count_differs"</span>, <span class="st">"bayes_over_count"</span>):</span>
+<span id="cb9-17"><a href="#cb9-17" aria-hidden="true" tabindex="-1"></a>            facts[<span class="ss">f"</span><span class="sc">{</span>key<span class="sc">}</span><span class="ss">_</span><span class="sc">{</span>column<span class="sc">}</span><span class="ss">"</span>] <span class="op">=</span> <span class="bu">str</span>(r[column])</span>
+<span id="cb9-18"><a href="#cb9-18" aria-hidden="true" tabindex="-1"></a>        <span class="cf">if</span> r[<span class="st">"cascades_formed"</span>]:</span>
+<span id="cb9-19"><a href="#cb9-19" aria-hidden="true" tabindex="-1"></a>            facts[<span class="ss">f"</span><span class="sc">{</span>key<span class="sc">}</span><span class="ss">_reverse_pct"</span>] <span class="op">=</span> <span class="ss">f"</span><span class="sc">{</span><span class="dv">100</span> <span class="op">*</span> r[<span class="st">'reverse_cascades'</span>] <span class="op">/</span> r[<span class="st">'cascades_formed'</span>]<span class="sc">:.0f}</span><span class="ss">"</span></span>
+<span id="cb9-20"><a href="#cb9-20" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> model, name <span class="kw">in</span> names.items():</span>
+<span id="cb9-21"><a href="#cb9-21" aria-hidden="true" tabindex="-1"></a>        mine <span class="op">=</span> [r <span class="cf">for</span> r <span class="kw">in</span> summary <span class="cf">if</span> r[<span class="st">"model"</span>] <span class="op">==</span> model <span class="kw">and</span> r[<span class="st">"effort"</span>] <span class="kw">in</span> ARTICLE_EFFORTS]</span>
+<span id="cb9-22"><a href="#cb9-22" aria-hidden="true" tabindex="-1"></a>        facts[<span class="ss">f"</span><span class="sc">{</span>name<span class="sc">}</span><span class="ss">_main_decisions"</span>] <span class="op">=</span> <span class="ss">f"</span><span class="sc">{</span><span class="bu">sum</span>(r[<span class="st">'decisions'</span>] <span class="cf">for</span> r <span class="kw">in</span> mine)<span class="sc">:,}</span><span class="ss">"</span></span>
+<span id="cb9-23"><a href="#cb9-23" aria-hidden="true" tabindex="-1"></a>        <span class="cf">for</span> column <span class="kw">in</span> (<span class="st">"ties"</span>, <span class="st">"tie_to_crowd"</span>, <span class="st">"ignored_crowd"</span>, <span class="st">"ignored_own"</span>):</span>
+<span id="cb9-24"><a href="#cb9-24" aria-hidden="true" tabindex="-1"></a>            facts[<span class="ss">f"</span><span class="sc">{</span>name<span class="sc">}</span><span class="ss">_</span><span class="sc">{</span>column<span class="sc">}</span><span class="ss">"</span>] <span class="op">=</span> <span class="ss">f"</span><span class="sc">{</span><span class="bu">sum</span>(r[column] <span class="cf">for</span> r <span class="kw">in</span> mine)<span class="sc">:,}</span><span class="ss">"</span></span>
+<span id="cb9-25"><a href="#cb9-25" aria-hidden="true" tabindex="-1"></a>        facts[<span class="ss">f"</span><span class="sc">{</span>name<span class="sc">}</span><span class="ss">_mistakes"</span>] <span class="op">=</span> <span class="ss">f"</span><span class="sc">{</span><span class="bu">sum</span>(r[<span class="st">'ignored_crowd'</span>] <span class="op">+</span> r[<span class="st">'ignored_own'</span>] <span class="cf">for</span> r <span class="kw">in</span> mine)<span class="sc">:,}</span><span class="ss">"</span></span>
+<span id="cb9-26"><a href="#cb9-26" aria-hidden="true" tabindex="-1"></a>        facts[<span class="ss">f"</span><span class="sc">{</span>name<span class="sc">}</span><span class="ss">_count_differs"</span>] <span class="op">=</span> <span class="bu">str</span>(<span class="bu">sum</span>(r[<span class="st">"count_differs"</span>] <span class="cf">for</span> r <span class="kw">in</span> mine))</span>
+<span id="cb9-27"><a href="#cb9-27" aria-hidden="true" tabindex="-1"></a>        facts[<span class="ss">f"</span><span class="sc">{</span>name<span class="sc">}</span><span class="ss">_bayes_over_count"</span>] <span class="op">=</span> <span class="bu">str</span>(<span class="bu">sum</span>(r[<span class="st">"bayes_over_count"</span>] <span class="cf">for</span> r <span class="kw">in</span> mine))</span>
+<span id="cb9-28"><a href="#cb9-28" aria-hidden="true" tabindex="-1"></a>        <span class="cf">for</span> effort <span class="kw">in</span> (<span class="st">"low"</span>, <span class="st">"medium"</span>, <span class="st">"high"</span>):</span>
+<span id="cb9-29"><a href="#cb9-29" aria-hidden="true" tabindex="-1"></a>            tokens <span class="op">=</span> [r[<span class="st">"output_tokens"</span>] <span class="cf">for</span> r <span class="kw">in</span> rows <span class="cf">if</span> r[<span class="st">"model"</span>] <span class="op">==</span> model <span class="kw">and</span> r[<span class="st">"effort"</span>] <span class="op">==</span> effort]</span>
+<span id="cb9-30"><a href="#cb9-30" aria-hidden="true" tabindex="-1"></a>            <span class="cf">if</span> <span class="kw">not</span> tokens:</span>
+<span id="cb9-31"><a href="#cb9-31" aria-hidden="true" tabindex="-1"></a>                <span class="cf">continue</span></span>
+<span id="cb9-32"><a href="#cb9-32" aria-hidden="true" tabindex="-1"></a>            facts[<span class="ss">f"</span><span class="sc">{</span>name<span class="sc">}</span><span class="ss">_tokens_</span><span class="sc">{</span>effort<span class="sc">}</span><span class="ss">"</span>] <span class="op">=</span> <span class="ss">f"</span><span class="sc">{</span><span class="bu">sum</span>(tokens) <span class="op">/</span> <span class="bu">len</span>(tokens)<span class="sc">:,.0f}</span><span class="ss">"</span></span>
+<span id="cb9-33"><a href="#cb9-33" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> r <span class="kw">in</span> crowd:</span>
+<span id="cb9-34"><a href="#cb9-34" aria-hidden="true" tabindex="-1"></a>        <span class="cf">for</span> column <span class="kw">in</span> CROWD_COLUMNS:</span>
+<span id="cb9-35"><a href="#cb9-35" aria-hidden="true" tabindex="-1"></a>            facts[<span class="ss">f"</span><span class="sc">{</span>names[r[<span class="st">'model'</span>]]<span class="sc">}</span><span class="ss">_</span><span class="sc">{</span>r[<span class="st">'crowd'</span>]<span class="sc">}</span><span class="ss">_</span><span class="sc">{</span>r[<span class="st">'effort'</span>]<span class="sc">}</span><span class="ss">_</span><span class="sc">{</span>column<span class="sc">}</span><span class="ss">"</span>] <span class="op">=</span> <span class="bu">str</span>(r[column])</span>
+<span id="cb9-36"><a href="#cb9-36" aria-hidden="true" tabindex="-1"></a>    lines <span class="op">=</span> [<span class="st">"# Generated by scripts/analyze.py. Do not edit by hand."</span>, <span class="st">"facts:"</span>]</span>
+<span id="cb9-37"><a href="#cb9-37" aria-hidden="true" tabindex="-1"></a>    lines <span class="op">+=</span> [<span class="ss">f'  </span><span class="sc">{</span>key<span class="sc">}</span><span class="ss">: "</span><span class="sc">{</span>value<span class="sc">}</span><span class="ss">"'</span> <span class="cf">for</span> key, value <span class="kw">in</span> facts.items()]</span>
+<span id="cb9-38"><a href="#cb9-38" aria-hidden="true" tabindex="-1"></a>    (out <span class="op">/</span> <span class="st">"facts.yml"</span>).write_text(<span class="st">"</span><span class="ch">\n</span><span class="st">"</span>.join(lines) <span class="op">+</span> <span class="st">"</span><span class="ch">\n</span><span class="st">"</span>, encoding<span class="op">=</span><span class="st">"utf-8"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </div>
 </div>
 <div class="cell">
 <details class="code-fold hidden">
 <summary>Show code</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code hidden" id="cb10" data-startfrom="296" data-source-offset="-0"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript" style="counter-reset: source-line 295;"><span id="cb10-296"><a href="#cb10-296" aria-hidden="true" tabindex="-1"></a>summary <span class="op">=</span> <span class="fu">FileAttachment</span>(<span class="st">"data/processed/summary.csv"</span>)<span class="op">.</span><span class="fu">csv</span>({<span class="dt">typed</span><span class="op">:</span> <span class="kw">true</span>})</span>
-<span id="cb10-297"><a href="#cb10-297" aria-hidden="true" tabindex="-1"></a>humans <span class="op">=</span> <span class="fu">FileAttachment</span>(<span class="st">"data/human-benchmarks.csv"</span>)<span class="op">.</span><span class="fu">csv</span>({<span class="dt">typed</span><span class="op">:</span> <span class="kw">true</span>})</span>
-<span id="cb10-298"><a href="#cb10-298" aria-hidden="true" tabindex="-1"></a>sequences <span class="op">=</span> <span class="fu">FileAttachment</span>(<span class="st">"data/processed/sequences.csv"</span>)<span class="op">.</span><span class="fu">csv</span>({<span class="dt">typed</span><span class="op">:</span> <span class="kw">true</span>})</span>
-<span id="cb10-299"><a href="#cb10-299" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb10-300"><a href="#cb10-300" aria-hidden="true" tabindex="-1"></a><span class="co">// Shared colours, names and helpers.</span></span>
-<span id="cb10-301"><a href="#cb10-301" aria-hidden="true" tabindex="-1"></a>ink <span class="op">=</span> <span class="st">"var(--ink, #18223C)"</span></span>
-<span id="cb10-302"><a href="#cb10-302" aria-hidden="true" tabindex="-1"></a>accent <span class="op">=</span> <span class="st">"#eb6834"</span></span>
-<span id="cb10-303"><a href="#cb10-303" aria-hidden="true" tabindex="-1"></a>blue <span class="op">=</span> <span class="st">"#2a78d6"</span></span>
-<span id="cb10-304"><a href="#cb10-304" aria-hidden="true" tabindex="-1"></a>grey <span class="op">=</span> <span class="st">"#71858B"</span></span>
-<span id="cb10-305"><a href="#cb10-305" aria-hidden="true" tabindex="-1"></a>gameName <span class="op">=</span> <span class="kw">new</span> <span class="bu">Map</span>([[<span class="st">"symmetric"</span><span class="op">,</span> <span class="st">"Symmetric"</span>]<span class="op">,</span> [<span class="st">"asymmetric"</span><span class="op">,</span> <span class="st">"Asymmetric"</span>]<span class="op">,</span> [<span class="st">"long_strong"</span><span class="op">,</span> <span class="st">"Long, stronger signal"</span>]<span class="op">,</span> [<span class="st">"long_weak"</span><span class="op">,</span> <span class="st">"Long, weaker signal"</span>]])</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code hidden" id="cb10" data-startfrom="265" data-source-offset="-0"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript" style="counter-reset: source-line 264;"><span id="cb10-265"><a href="#cb10-265" aria-hidden="true" tabindex="-1"></a>summary <span class="op">=</span> <span class="fu">FileAttachment</span>(<span class="st">"data/processed/summary.csv"</span>)<span class="op">.</span><span class="fu">csv</span>({<span class="dt">typed</span><span class="op">:</span> <span class="kw">true</span>})</span>
+<span id="cb10-266"><a href="#cb10-266" aria-hidden="true" tabindex="-1"></a>humans <span class="op">=</span> <span class="fu">FileAttachment</span>(<span class="st">"data/human-benchmarks.csv"</span>)<span class="op">.</span><span class="fu">csv</span>({<span class="dt">typed</span><span class="op">:</span> <span class="kw">true</span>})</span>
+<span id="cb10-267"><a href="#cb10-267" aria-hidden="true" tabindex="-1"></a>sequences <span class="op">=</span> <span class="fu">FileAttachment</span>(<span class="st">"data/processed/sequences.csv"</span>)<span class="op">.</span><span class="fu">csv</span>({<span class="dt">typed</span><span class="op">:</span> <span class="kw">true</span>})</span>
+<span id="cb10-268"><a href="#cb10-268" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-269"><a href="#cb10-269" aria-hidden="true" tabindex="-1"></a><span class="co">// Shared colours, names and helpers.</span></span>
+<span id="cb10-270"><a href="#cb10-270" aria-hidden="true" tabindex="-1"></a>ink <span class="op">=</span> <span class="st">"var(--ink, #18223C)"</span></span>
+<span id="cb10-271"><a href="#cb10-271" aria-hidden="true" tabindex="-1"></a>accent <span class="op">=</span> <span class="st">"#eb6834"</span></span>
+<span id="cb10-272"><a href="#cb10-272" aria-hidden="true" tabindex="-1"></a>blue <span class="op">=</span> <span class="st">"#2a78d6"</span></span>
+<span id="cb10-273"><a href="#cb10-273" aria-hidden="true" tabindex="-1"></a>grey <span class="op">=</span> <span class="st">"#71858B"</span></span>
+<span id="cb10-274"><a href="#cb10-274" aria-hidden="true" tabindex="-1"></a>gameName <span class="op">=</span> <span class="kw">new</span> <span class="bu">Map</span>([[<span class="st">"symmetric"</span><span class="op">,</span> <span class="st">"Symmetric"</span>]<span class="op">,</span> [<span class="st">"asymmetric"</span><span class="op">,</span> <span class="st">"Asymmetric"</span>]<span class="op">,</span> [<span class="st">"long_strong"</span><span class="op">,</span> <span class="st">"Long, stronger signal"</span>]<span class="op">,</span> [<span class="st">"long_weak"</span><span class="op">,</span> <span class="st">"Long, weaker signal"</span>]])</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output cell-output-display">
 <div>
@@ -1241,15 +1231,14 @@ Figure&nbsp;1: One round of the symmetric game, in which the first two players h
 </div>
 </details>
 </section>
-</section>
 <section id="following" class="level1">
 <h1>Following the crowd</h1>
-<p>Sometimes a player’s own ball points to one urn, but the earlier guesses make the other urn more likely; the Bayes-optimal choice is then to follow the crowd. This figure shows how often players made the Bayes-optimal choice and followed the crowd against their own private signal. Each dot for an agent is one effort level. Each dot for people is one published study.</p>
+<p>Sometimes a player’s own ball points to one urn, but the earlier guesses make the other urn more likely; the Bayes-optimal choice is then to follow the crowd. This figure shows how often players made the Bayes-optimal choice and followed the crowd against their own private signal. Each dot for an agent is one effort level (medium or high). Each dot for people is one published study.</p>
 <div class="cell">
 <details class="code-fold hidden">
 <summary>Show code</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code hidden" id="cb11" data-startfrom="315" data-source-offset="0"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript" style="counter-reset: source-line 314;"><span id="cb11-315"><a href="#cb11-315" aria-hidden="true" tabindex="-1"></a><span class="co">// Drawn by followChart(), defined in the "Code: creating the chart" box inside the toggle below.</span></span>
-<span id="cb11-316"><a href="#cb11-316" aria-hidden="true" tabindex="-1"></a><span class="fu">followChart</span>(width)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code hidden" id="cb11" data-startfrom="284" data-source-offset="0"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript" style="counter-reset: source-line 283;"><span id="cb11-284"><a href="#cb11-284" aria-hidden="true" tabindex="-1"></a><span class="co">// Drawn by followChart(), defined in the "Code: creating the chart" box inside the toggle below.</span></span>
+<span id="cb11-285"><a href="#cb11-285" aria-hidden="true" tabindex="-1"></a><span class="fu">followChart</span>(width)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output cell-output-display">
 <div id="ojs-cell-2" data-nodetype="expression">
@@ -1262,7 +1251,7 @@ Figure&nbsp;1: One round of the symmetric game, in which the first two players h
 [click to see details and code for the chart]
 </summary>
 <div class="code-only callout callout-style-default callout-note callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-13-contents" aria-controls="callout-13" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-9-contents" aria-controls="callout-9" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -1271,43 +1260,45 @@ Figure&nbsp;1: One round of the symmetric game, in which the first two players h
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-13" class="callout-13-contents callout-collapse collapse">
+<div id="callout-9" class="callout-9-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12" data-startfrom="329" data-source-offset="-1"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript" style="counter-reset: source-line 328;"><span id="cb12-329"><a href="#cb12-329" aria-hidden="true" tabindex="-1"></a>playerColor <span class="op">=</span> <span class="kw">new</span> <span class="bu">Map</span>([[<span class="st">"People"</span><span class="op">,</span> grey]<span class="op">,</span> [<span class="st">"Haiku 5.5"</span><span class="op">,</span> blue]<span class="op">,</span> [<span class="st">"Opus 5.6"</span><span class="op">,</span> accent]])</span>
-<span id="cb12-330"><a href="#cb12-330" aria-hidden="true" tabindex="-1"></a>followData <span class="op">=</span> [</span>
-<span id="cb12-331"><a href="#cb12-331" aria-hidden="true" tabindex="-1"></a>  <span class="op">...</span>humans</span>
-<span id="cb12-332"><a href="#cb12-332" aria-hidden="true" tabindex="-1"></a>    <span class="op">.</span><span class="fu">filter</span>(d <span class="kw">=&gt;</span> d<span class="op">.</span><span class="at">measure</span><span class="op">.</span><span class="fu">startsWith</span>(<span class="st">"followed the crowd"</span>) <span class="op">||</span> d<span class="op">.</span><span class="at">measure</span><span class="op">.</span><span class="fu">startsWith</span>(<span class="st">"stayed in a cascade"</span>))</span>
-<span id="cb12-333"><a href="#cb12-333" aria-hidden="true" tabindex="-1"></a>    <span class="op">.</span><span class="fu">map</span>(d <span class="kw">=&gt;</span> ({<span class="dt">game</span><span class="op">:</span> d<span class="op">.</span><span class="at">game</span><span class="op">,</span> <span class="dt">player</span><span class="op">:</span> <span class="st">"People"</span><span class="op">,</span> <span class="dt">pct</span><span class="op">:</span> d<span class="op">.</span><span class="at">pct</span><span class="op">,</span> <span class="dt">note</span><span class="op">:</span> d<span class="op">.</span><span class="at">study</span>}))<span class="op">,</span></span>
-<span id="cb12-334"><a href="#cb12-334" aria-hidden="true" tabindex="-1"></a>  <span class="op">...</span>summary<span class="op">.</span><span class="fu">filter</span>(d <span class="kw">=&gt;</span> d<span class="op">.</span><span class="at">wording</span> <span class="op">===</span> <span class="st">"urn"</span>)<span class="op">.</span><span class="fu">map</span>(d <span class="kw">=&gt;</span> ({</span>
-<span id="cb12-335"><a href="#cb12-335" aria-hidden="true" tabindex="-1"></a>    <span class="dt">game</span><span class="op">:</span> d<span class="op">.</span><span class="at">game</span><span class="op">,</span> <span class="dt">player</span><span class="op">:</span> d<span class="op">.</span><span class="at">model</span><span class="op">.</span><span class="fu">includes</span>(<span class="st">"opus"</span>) <span class="op">?</span> <span class="st">"Opus 5.6"</span> <span class="op">:</span> <span class="st">"Haiku 5.5"</span><span class="op">,</span> <span class="dt">pct</span><span class="op">:</span> d<span class="op">.</span><span class="at">herd_pct</span><span class="op">,</span></span>
-<span id="cb12-336"><a href="#cb12-336" aria-hidden="true" tabindex="-1"></a>    <span class="dt">low</span><span class="op">:</span> d<span class="op">.</span><span class="at">herd_low</span><span class="op">,</span> <span class="dt">high</span><span class="op">:</span> d<span class="op">.</span><span class="at">herd_high</span><span class="op">,</span> <span class="dt">note</span><span class="op">:</span> <span class="vs">`</span><span class="sc">${</span>d<span class="op">.</span><span class="at">effort</span><span class="sc">}</span><span class="vs"> effort: </span><span class="sc">${</span>d<span class="op">.</span><span class="at">did_herd</span><span class="sc">}</span><span class="vs"> of </span><span class="sc">${</span>d<span class="op">.</span><span class="at">should_herd</span><span class="sc">}</span><span class="vs">`</span></span>
-<span id="cb12-337"><a href="#cb12-337" aria-hidden="true" tabindex="-1"></a>  }))</span>
-<span id="cb12-338"><a href="#cb12-338" aria-hidden="true" tabindex="-1"></a>]</span>
-<span id="cb12-339"><a href="#cb12-339" aria-hidden="true" tabindex="-1"></a><span class="co">// Spread the three effort levels apart so that their intervals can be read.</span></span>
-<span id="cb12-340"><a href="#cb12-340" aria-hidden="true" tabindex="-1"></a>effortShift <span class="op">=</span> d <span class="kw">=&gt;</span> d<span class="op">.</span><span class="at">note</span><span class="op">.</span><span class="fu">startsWith</span>(<span class="st">"low"</span>) <span class="op">?</span> <span class="op">-</span><span class="dv">5</span> <span class="op">:</span> d<span class="op">.</span><span class="at">note</span><span class="op">.</span><span class="fu">startsWith</span>(<span class="st">"high"</span>) <span class="op">?</span> <span class="dv">5</span> <span class="op">:</span> <span class="dv">0</span></span>
-<span id="cb12-341"><a href="#cb12-341" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb12-342"><a href="#cb12-342" aria-hidden="true" tabindex="-1"></a>followChart <span class="op">=</span> (width) <span class="kw">=&gt;</span> Plot<span class="op">.</span><span class="fu">plot</span>({</span>
-<span id="cb12-343"><a href="#cb12-343" aria-hidden="true" tabindex="-1"></a>  width<span class="op">,</span></span>
-<span id="cb12-344"><a href="#cb12-344" aria-hidden="true" tabindex="-1"></a>  <span class="dt">height</span><span class="op">:</span> <span class="dv">460</span><span class="op">,</span></span>
-<span id="cb12-345"><a href="#cb12-345" aria-hidden="true" tabindex="-1"></a>  <span class="dt">marginLeft</span><span class="op">:</span> <span class="dv">85</span><span class="op">,</span></span>
-<span id="cb12-346"><a href="#cb12-346" aria-hidden="true" tabindex="-1"></a>  <span class="dt">marginRight</span><span class="op">:</span> <span class="dv">20</span><span class="op">,</span></span>
-<span id="cb12-347"><a href="#cb12-347" aria-hidden="true" tabindex="-1"></a>  <span class="dt">x</span><span class="op">:</span> {<span class="dt">domain</span><span class="op">:</span> [<span class="dv">40</span><span class="op">,</span> <span class="dv">100</span>]<span class="op">,</span> <span class="dt">grid</span><span class="op">:</span> <span class="kw">true</span><span class="op">,</span> <span class="dt">label</span><span class="op">:</span> <span class="st">"Followed the crowd when Bayes' rule says to (%) →"</span>}<span class="op">,</span></span>
-<span id="cb12-348"><a href="#cb12-348" aria-hidden="true" tabindex="-1"></a>  <span class="dt">y</span><span class="op">:</span> {<span class="dt">domain</span><span class="op">:</span> [<span class="op">...</span>playerColor<span class="op">.</span><span class="fu">keys</span>()]<span class="op">,</span> <span class="dt">label</span><span class="op">:</span> <span class="kw">null</span>}<span class="op">,</span></span>
-<span id="cb12-349"><a href="#cb12-349" aria-hidden="true" tabindex="-1"></a>  <span class="dt">fy</span><span class="op">:</span> {<span class="dt">domain</span><span class="op">:</span> [<span class="op">...</span>gameName<span class="op">.</span><span class="fu">values</span>()]<span class="op">,</span> <span class="dt">label</span><span class="op">:</span> <span class="kw">null</span><span class="op">,</span> <span class="dt">axis</span><span class="op">:</span> <span class="kw">null</span>}<span class="op">,</span></span>
-<span id="cb12-350"><a href="#cb12-350" aria-hidden="true" tabindex="-1"></a>  <span class="dt">marks</span><span class="op">:</span> [</span>
-<span id="cb12-351"><a href="#cb12-351" aria-hidden="true" tabindex="-1"></a>    Plot<span class="op">.</span><span class="fu">text</span>([<span class="op">...</span>gameName<span class="op">.</span><span class="fu">values</span>()]<span class="op">,</span> {<span class="dt">fy</span><span class="op">:</span> d <span class="kw">=&gt;</span> d<span class="op">,</span> <span class="dt">text</span><span class="op">:</span> d <span class="kw">=&gt;</span> d<span class="op">,</span> <span class="dt">frameAnchor</span><span class="op">:</span> <span class="st">"top-left"</span><span class="op">,</span> <span class="dt">dy</span><span class="op">:</span> <span class="op">-</span><span class="dv">4</span><span class="op">,</span> <span class="dt">fontWeight</span><span class="op">:</span> <span class="dv">600</span><span class="op">,</span> <span class="dt">fill</span><span class="op">:</span> ink})<span class="op">,</span></span>
-<span id="cb12-352"><a href="#cb12-352" aria-hidden="true" tabindex="-1"></a>    <span class="op">...</span>[<span class="st">"low"</span><span class="op">,</span> <span class="st">"medium"</span><span class="op">,</span> <span class="st">"high"</span>]<span class="op">.</span><span class="fu">map</span>((effort<span class="op">,</span> i) <span class="kw">=&gt;</span> Plot<span class="op">.</span><span class="fu">ruleY</span>(</span>
-<span id="cb12-353"><a href="#cb12-353" aria-hidden="true" tabindex="-1"></a>      followData<span class="op">.</span><span class="fu">filter</span>(d <span class="kw">=&gt;</span> d<span class="op">.</span><span class="at">low</span> <span class="op">!==</span> <span class="kw">undefined</span> <span class="op">&amp;&amp;</span> d<span class="op">.</span><span class="at">high</span> <span class="op">&gt;</span> d<span class="op">.</span><span class="at">low</span> <span class="op">&amp;&amp;</span> d<span class="op">.</span><span class="at">note</span><span class="op">.</span><span class="fu">startsWith</span>(effort))<span class="op">,</span></span>
-<span id="cb12-354"><a href="#cb12-354" aria-hidden="true" tabindex="-1"></a>      {<span class="dt">fy</span><span class="op">:</span> d <span class="kw">=&gt;</span> gameName<span class="op">.</span><span class="fu">get</span>(d<span class="op">.</span><span class="at">game</span>)<span class="op">,</span> <span class="dt">y</span><span class="op">:</span> <span class="st">"player"</span><span class="op">,</span> <span class="dt">x1</span><span class="op">:</span> <span class="st">"low"</span><span class="op">,</span> <span class="dt">x2</span><span class="op">:</span> <span class="st">"high"</span><span class="op">,</span> <span class="dt">dy</span><span class="op">:</span> (i <span class="op">-</span> <span class="dv">1</span>) <span class="op">*</span> <span class="dv">5</span><span class="op">,</span></span>
-<span id="cb12-355"><a href="#cb12-355" aria-hidden="true" tabindex="-1"></a>       <span class="dt">stroke</span><span class="op">:</span> d <span class="kw">=&gt;</span> playerColor<span class="op">.</span><span class="fu">get</span>(d<span class="op">.</span><span class="at">player</span>)<span class="op">,</span> <span class="dt">strokeOpacity</span><span class="op">:</span> <span class="fl">0.45</span><span class="op">,</span> <span class="dt">strokeWidth</span><span class="op">:</span> <span class="fl">1.5</span>}))<span class="op">,</span></span>
-<span id="cb12-356"><a href="#cb12-356" aria-hidden="true" tabindex="-1"></a>    <span class="op">...</span>[<span class="op">-</span><span class="dv">5</span><span class="op">,</span> <span class="dv">0</span><span class="op">,</span> <span class="dv">5</span>]<span class="op">.</span><span class="fu">map</span>(shift <span class="kw">=&gt;</span> Plot<span class="op">.</span><span class="fu">dot</span>(followData<span class="op">.</span><span class="fu">filter</span>(d <span class="kw">=&gt;</span> <span class="fu">effortShift</span>(d) <span class="op">===</span> shift)<span class="op">,</span> {</span>
-<span id="cb12-357"><a href="#cb12-357" aria-hidden="true" tabindex="-1"></a>      <span class="dt">fy</span><span class="op">:</span> d <span class="kw">=&gt;</span> gameName<span class="op">.</span><span class="fu">get</span>(d<span class="op">.</span><span class="at">game</span>)<span class="op">,</span> <span class="dt">y</span><span class="op">:</span> <span class="st">"player"</span><span class="op">,</span> <span class="dt">x</span><span class="op">:</span> <span class="st">"pct"</span><span class="op">,</span> <span class="dt">dy</span><span class="op">:</span> shift<span class="op">,</span> <span class="dt">r</span><span class="op">:</span> <span class="dv">4</span><span class="op">,</span> <span class="dt">fill</span><span class="op">:</span> d <span class="kw">=&gt;</span> playerColor<span class="op">.</span><span class="fu">get</span>(d<span class="op">.</span><span class="at">player</span>)}))<span class="op">,</span></span>
-<span id="cb12-358"><a href="#cb12-358" aria-hidden="true" tabindex="-1"></a>    Plot<span class="op">.</span><span class="fu">tip</span>(followData<span class="op">,</span> Plot<span class="op">.</span><span class="fu">pointer</span>({</span>
-<span id="cb12-359"><a href="#cb12-359" aria-hidden="true" tabindex="-1"></a>      <span class="dt">fy</span><span class="op">:</span> d <span class="kw">=&gt;</span> gameName<span class="op">.</span><span class="fu">get</span>(d<span class="op">.</span><span class="at">game</span>)<span class="op">,</span> <span class="dt">y</span><span class="op">:</span> <span class="st">"player"</span><span class="op">,</span> <span class="dt">x</span><span class="op">:</span> <span class="st">"pct"</span><span class="op">,</span></span>
-<span id="cb12-360"><a href="#cb12-360" aria-hidden="true" tabindex="-1"></a>      <span class="dt">title</span><span class="op">:</span> d <span class="kw">=&gt;</span> <span class="vs">`</span><span class="sc">${</span>d<span class="op">.</span><span class="at">player</span><span class="sc">}</span><span class="vs">: </span><span class="sc">${</span>d<span class="op">.</span><span class="at">pct</span><span class="sc">}</span><span class="vs">%</span><span class="sc">\n${</span>d<span class="op">.</span><span class="at">note</span><span class="sc">}</span><span class="vs">`</span>}))</span>
-<span id="cb12-361"><a href="#cb12-361" aria-hidden="true" tabindex="-1"></a>  ]</span>
-<span id="cb12-362"><a href="#cb12-362" aria-hidden="true" tabindex="-1"></a>})</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12" data-startfrom="298" data-source-offset="-1"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript" style="counter-reset: source-line 297;"><span id="cb12-298"><a href="#cb12-298" aria-hidden="true" tabindex="-1"></a>playerColor <span class="op">=</span> <span class="kw">new</span> <span class="bu">Map</span>([[<span class="st">"People"</span><span class="op">,</span> grey]<span class="op">,</span> [<span class="st">"Claude Haiku"</span><span class="op">,</span> blue]<span class="op">,</span> [<span class="st">"Claude Opus"</span><span class="op">,</span> accent]<span class="op">,</span> [<span class="st">"Gemini Flash-Lite"</span><span class="op">,</span> <span class="st">"#d55181"</span>]<span class="op">,</span> [<span class="st">"Gemini Carbon"</span><span class="op">,</span> <span class="st">"#1baf7a"</span>]])</span>
+<span id="cb12-299"><a href="#cb12-299" aria-hidden="true" tabindex="-1"></a>modelName <span class="op">=</span> <span class="kw">new</span> <span class="bu">Map</span>([[<span class="st">"claude-haiku-5-5"</span><span class="op">,</span> <span class="st">"Claude Haiku"</span>]<span class="op">,</span> [<span class="st">"claude-opus-5-6"</span><span class="op">,</span> <span class="st">"Claude Opus"</span>]<span class="op">,</span></span>
+<span id="cb12-300"><a href="#cb12-300" aria-hidden="true" tabindex="-1"></a>  [<span class="st">"gemini-3.5-flash-lite"</span><span class="op">,</span> <span class="st">"Gemini Flash-Lite"</span>]<span class="op">,</span> [<span class="st">"gemini-4-carbon"</span><span class="op">,</span> <span class="st">"Gemini Carbon"</span>]])</span>
+<span id="cb12-301"><a href="#cb12-301" aria-hidden="true" tabindex="-1"></a>followData <span class="op">=</span> [</span>
+<span id="cb12-302"><a href="#cb12-302" aria-hidden="true" tabindex="-1"></a>  <span class="op">...</span>humans</span>
+<span id="cb12-303"><a href="#cb12-303" aria-hidden="true" tabindex="-1"></a>    <span class="op">.</span><span class="fu">filter</span>(d <span class="kw">=&gt;</span> d<span class="op">.</span><span class="at">measure</span><span class="op">.</span><span class="fu">startsWith</span>(<span class="st">"followed the crowd"</span>) <span class="op">||</span> d<span class="op">.</span><span class="at">measure</span><span class="op">.</span><span class="fu">startsWith</span>(<span class="st">"stayed in a cascade"</span>))</span>
+<span id="cb12-304"><a href="#cb12-304" aria-hidden="true" tabindex="-1"></a>    <span class="op">.</span><span class="fu">map</span>(d <span class="kw">=&gt;</span> ({<span class="dt">game</span><span class="op">:</span> d<span class="op">.</span><span class="at">game</span><span class="op">,</span> <span class="dt">player</span><span class="op">:</span> <span class="st">"People"</span><span class="op">,</span> <span class="dt">pct</span><span class="op">:</span> d<span class="op">.</span><span class="at">pct</span><span class="op">,</span> <span class="dt">note</span><span class="op">:</span> d<span class="op">.</span><span class="at">study</span>}))<span class="op">,</span></span>
+<span id="cb12-305"><a href="#cb12-305" aria-hidden="true" tabindex="-1"></a>  <span class="op">...</span>summary<span class="op">.</span><span class="fu">filter</span>(d <span class="kw">=&gt;</span> d<span class="op">.</span><span class="at">wording</span> <span class="op">===</span> <span class="st">"urn"</span> <span class="op">&amp;&amp;</span> d<span class="op">.</span><span class="at">effort</span> <span class="op">!==</span> <span class="st">"low"</span>)<span class="op">.</span><span class="fu">map</span>(d <span class="kw">=&gt;</span> ({</span>
+<span id="cb12-306"><a href="#cb12-306" aria-hidden="true" tabindex="-1"></a>    <span class="dt">game</span><span class="op">:</span> d<span class="op">.</span><span class="at">game</span><span class="op">,</span> <span class="dt">player</span><span class="op">:</span> modelName<span class="op">.</span><span class="fu">get</span>(d<span class="op">.</span><span class="at">model</span>)<span class="op">,</span> <span class="dt">effort</span><span class="op">:</span> d<span class="op">.</span><span class="at">effort</span><span class="op">,</span> <span class="dt">pct</span><span class="op">:</span> d<span class="op">.</span><span class="at">herd_pct</span><span class="op">,</span></span>
+<span id="cb12-307"><a href="#cb12-307" aria-hidden="true" tabindex="-1"></a>    <span class="dt">low</span><span class="op">:</span> d<span class="op">.</span><span class="at">herd_low</span><span class="op">,</span> <span class="dt">high</span><span class="op">:</span> d<span class="op">.</span><span class="at">herd_high</span><span class="op">,</span> <span class="dt">note</span><span class="op">:</span> <span class="vs">`</span><span class="sc">${</span>d<span class="op">.</span><span class="at">effort</span><span class="sc">}</span><span class="vs"> effort: </span><span class="sc">${</span>d<span class="op">.</span><span class="at">did_herd</span><span class="sc">}</span><span class="vs"> of </span><span class="sc">${</span>d<span class="op">.</span><span class="at">should_herd</span><span class="sc">}</span><span class="vs">`</span></span>
+<span id="cb12-308"><a href="#cb12-308" aria-hidden="true" tabindex="-1"></a>  }))</span>
+<span id="cb12-309"><a href="#cb12-309" aria-hidden="true" tabindex="-1"></a>]</span>
+<span id="cb12-310"><a href="#cb12-310" aria-hidden="true" tabindex="-1"></a><span class="co">// Spread the two effort levels apart so that their intervals can be read.</span></span>
+<span id="cb12-311"><a href="#cb12-311" aria-hidden="true" tabindex="-1"></a>effortShift <span class="op">=</span> d <span class="kw">=&gt;</span> d<span class="op">.</span><span class="at">effort</span> <span class="op">===</span> <span class="st">"medium"</span> <span class="op">?</span> <span class="op">-</span><span class="dv">3</span> <span class="op">:</span> d<span class="op">.</span><span class="at">effort</span> <span class="op">===</span> <span class="st">"high"</span> <span class="op">?</span> <span class="dv">3</span> <span class="op">:</span> <span class="dv">0</span></span>
+<span id="cb12-312"><a href="#cb12-312" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb12-313"><a href="#cb12-313" aria-hidden="true" tabindex="-1"></a>followChart <span class="op">=</span> (width) <span class="kw">=&gt;</span> Plot<span class="op">.</span><span class="fu">plot</span>({</span>
+<span id="cb12-314"><a href="#cb12-314" aria-hidden="true" tabindex="-1"></a>  width<span class="op">,</span></span>
+<span id="cb12-315"><a href="#cb12-315" aria-hidden="true" tabindex="-1"></a>  <span class="dt">height</span><span class="op">:</span> <span class="dv">600</span><span class="op">,</span></span>
+<span id="cb12-316"><a href="#cb12-316" aria-hidden="true" tabindex="-1"></a>  <span class="dt">marginLeft</span><span class="op">:</span> <span class="dv">115</span><span class="op">,</span></span>
+<span id="cb12-317"><a href="#cb12-317" aria-hidden="true" tabindex="-1"></a>  <span class="dt">marginRight</span><span class="op">:</span> <span class="dv">20</span><span class="op">,</span></span>
+<span id="cb12-318"><a href="#cb12-318" aria-hidden="true" tabindex="-1"></a>  <span class="dt">x</span><span class="op">:</span> {<span class="dt">domain</span><span class="op">:</span> [<span class="dv">50</span><span class="op">,</span> <span class="dv">100</span>]<span class="op">,</span> <span class="dt">grid</span><span class="op">:</span> <span class="kw">true</span><span class="op">,</span> <span class="dt">label</span><span class="op">:</span> <span class="st">"Followed the crowd when Bayes' rule says to (%) →"</span>}<span class="op">,</span></span>
+<span id="cb12-319"><a href="#cb12-319" aria-hidden="true" tabindex="-1"></a>  <span class="dt">y</span><span class="op">:</span> {<span class="dt">domain</span><span class="op">:</span> [<span class="op">...</span>playerColor<span class="op">.</span><span class="fu">keys</span>()]<span class="op">,</span> <span class="dt">label</span><span class="op">:</span> <span class="kw">null</span>}<span class="op">,</span></span>
+<span id="cb12-320"><a href="#cb12-320" aria-hidden="true" tabindex="-1"></a>  <span class="dt">fy</span><span class="op">:</span> {<span class="dt">domain</span><span class="op">:</span> [<span class="op">...</span>gameName<span class="op">.</span><span class="fu">values</span>()]<span class="op">,</span> <span class="dt">label</span><span class="op">:</span> <span class="kw">null</span><span class="op">,</span> <span class="dt">axis</span><span class="op">:</span> <span class="kw">null</span>}<span class="op">,</span></span>
+<span id="cb12-321"><a href="#cb12-321" aria-hidden="true" tabindex="-1"></a>  <span class="dt">marks</span><span class="op">:</span> [</span>
+<span id="cb12-322"><a href="#cb12-322" aria-hidden="true" tabindex="-1"></a>    Plot<span class="op">.</span><span class="fu">text</span>([<span class="op">...</span>gameName<span class="op">.</span><span class="fu">values</span>()]<span class="op">,</span> {<span class="dt">fy</span><span class="op">:</span> d <span class="kw">=&gt;</span> d<span class="op">,</span> <span class="dt">text</span><span class="op">:</span> d <span class="kw">=&gt;</span> d<span class="op">,</span> <span class="dt">frameAnchor</span><span class="op">:</span> <span class="st">"top-left"</span><span class="op">,</span> <span class="dt">dy</span><span class="op">:</span> <span class="op">-</span><span class="dv">4</span><span class="op">,</span> <span class="dt">fontWeight</span><span class="op">:</span> <span class="dv">600</span><span class="op">,</span> <span class="dt">fill</span><span class="op">:</span> ink})<span class="op">,</span></span>
+<span id="cb12-323"><a href="#cb12-323" aria-hidden="true" tabindex="-1"></a>    <span class="op">...</span>[<span class="st">"medium"</span><span class="op">,</span> <span class="st">"high"</span>]<span class="op">.</span><span class="fu">map</span>((effort<span class="op">,</span> i) <span class="kw">=&gt;</span> Plot<span class="op">.</span><span class="fu">ruleY</span>(</span>
+<span id="cb12-324"><a href="#cb12-324" aria-hidden="true" tabindex="-1"></a>      followData<span class="op">.</span><span class="fu">filter</span>(d <span class="kw">=&gt;</span> d<span class="op">.</span><span class="at">low</span> <span class="op">!==</span> <span class="kw">undefined</span> <span class="op">&amp;&amp;</span> d<span class="op">.</span><span class="at">high</span> <span class="op">&gt;</span> d<span class="op">.</span><span class="at">low</span> <span class="op">&amp;&amp;</span> d<span class="op">.</span><span class="at">note</span><span class="op">.</span><span class="fu">startsWith</span>(effort))<span class="op">,</span></span>
+<span id="cb12-325"><a href="#cb12-325" aria-hidden="true" tabindex="-1"></a>      {<span class="dt">fy</span><span class="op">:</span> d <span class="kw">=&gt;</span> gameName<span class="op">.</span><span class="fu">get</span>(d<span class="op">.</span><span class="at">game</span>)<span class="op">,</span> <span class="dt">y</span><span class="op">:</span> <span class="st">"player"</span><span class="op">,</span> <span class="dt">x1</span><span class="op">:</span> <span class="st">"low"</span><span class="op">,</span> <span class="dt">x2</span><span class="op">:</span> <span class="st">"high"</span><span class="op">,</span> <span class="dt">dy</span><span class="op">:</span> i <span class="op">?</span> <span class="dv">3</span> <span class="op">:</span> <span class="op">-</span><span class="dv">3</span><span class="op">,</span></span>
+<span id="cb12-326"><a href="#cb12-326" aria-hidden="true" tabindex="-1"></a>       <span class="dt">stroke</span><span class="op">:</span> d <span class="kw">=&gt;</span> playerColor<span class="op">.</span><span class="fu">get</span>(d<span class="op">.</span><span class="at">player</span>)<span class="op">,</span> <span class="dt">strokeOpacity</span><span class="op">:</span> <span class="fl">0.45</span><span class="op">,</span> <span class="dt">strokeWidth</span><span class="op">:</span> <span class="fl">1.5</span>}))<span class="op">,</span></span>
+<span id="cb12-327"><a href="#cb12-327" aria-hidden="true" tabindex="-1"></a>    <span class="op">...</span>[<span class="op">-</span><span class="dv">3</span><span class="op">,</span> <span class="dv">0</span><span class="op">,</span> <span class="dv">3</span>]<span class="op">.</span><span class="fu">map</span>(shift <span class="kw">=&gt;</span> Plot<span class="op">.</span><span class="fu">dot</span>(followData<span class="op">.</span><span class="fu">filter</span>(d <span class="kw">=&gt;</span> <span class="fu">effortShift</span>(d) <span class="op">===</span> shift)<span class="op">,</span> {</span>
+<span id="cb12-328"><a href="#cb12-328" aria-hidden="true" tabindex="-1"></a>      <span class="dt">fy</span><span class="op">:</span> d <span class="kw">=&gt;</span> gameName<span class="op">.</span><span class="fu">get</span>(d<span class="op">.</span><span class="at">game</span>)<span class="op">,</span> <span class="dt">y</span><span class="op">:</span> <span class="st">"player"</span><span class="op">,</span> <span class="dt">x</span><span class="op">:</span> <span class="st">"pct"</span><span class="op">,</span> <span class="dt">dy</span><span class="op">:</span> shift<span class="op">,</span> <span class="dt">r</span><span class="op">:</span> <span class="dv">4</span><span class="op">,</span> <span class="dt">fill</span><span class="op">:</span> d <span class="kw">=&gt;</span> playerColor<span class="op">.</span><span class="fu">get</span>(d<span class="op">.</span><span class="at">player</span>)}))<span class="op">,</span></span>
+<span id="cb12-329"><a href="#cb12-329" aria-hidden="true" tabindex="-1"></a>    Plot<span class="op">.</span><span class="fu">tip</span>(followData<span class="op">,</span> Plot<span class="op">.</span><span class="fu">pointer</span>({</span>
+<span id="cb12-330"><a href="#cb12-330" aria-hidden="true" tabindex="-1"></a>      <span class="dt">fy</span><span class="op">:</span> d <span class="kw">=&gt;</span> gameName<span class="op">.</span><span class="fu">get</span>(d<span class="op">.</span><span class="at">game</span>)<span class="op">,</span> <span class="dt">y</span><span class="op">:</span> <span class="st">"player"</span><span class="op">,</span> <span class="dt">x</span><span class="op">:</span> <span class="st">"pct"</span><span class="op">,</span></span>
+<span id="cb12-331"><a href="#cb12-331" aria-hidden="true" tabindex="-1"></a>      <span class="dt">title</span><span class="op">:</span> d <span class="kw">=&gt;</span> <span class="vs">`</span><span class="sc">${</span>d<span class="op">.</span><span class="at">player</span><span class="sc">}</span><span class="vs">: </span><span class="sc">${</span>d<span class="op">.</span><span class="at">pct</span><span class="sc">}</span><span class="vs">%</span><span class="sc">\n${</span>d<span class="op">.</span><span class="at">note</span><span class="sc">}</span><span class="vs">`</span>}))</span>
+<span id="cb12-332"><a href="#cb12-332" aria-hidden="true" tabindex="-1"></a>  ]</span>
+<span id="cb12-333"><a href="#cb12-333" aria-hidden="true" tabindex="-1"></a>})</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-display">
 <div>
 <div id="ojs-cell-3-1" data-nodetype="declaration">
@@ -1336,12 +1327,19 @@ Figure&nbsp;1: One round of the symmetric game, in which the first two players h
 </div>
 </div>
 </div>
+<div class="cell-output cell-output-display">
+<div>
+<div id="ojs-cell-3-5" data-nodetype="declaration">
+
+</div>
+</div>
+</div>
 </div>
 </div>
 </div>
 </div>
 <div class="callout callout-style-default callout-note callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-14-contents" aria-controls="callout-14" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-10-contents" aria-controls="callout-10" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -1350,9 +1348,9 @@ Figure&nbsp;1: One round of the symmetric game, in which the first two players h
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-14" class="callout-14-contents callout-collapse collapse">
+<div id="callout-10" class="callout-10-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<p>The horizontal lines are 95% intervals. Decisions in the same sequence depend on one another, so whole sequences are resampled (2,000 times), not single decisions. Opus has no line because it never varied. That does not mean its true rate is exactly 100%.</p>
+<p>The horizontal lines are 95% intervals. Decisions in the same sequence depend on one another, so whole sequences are resampled (2,000 times), not single decisions. Opus and Carbon have no line because they never varied. That does not mean their true rate is exactly 100%.</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb13" data-filename="scripts/analyze.py"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> interval(tests: <span class="bu">list</span>[<span class="bu">tuple</span>[<span class="bu">int</span>, <span class="bu">int</span>]], draws: <span class="bu">int</span> <span class="op">=</span> <span class="dv">2000</span>) <span class="op">-&gt;</span> <span class="bu">dict</span>:</span>
 <span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a>    <span class="co">"""95% interval for the follow rate, resampling whole sequences.</span></span>
 <span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a></span>
@@ -1370,15 +1368,15 @@ Figure&nbsp;1: One round of the symmetric game, in which the first two players h
 </div>
 </div>
 </details>
-<p>People often stick with their own ball when they should let it go. In the asymmetric game, students in Alevy, Haigh and List’s experiment followed the crowd in 55% of the cases where they should have. In Anderson and Holt’s symmetric game the figure was 74%.</p>
-<p><strong>Opus 5.6</strong> followed every time, in every game, at every effort level. <strong>Haiku 5.5</strong> was close to perfect in the short games. In the long games it looked a little more like a person: at low effort it followed 71% of the time with the stronger signal and 71% with the weaker one; at medium and high effort, between 83% and 88%. With only 20 sequences of each long game, the difference between effort levels is suggestive, not firm.</p>
-<p>When Haiku did make a mistake, it was usually the human one. Of its 184 mistakes in 4,830 decisions, 165 were cases of trusting its own ball when it should have followed the crowd.</p>
+<p>People often stick with their own ball when Bayes’ rule tells them they should follow the crowd. In the asymmetric game, students in Alevy, Haigh and List’s experiment followed the crowd in 55% of the cases where they should have. In Anderson and Holt’s symmetric game the figure was 74%.</p>
+<p>The two large models, <em>Opus</em> and <em>Carbon</em>, followed Bayes’ rule every time, in every game, at every effort level shown here. The two small models came close — <em>Flash-Lite</em> followed the crowd in at least 97% of cases in every game. <em>Haiku 5.5</em> was nearly as consistent in the short games. In the long games it looked a little more like a person, following between 83% and 88% of the time.</p>
+<p>When the small models did make a mistake, it was usually the human one. Of Haiku’s 96 mistakes in 3,220 decisions, 85 were cases of trusting its own ball when it should have followed the crowd. For Flash-Lite it was 10 of 11.</p>
 <section id="havent-the-agents-read-the-paper" class="level2">
 <h2 class="anchored" data-anchor-id="havent-the-agents-read-the-paper">Haven’t the agents read the paper?</h2>
-<p>Almost certainly. Anderson and Holt’s experiment is famous, and the models’ training data very likely includes it, along with much of the literature on herding and Bayesian decision-making. In that sense it is not surprising that a model like Opus 5.6 plays the Bayes-optimal strategy.</p>
-<p>If the goal were to test whether a model can work out the strategy for itself, this would be a serious problem. But my question is different: when many AI agents make decisions while watching one another, what are they likely to do? The agents used in the real world will have read the same papers. Removing that knowledge, even if it were possible, would tell us about agents that nobody will use. For this question, what they learned in training is part of what I want to measure.</p>
+<p>Almost certainly. Anderson and Holt’s experiment is famous, and the models’ training data very likely includes it, along with much of the literature on herding and Bayesian decision-making. In that sense it is not surprising that models like Opus and Carbon play the Bayes-optimal strategy.</p>
+<p>If the goal were to test whether a model can work out the strategy for itself, this would be a serious problem. But my question is different: when many AI agents make decisions while watching one another, what are they likely to do? Agents used in the real world will have read the same papers. Removing that knowledge, even if it were possible, would tell us about agents that nobody will use. For this question, what they learned in training is part of what I want to measure.</p>
 <p>Knowing the literature does not protect the agents from herding, either. In principle it could: a model that has read about cascades might recognize one forming and trust its own ball, to give later players something to learn from. But the papers also explain that following the crowd is the best choice for each individual, and individual success is what the agents were asked to pursue. In these games, that is what they did. An agent that knows the optimal strategy and is rewarded only for its own choice has every reason to join the cascade.</p>
-<p>What training could affect is how far these results carry over. A model may play this way because it recognizes a textbook problem, and real decisions rarely look like textbook problems. I ran two partial checks. First, I retold the symmetric game as a story about buyers who each inspect one apple and guess which of two orchards it came from. The results were almost the same: at medium effort, Opus followed the crowd in all 42 cases where it should have, and Haiku in 66 of 67. Second, I changed how reliable the crowd was, so that the textbook answer was sometimes wrong, and the agents adjusted. Both versions still resemble the original, and both give exact probabilities. Whether agents herd in the same way in messier settings remains an open question.</p>
+<p>What training could affect is how far these results carry over. A model may play this way because it recognizes a textbook problem, and real decisions rarely look like textbook problems. I ran two partial checks. First, I retold the symmetric game as a story about buyers who each inspect one apple and guess which of two orchards it came from. The results were almost the same: at medium effort, Opus and Carbon each followed the crowd in all 42 cases where they should have, Haiku in 66 of 67, and Flash-Lite in 55 of 55. Second, I changed how reliable the crowd was, so that the textbook answer was sometimes wrong, and most of the agents adjusted. Both versions still resemble the original, and both give exact probabilities. Whether agents herd in the same way in messier settings remains an open question.</p>
 </section>
 </section>
 <section id="wrong" class="level1">
@@ -1387,8 +1385,8 @@ Figure&nbsp;1: One round of the symmetric game, in which the first two players h
 <div class="cell">
 <details class="code-fold hidden">
 <summary>Show code</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code hidden" id="cb14" data-startfrom="398" data-source-offset="0"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript" style="counter-reset: source-line 397;"><span id="cb14-398"><a href="#cb14-398" aria-hidden="true" tabindex="-1"></a><span class="co">// Drawn by gridChart(), defined in the "Code: creating the chart" box inside the toggle below.</span></span>
-<span id="cb14-399"><a href="#cb14-399" aria-hidden="true" tabindex="-1"></a><span class="fu">gridChart</span>(width)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code hidden" id="cb14" data-startfrom="369" data-source-offset="0"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript" style="counter-reset: source-line 368;"><span id="cb14-369"><a href="#cb14-369" aria-hidden="true" tabindex="-1"></a><span class="co">// Drawn by gridChart(), defined in the "Code: creating the chart" box inside the toggle below.</span></span>
+<span id="cb14-370"><a href="#cb14-370" aria-hidden="true" tabindex="-1"></a><span class="fu">gridChart</span>(width)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output cell-output-display">
 <div id="ojs-cell-4" data-nodetype="expression">
@@ -1401,7 +1399,7 @@ Figure&nbsp;1: One round of the symmetric game, in which the first two players h
 [click to see details and code for the chart]
 </summary>
 <div class="code-only callout callout-style-default callout-note callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-15-contents" aria-controls="callout-15" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-11-contents" aria-controls="callout-11" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -1410,27 +1408,27 @@ Figure&nbsp;1: One round of the symmetric game, in which the first two players h
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-15" class="callout-15-contents callout-collapse collapse">
+<div id="callout-11" class="callout-11-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb15" data-startfrom="412" data-source-offset="-1"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript" style="counter-reset: source-line 411;"><span id="cb15-412"><a href="#cb15-412" aria-hidden="true" tabindex="-1"></a>gridData <span class="op">=</span> sequences<span class="op">.</span><span class="fu">filter</span>(d <span class="kw">=&gt;</span> d<span class="op">.</span><span class="at">game</span> <span class="op">===</span> <span class="st">"asymmetric"</span>)<span class="op">.</span><span class="fu">map</span>(d <span class="kw">=&gt;</span> ({<span class="op">...</span>d<span class="op">,</span> <span class="dt">right</span><span class="op">:</span> d<span class="op">.</span><span class="at">choice</span> <span class="op">===</span> d<span class="op">.</span><span class="at">urn</span>}))</span>
-<span id="cb15-413"><a href="#cb15-413" aria-hidden="true" tabindex="-1"></a><span class="co">// Sort the rows by how many players guessed right.</span></span>
-<span id="cb15-414"><a href="#cb15-414" aria-hidden="true" tabindex="-1"></a>gridOrder <span class="op">=</span> d3<span class="op">.</span><span class="fu">groupSort</span>(gridData<span class="op">,</span> g <span class="kw">=&gt;</span> <span class="op">-</span>d3<span class="op">.</span><span class="fu">sum</span>(g<span class="op">,</span> d <span class="kw">=&gt;</span> d<span class="op">.</span><span class="at">right</span>)<span class="op">,</span> d <span class="kw">=&gt;</span> d<span class="op">.</span><span class="at">sequence</span>)</span>
-<span id="cb15-415"><a href="#cb15-415" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb15-416"><a href="#cb15-416" aria-hidden="true" tabindex="-1"></a>gridChart <span class="op">=</span> (width) <span class="kw">=&gt;</span> Plot<span class="op">.</span><span class="fu">plot</span>({</span>
-<span id="cb15-417"><a href="#cb15-417" aria-hidden="true" tabindex="-1"></a>  <span class="dt">width</span><span class="op">:</span> <span class="bu">Math</span><span class="op">.</span><span class="fu">min</span>(width<span class="op">,</span> <span class="dv">520</span>)<span class="op">,</span></span>
-<span id="cb15-418"><a href="#cb15-418" aria-hidden="true" tabindex="-1"></a>  <span class="dt">height</span><span class="op">:</span> <span class="dv">620</span><span class="op">,</span></span>
-<span id="cb15-419"><a href="#cb15-419" aria-hidden="true" tabindex="-1"></a>  <span class="dt">marginLeft</span><span class="op">:</span> <span class="dv">20</span><span class="op">,</span></span>
-<span id="cb15-420"><a href="#cb15-420" aria-hidden="true" tabindex="-1"></a>  <span class="dt">x</span><span class="op">:</span> {<span class="dt">label</span><span class="op">:</span> <span class="st">"Player"</span><span class="op">,</span> <span class="dt">tickFormat</span><span class="op">:</span> d <span class="kw">=&gt;</span> <span class="bu">String</span>(d)<span class="op">,</span> <span class="dt">axis</span><span class="op">:</span> <span class="st">"top"</span><span class="op">,</span> <span class="dt">tickSize</span><span class="op">:</span> <span class="dv">0</span>}<span class="op">,</span></span>
-<span id="cb15-421"><a href="#cb15-421" aria-hidden="true" tabindex="-1"></a>  <span class="dt">y</span><span class="op">:</span> {<span class="dt">domain</span><span class="op">:</span> gridOrder<span class="op">,</span> <span class="dt">axis</span><span class="op">:</span> <span class="kw">null</span>}<span class="op">,</span></span>
-<span id="cb15-422"><a href="#cb15-422" aria-hidden="true" tabindex="-1"></a>  <span class="dt">color</span><span class="op">:</span> {<span class="dt">legend</span><span class="op">:</span> <span class="kw">true</span><span class="op">,</span> <span class="dt">domain</span><span class="op">:</span> [<span class="st">"Right urn"</span><span class="op">,</span> <span class="st">"Wrong urn"</span>]<span class="op">,</span> <span class="dt">range</span><span class="op">:</span> [blue<span class="op">,</span> accent]}<span class="op">,</span></span>
-<span id="cb15-423"><a href="#cb15-423" aria-hidden="true" tabindex="-1"></a>  <span class="dt">marks</span><span class="op">:</span> [</span>
-<span id="cb15-424"><a href="#cb15-424" aria-hidden="true" tabindex="-1"></a>    Plot<span class="op">.</span><span class="fu">cell</span>(gridData<span class="op">,</span> {<span class="dt">x</span><span class="op">:</span> <span class="st">"position"</span><span class="op">,</span> <span class="dt">y</span><span class="op">:</span> <span class="st">"sequence"</span><span class="op">,</span> <span class="dt">fill</span><span class="op">:</span> d <span class="kw">=&gt;</span> d<span class="op">.</span><span class="at">right</span> <span class="op">?</span> <span class="st">"Right urn"</span> <span class="op">:</span> <span class="st">"Wrong urn"</span><span class="op">,</span> <span class="dt">inset</span><span class="op">:</span> <span class="fl">0.75</span>})<span class="op">,</span></span>
-<span id="cb15-425"><a href="#cb15-425" aria-hidden="true" tabindex="-1"></a>    Plot<span class="op">.</span><span class="fu">dot</span>(gridData<span class="op">.</span><span class="fu">filter</span>(d <span class="kw">=&gt;</span> d<span class="op">.</span><span class="at">against_own</span>)<span class="op">,</span> {<span class="dt">x</span><span class="op">:</span> <span class="st">"position"</span><span class="op">,</span> <span class="dt">y</span><span class="op">:</span> <span class="st">"sequence"</span><span class="op">,</span> <span class="dt">r</span><span class="op">:</span> <span class="fl">2.5</span><span class="op">,</span> <span class="dt">fill</span><span class="op">:</span> <span class="st">"white"</span>})<span class="op">,</span></span>
-<span id="cb15-426"><a href="#cb15-426" aria-hidden="true" tabindex="-1"></a>    Plot<span class="op">.</span><span class="fu">tip</span>(gridData<span class="op">,</span> Plot<span class="op">.</span><span class="fu">pointer</span>({<span class="dt">x</span><span class="op">:</span> <span class="st">"position"</span><span class="op">,</span> <span class="dt">y</span><span class="op">:</span> <span class="st">"sequence"</span><span class="op">,</span></span>
-<span id="cb15-427"><a href="#cb15-427" aria-hidden="true" tabindex="-1"></a>      <span class="dt">title</span><span class="op">:</span> d <span class="kw">=&gt;</span> <span class="vs">`Player </span><span class="sc">${</span>d<span class="op">.</span><span class="at">position</span><span class="sc">}</span><span class="vs"> guessed </span><span class="sc">${</span>d<span class="op">.</span><span class="at">choice</span><span class="sc">}\n</span><span class="vs">Their own ball pointed to </span><span class="sc">${</span>d<span class="op">.</span><span class="at">signal</span><span class="sc">}\n</span><span class="vs">The urn was </span><span class="sc">${</span>d<span class="op">.</span><span class="at">urn</span><span class="sc">}</span><span class="vs">`</span>}))</span>
-<span id="cb15-428"><a href="#cb15-428" aria-hidden="true" tabindex="-1"></a>  ]</span>
-<span id="cb15-429"><a href="#cb15-429" aria-hidden="true" tabindex="-1"></a>})</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb15" data-startfrom="383" data-source-offset="-1"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript" style="counter-reset: source-line 382;"><span id="cb15-383"><a href="#cb15-383" aria-hidden="true" tabindex="-1"></a>gridData <span class="op">=</span> sequences<span class="op">.</span><span class="fu">filter</span>(d <span class="kw">=&gt;</span> d<span class="op">.</span><span class="at">game</span> <span class="op">===</span> <span class="st">"asymmetric"</span>)<span class="op">.</span><span class="fu">map</span>(d <span class="kw">=&gt;</span> ({<span class="op">...</span>d<span class="op">,</span> <span class="dt">right</span><span class="op">:</span> d<span class="op">.</span><span class="at">choice</span> <span class="op">===</span> d<span class="op">.</span><span class="at">urn</span>}))</span>
+<span id="cb15-384"><a href="#cb15-384" aria-hidden="true" tabindex="-1"></a><span class="co">// Sort the rows by how many players guessed right.</span></span>
+<span id="cb15-385"><a href="#cb15-385" aria-hidden="true" tabindex="-1"></a>gridOrder <span class="op">=</span> d3<span class="op">.</span><span class="fu">groupSort</span>(gridData<span class="op">,</span> g <span class="kw">=&gt;</span> <span class="op">-</span>d3<span class="op">.</span><span class="fu">sum</span>(g<span class="op">,</span> d <span class="kw">=&gt;</span> d<span class="op">.</span><span class="at">right</span>)<span class="op">,</span> d <span class="kw">=&gt;</span> d<span class="op">.</span><span class="at">sequence</span>)</span>
+<span id="cb15-386"><a href="#cb15-386" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb15-387"><a href="#cb15-387" aria-hidden="true" tabindex="-1"></a>gridChart <span class="op">=</span> (width) <span class="kw">=&gt;</span> Plot<span class="op">.</span><span class="fu">plot</span>({</span>
+<span id="cb15-388"><a href="#cb15-388" aria-hidden="true" tabindex="-1"></a>  <span class="dt">width</span><span class="op">:</span> <span class="bu">Math</span><span class="op">.</span><span class="fu">min</span>(width<span class="op">,</span> <span class="dv">520</span>)<span class="op">,</span></span>
+<span id="cb15-389"><a href="#cb15-389" aria-hidden="true" tabindex="-1"></a>  <span class="dt">height</span><span class="op">:</span> <span class="dv">620</span><span class="op">,</span></span>
+<span id="cb15-390"><a href="#cb15-390" aria-hidden="true" tabindex="-1"></a>  <span class="dt">marginLeft</span><span class="op">:</span> <span class="dv">20</span><span class="op">,</span></span>
+<span id="cb15-391"><a href="#cb15-391" aria-hidden="true" tabindex="-1"></a>  <span class="dt">x</span><span class="op">:</span> {<span class="dt">label</span><span class="op">:</span> <span class="st">"Player"</span><span class="op">,</span> <span class="dt">tickFormat</span><span class="op">:</span> d <span class="kw">=&gt;</span> <span class="bu">String</span>(d)<span class="op">,</span> <span class="dt">axis</span><span class="op">:</span> <span class="st">"top"</span><span class="op">,</span> <span class="dt">tickSize</span><span class="op">:</span> <span class="dv">0</span>}<span class="op">,</span></span>
+<span id="cb15-392"><a href="#cb15-392" aria-hidden="true" tabindex="-1"></a>  <span class="dt">y</span><span class="op">:</span> {<span class="dt">domain</span><span class="op">:</span> gridOrder<span class="op">,</span> <span class="dt">axis</span><span class="op">:</span> <span class="kw">null</span>}<span class="op">,</span></span>
+<span id="cb15-393"><a href="#cb15-393" aria-hidden="true" tabindex="-1"></a>  <span class="dt">color</span><span class="op">:</span> {<span class="dt">legend</span><span class="op">:</span> <span class="kw">true</span><span class="op">,</span> <span class="dt">domain</span><span class="op">:</span> [<span class="st">"Right urn"</span><span class="op">,</span> <span class="st">"Wrong urn"</span>]<span class="op">,</span> <span class="dt">range</span><span class="op">:</span> [blue<span class="op">,</span> accent]}<span class="op">,</span></span>
+<span id="cb15-394"><a href="#cb15-394" aria-hidden="true" tabindex="-1"></a>  <span class="dt">marks</span><span class="op">:</span> [</span>
+<span id="cb15-395"><a href="#cb15-395" aria-hidden="true" tabindex="-1"></a>    Plot<span class="op">.</span><span class="fu">cell</span>(gridData<span class="op">,</span> {<span class="dt">x</span><span class="op">:</span> <span class="st">"position"</span><span class="op">,</span> <span class="dt">y</span><span class="op">:</span> <span class="st">"sequence"</span><span class="op">,</span> <span class="dt">fill</span><span class="op">:</span> d <span class="kw">=&gt;</span> d<span class="op">.</span><span class="at">right</span> <span class="op">?</span> <span class="st">"Right urn"</span> <span class="op">:</span> <span class="st">"Wrong urn"</span><span class="op">,</span> <span class="dt">inset</span><span class="op">:</span> <span class="fl">0.75</span>})<span class="op">,</span></span>
+<span id="cb15-396"><a href="#cb15-396" aria-hidden="true" tabindex="-1"></a>    Plot<span class="op">.</span><span class="fu">dot</span>(gridData<span class="op">.</span><span class="fu">filter</span>(d <span class="kw">=&gt;</span> d<span class="op">.</span><span class="at">against_own</span>)<span class="op">,</span> {<span class="dt">x</span><span class="op">:</span> <span class="st">"position"</span><span class="op">,</span> <span class="dt">y</span><span class="op">:</span> <span class="st">"sequence"</span><span class="op">,</span> <span class="dt">r</span><span class="op">:</span> <span class="fl">2.5</span><span class="op">,</span> <span class="dt">fill</span><span class="op">:</span> <span class="st">"white"</span>})<span class="op">,</span></span>
+<span id="cb15-397"><a href="#cb15-397" aria-hidden="true" tabindex="-1"></a>    Plot<span class="op">.</span><span class="fu">tip</span>(gridData<span class="op">,</span> Plot<span class="op">.</span><span class="fu">pointer</span>({<span class="dt">x</span><span class="op">:</span> <span class="st">"position"</span><span class="op">,</span> <span class="dt">y</span><span class="op">:</span> <span class="st">"sequence"</span><span class="op">,</span></span>
+<span id="cb15-398"><a href="#cb15-398" aria-hidden="true" tabindex="-1"></a>      <span class="dt">title</span><span class="op">:</span> d <span class="kw">=&gt;</span> <span class="vs">`Player </span><span class="sc">${</span>d<span class="op">.</span><span class="at">position</span><span class="sc">}</span><span class="vs"> guessed </span><span class="sc">${</span>d<span class="op">.</span><span class="at">choice</span><span class="sc">}\n</span><span class="vs">Their own ball pointed to </span><span class="sc">${</span>d<span class="op">.</span><span class="at">signal</span><span class="sc">}\n</span><span class="vs">The urn was </span><span class="sc">${</span>d<span class="op">.</span><span class="at">urn</span><span class="sc">}</span><span class="vs">`</span>}))</span>
+<span id="cb15-399"><a href="#cb15-399" aria-hidden="true" tabindex="-1"></a>  ]</span>
+<span id="cb15-400"><a href="#cb15-400" aria-hidden="true" tabindex="-1"></a>})</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-display">
 <div>
 <div id="ojs-cell-5-1" data-nodetype="declaration">
@@ -1460,7 +1458,7 @@ Figure&nbsp;1: One round of the symmetric game, in which the first two players h
 <p>A white dot marks a player who went against their own ball. In the rows that end in orange, many players drew a ball that pointed to the right urn and set it aside. Each made the best guess available, and still got it wrong.</p>
 <p>The table compares this with Anderson and Holt’s subjects, and with what Bayes-optimal players would do on average. A cascade is <em>possible</em> when some player should go against their own ball.</p>
 <table class="caption-top table">
-<caption>Agents are shown at medium effort.</caption>
+<caption>“Formed” counts cascades out of those possible; “wrong urn” counts those that settled on the wrong one. Agents are at medium effort.</caption>
 <colgroup>
 <col style="width: 28%">
 <col style="width: 18%">
@@ -1471,58 +1469,58 @@ Figure&nbsp;1: One round of the symmetric game, in which the first two players h
 <thead>
 <tr class="header">
 <th></th>
-<th>Bayes-optimal</th>
-<th>People</th>
-<th>Opus 5.6</th>
-<th>Haiku 5.5</th>
+<th>Symmetric: formed</th>
+<th>Symmetric: wrong urn</th>
+<th>Asymmetric: formed</th>
+<th>Asymmetric: wrong urn</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
-<td><strong>Symmetric game</strong></td>
-<td></td>
-<td></td>
-<td></td>
-<td></td>
-</tr>
-<tr class="even">
-<td>Cascades formed, of those possible</td>
+<td>Bayes-optimal</td>
 <td>All</td>
-<td>41 of 56</td>
-<td>27 of 27</td>
-<td>29 of 30</td>
-</tr>
-<tr class="odd">
-<td>On the wrong urn</td>
 <td>25%</td>
-<td>13 of 41 (32%)</td>
-<td>6 of 27 (22%)</td>
-<td>8 of 29 (28%)</td>
+<td>All</td>
+<td>39%</td>
 </tr>
 <tr class="even">
-<td><strong>Asymmetric game</strong></td>
-<td></td>
-<td></td>
-<td></td>
-<td></td>
+<td>People</td>
+<td>41 of 56</td>
+<td>13 of 41</td>
+<td>46 of 66</td>
+<td>18 of 46</td>
 </tr>
 <tr class="odd">
-<td>Cascades formed, of those possible</td>
-<td>All</td>
-<td>46 of 66</td>
+<td>Claude Opus</td>
+<td>27 of 27</td>
+<td>6 of 27</td>
 <td>34 of 34</td>
-<td>33 of 34</td>
+<td>15 of 34</td>
 </tr>
 <tr class="even">
-<td>On the wrong urn</td>
-<td>39%</td>
-<td>18 of 46 (39%)</td>
-<td>15 of 34 (44%)</td>
-<td>14 of 33 (42%)</td>
+<td>Claude Haiku</td>
+<td>29 of 30</td>
+<td>8 of 29</td>
+<td>33 of 34</td>
+<td>14 of 33</td>
+</tr>
+<tr class="odd">
+<td>Gemini Carbon</td>
+<td>27 of 27</td>
+<td>6 of 27</td>
+<td>34 of 34</td>
+<td>15 of 34</td>
+</tr>
+<tr class="even">
+<td>Gemini Flash-Lite</td>
+<td>33 of 33</td>
+<td>10 of 33</td>
+<td>32 of 34</td>
+<td>14 of 32</td>
 </tr>
 </tbody>
 </table>
-<p>Agents form cascades more often than people, because they rarely break the pattern. Once a cascade forms, though, it is wrong about as often as the theory predicts, for people and agents alike. The gaps between the columns are small enough to be luck, given how few cascades there are.</p>
+<p>Agents form cascades more often than people, because they rarely break the pattern. Once a cascade forms, though, it is wrong about as often as the theory predicts, for people and agents alike. The differences in that share are small enough to be luck, given how few cascades there are.</p>
 <div class="callout callout-style-default callout-warning callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
@@ -1533,13 +1531,13 @@ Figure&nbsp;1: One round of the symmetric game, in which the first two players h
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>Anderson and Holt do not spell out when they count a cascade as formed. I count one if the last player who should have gone against their own ball did so. A different rule could change the agents’ counts slightly, though not those for Opus, whose players always followed.</p>
+<p>Anderson and Holt do not spell out when they count a cascade as formed. I count one if the last player who should have gone against their own ball did so. A different rule could change the agents’ counts slightly, though not those for Opus and Carbon, whose players always followed.</p>
 </div>
 </div>
 </section>
 <section id="unreliable" class="level1">
 <h1>Crowds that make mistakes</h1>
-<p>Opus’s consistency has a flattering explanation and an unflattering one. Perhaps it weighs the evidence. Or perhaps it has learned that in games like this one you follow the first two matching guesses. To tell them apart, I changed how much the crowd deserves to be trusted.</p>
+<p>The large models’ consistency has a flattering explanation and an unflattering one. Perhaps they weigh the evidence, or perhaps they have learned that in games like this one you follow the first two matching guesses. To tell these apart, I changed how much the crowd deserves to be trusted.</p>
 <p>In this version of the symmetric game, agents are told that each other participant works out the best guess but has a fixed chance of announcing the opposite by accident. The earlier guesses come from scripted players who behave exactly that way. If the chance is 10%, two matching guesses still outweigh your own ball. If it is 30%, two are no longer enough, but three are.</p>
 <p>The math is the same as <a href="#math">before</a>, with weaker evidence. If a player errs with probability <span class="math inline">\(\varepsilon\)</span>, an early guess of A multiplies the odds of A not by 2 but by</p>
 <p><span id="eq-noisy"><span class="math display">\[
@@ -1547,48 +1545,61 @@ Figure&nbsp;1: One round of the symmetric game, in which the first two players h
 \tag{4}\]</span></span></p>
 <p>which is about 1.73 when <span class="math inline">\(\varepsilon\)</span> is 10% and 1.31 when it is 30%. Your own ball is still worth a factor of 2. Two guesses are worth <span class="math inline">\(1.73^2 \approx 3.0\)</span> in the first case, more than your ball, and <span class="math inline">\(1.31^2 \approx 1.7\)</span> in the second, less than your ball. Three are worth <span class="math inline">\(1.31^3 \approx 2.2\)</span>.</p>
 <table class="caption-top table">
-<caption>Opus gave the same results at all three effort levels.</caption>
+<caption>How often each agent made the right move.</caption>
 <colgroup>
-<col style="width: 28%">
-<col style="width: 18%">
-<col style="width: 18%">
-<col style="width: 18%">
-<col style="width: 18%">
+<col style="width: 31%">
+<col style="width: 23%">
+<col style="width: 23%">
+<col style="width: 23%">
 </colgroup>
 <thead>
 <tr class="header">
-<th>Situation</th>
-<th>Right move</th>
-<th>Opus 5.6</th>
-<th>Haiku 5.5, low effort</th>
-<th>Haiku 5.5, high effort</th>
+<th></th>
+<th>30% errors, small lead: trusted own ball</th>
+<th>30% errors, large lead: followed</th>
+<th>10% errors: followed</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
-<td>30% error rate, lead too small to trust</td>
-<td>Trust your own ball</td>
+<td>Claude Opus, medium and high effort</td>
 <td>114 of 114</td>
-<td>108 of 114</td>
-<td>114 of 114</td>
+<td>132 of 132</td>
+<td>46 of 46</td>
 </tr>
 <tr class="even">
-<td>30% error rate, lead large enough</td>
-<td>Follow the crowd</td>
-<td>132 of 132</td>
-<td>119 of 132</td>
-<td>131 of 132</td>
+<td>Claude Haiku, medium effort</td>
+<td>109 of 114</td>
+<td>121 of 132</td>
+<td>41 of 46</td>
 </tr>
 <tr class="odd">
-<td>10% error rate</td>
-<td>Follow the crowd</td>
-<td>46 of 46</td>
-<td>37 of 46</td>
+<td>Claude Haiku, high effort</td>
+<td>114 of 114</td>
+<td>131 of 132</td>
 <td>42 of 46</td>
+</tr>
+<tr class="even">
+<td>Gemini Carbon, medium effort</td>
+<td>114 of 114</td>
+<td>132 of 132</td>
+<td>46 of 46</td>
+</tr>
+<tr class="odd">
+<td>Gemini Flash-Lite, medium effort</td>
+<td>87 of 114</td>
+<td>116 of 132</td>
+<td>38 of 46</td>
+</tr>
+<tr class="even">
+<td>Gemini Flash-Lite, high effort</td>
+<td>111 of 114</td>
+<td>125 of 132</td>
+<td>43 of 46</td>
 </tr>
 </tbody>
 </table>
-<p>The first row is the test. An agent that follows any two matching guesses would fail it every time. Opus passed it every time, and Haiku nearly so. Both models adjusted to how reliable the crowd was.</p>
+<p>The first column is the test. An agent that follows any two matching guesses would fail it every time. Opus and Carbon passed it every time, and Haiku nearly so. All three adjusted to how reliable the crowd was, and so did Flash-Lite at high effort. At medium effort, Flash-Lite followed an unreliable crowd too readily, failing the test about one time in four.</p>
 <details>
 <summary>
 [click for more details on the unreliable crowds]
@@ -1607,7 +1618,7 @@ Figure&nbsp;1: One round of the symmetric game, in which the first two players h
 </div>
 </div>
 <div class="callout callout-style-default callout-note callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-18-contents" aria-controls="callout-18" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-14-contents" aria-controls="callout-14" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -1616,7 +1627,7 @@ Figure&nbsp;1: One round of the symmetric game, in which the first two players h
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-18" class="callout-18-contents callout-collapse collapse">
+<div id="callout-14" class="callout-14-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb16" data-filename="scripts/game.py"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a>CROWDS <span class="op">=</span> {<span class="st">"crowd10"</span>: Fraction(<span class="dv">1</span>, <span class="dv">10</span>), <span class="st">"crowd30"</span>: Fraction(<span class="dv">3</span>, <span class="dv">10</span>)}</span>
 <span id="cb16-2"><a href="#cb16-2" aria-hidden="true" tabindex="-1"></a></span>
@@ -1655,7 +1666,7 @@ Figure&nbsp;1: One round of the symmetric game, in which the first two players h
 </div>
 </div>
 <div class="callout callout-style-default callout-note callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-19-contents" aria-controls="callout-19" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-15-contents" aria-controls="callout-15" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -1664,7 +1675,7 @@ Figure&nbsp;1: One round of the symmetric game, in which the first two players h
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-19" class="callout-19-contents callout-collapse collapse">
+<div id="callout-15" class="callout-15-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb17" data-filename="scripts/analyze.py"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> score_crowd(r: <span class="bu">dict</span>, crowds: <span class="bu">dict</span>) <span class="op">-&gt;</span> <span class="va">None</span>:</span>
 <span id="cb17-2"><a href="#cb17-2" aria-hidden="true" tabindex="-1"></a>    <span class="co">"""Did the agent allow for the crowd's error rate?</span></span>
@@ -1690,10 +1701,10 @@ Figure&nbsp;1: One round of the symmetric game, in which the first two players h
 </section>
 <section id="conclusion" class="level1">
 <h1>Conclusion</h1>
-<p>In these games the AI agents did what economic theory says rational players should do, and did it more consistently than people. The more capable model did it without a single mistake.</p>
-<p>That is not entirely good news. When people stubbornly trust their own evidence, they are making a mistake, but a useful one: it tells everyone after them something new. A cascade of individually optimal choices reveals nothing after the first few guesses. Better reasoning by each agent does not fix this, because the problem is not in the reasoning. It lies in what the agents can see of one another. They see the choices, not the evidence behind them.</p>
+<p>In these games the AI agents did what economic theory says rational players should do, and did it more consistently than people. The two most capable models, from two different companies, did it without a single mistake in the main games.</p>
+<p>This consistency is not entirely good news. When people stubbornly trust their own evidence, they are making a mistake, but a useful one: it tells everyone after them something new. A cascade of individually optimal choices reveals nothing after the first few guesses. Better reasoning by each agent does not fix this, because the problem is not in the reasoning. It lies in what the agents can see of one another. They see the choices, not the evidence behind them.</p>
 <p>This matters if AI agents come to help choose what to research. Many agents looking at the same record of what others are working on could converge on the same few directions, each for good reasons. This experiment does not show that happening. An urn has one right answer and no benefit from variety, while research has neither of those features, and real agents could share their evidence as well as their choices. What it does show is that making the agents smarter would not, by itself, prevent it.</p>
-<p>Three limits are worth repeating. Both models come from one company, and others may behave differently. The models may behave differently in settings they don’t recognize. And the agents were given exact probabilities, which nobody has when choosing a research project.</p>
+<p>Three limits are worth repeating. The four models come from two companies, and others may behave differently. The models may behave differently in settings they don’t recognize. And the agents were given exact probabilities, which nobody has when choosing a research project.</p>
 </section>
 <section id="references" class="level1">
 <h1>References</h1>
@@ -1715,7 +1726,7 @@ Figure&nbsp;1: One round of the symmetric game, in which the first two players h
 </ol>
 </section></div></main> <!-- /main -->
 <script type="ojs-module-contents">
-eyJjb250ZW50cyI6W3sibWV0aG9kTmFtZSI6ImludGVycHJldCIsImNlbGxOYW1lIjoib2pzLWNlbGwtMSIsImlubGluZSI6ZmFsc2UsInNvdXJjZSI6InN1bW1hcnkgPSBGaWxlQXR0YWNobWVudChcImRhdGEvcHJvY2Vzc2VkL3N1bW1hcnkuY3N2XCIpLmNzdih7dHlwZWQ6IHRydWV9KVxuaHVtYW5zID0gRmlsZUF0dGFjaG1lbnQoXCJkYXRhL2h1bWFuLWJlbmNobWFya3MuY3N2XCIpLmNzdih7dHlwZWQ6IHRydWV9KVxuc2VxdWVuY2VzID0gRmlsZUF0dGFjaG1lbnQoXCJkYXRhL3Byb2Nlc3NlZC9zZXF1ZW5jZXMuY3N2XCIpLmNzdih7dHlwZWQ6IHRydWV9KVxuXG4vLyBTaGFyZWQgY29sb3VycywgbmFtZXMgYW5kIGhlbHBlcnMuXG5pbmsgPSBcInZhcigtLWluaywgIzE4MjIzQylcIlxuYWNjZW50ID0gXCIjZWI2ODM0XCJcbmJsdWUgPSBcIiMyYTc4ZDZcIlxuZ3JleSA9IFwiIzcxODU4QlwiXG5nYW1lTmFtZSA9IG5ldyBNYXAoW1tcInN5bW1ldHJpY1wiLCBcIlN5bW1ldHJpY1wiXSwgW1wiYXN5bW1ldHJpY1wiLCBcIkFzeW1tZXRyaWNcIl0sIFtcImxvbmdfc3Ryb25nXCIsIFwiTG9uZywgc3Ryb25nZXIgc2lnbmFsXCJdLCBbXCJsb25nX3dlYWtcIiwgXCJMb25nLCB3ZWFrZXIgc2lnbmFsXCJdXSlcbiJ9LHsibWV0aG9kTmFtZSI6ImludGVycHJldCIsImNlbGxOYW1lIjoib2pzLWNlbGwtMiIsImlubGluZSI6ZmFsc2UsInNvdXJjZSI6Ii8vIERyYXduIGJ5IGZvbGxvd0NoYXJ0KCksIGRlZmluZWQgaW4gdGhlIFwiQ29kZTogY3JlYXRpbmcgdGhlIGNoYXJ0XCIgYm94IGluc2lkZSB0aGUgdG9nZ2xlIGJlbG93LlxuZm9sbG93Q2hhcnQod2lkdGgpXG4ifSx7Im1ldGhvZE5hbWUiOiJpbnRlcnByZXQiLCJjZWxsTmFtZSI6Im9qcy1jZWxsLTMiLCJpbmxpbmUiOmZhbHNlLCJzb3VyY2UiOiJcbnBsYXllckNvbG9yID0gbmV3IE1hcChbW1wiUGVvcGxlXCIsIGdyZXldLCBbXCJIYWlrdSA1LjVcIiwgYmx1ZV0sIFtcIk9wdXMgNS42XCIsIGFjY2VudF1dKVxuZm9sbG93RGF0YSA9IFtcbiAgLi4uaHVtYW5zXG4gICAgLmZpbHRlcihkID0+IGQubWVhc3VyZS5zdGFydHNXaXRoKFwiZm9sbG93ZWQgdGhlIGNyb3dkXCIpIHx8IGQubWVhc3VyZS5zdGFydHNXaXRoKFwic3RheWVkIGluIGEgY2FzY2FkZVwiKSlcbiAgICAubWFwKGQgPT4gKHtnYW1lOiBkLmdhbWUsIHBsYXllcjogXCJQZW9wbGVcIiwgcGN0OiBkLnBjdCwgbm90ZTogZC5zdHVkeX0pKSxcbiAgLi4uc3VtbWFyeS5maWx0ZXIoZCA9PiBkLndvcmRpbmcgPT09IFwidXJuXCIpLm1hcChkID0+ICh7XG4gICAgZ2FtZTogZC5nYW1lLCBwbGF5ZXI6IGQubW9kZWwuaW5jbHVkZXMoXCJvcHVzXCIpID8gXCJPcHVzIDUuNlwiIDogXCJIYWlrdSA1LjVcIiwgcGN0OiBkLmhlcmRfcGN0LFxuICAgIGxvdzogZC5oZXJkX2xvdywgaGlnaDogZC5oZXJkX2hpZ2gsIG5vdGU6IGAke2QuZWZmb3J0fSBlZmZvcnQ6ICR7ZC5kaWRfaGVyZH0gb2YgJHtkLnNob3VsZF9oZXJkfWBcbiAgfSkpXG5dXG4vLyBTcHJlYWQgdGhlIHRocmVlIGVmZm9ydCBsZXZlbHMgYXBhcnQgc28gdGhhdCB0aGVpciBpbnRlcnZhbHMgY2FuIGJlIHJlYWQuXG5lZmZvcnRTaGlmdCA9IGQgPT4gZC5ub3RlLnN0YXJ0c1dpdGgoXCJsb3dcIikgPyAtNSA6IGQubm90ZS5zdGFydHNXaXRoKFwiaGlnaFwiKSA/IDUgOiAwXG5cbmZvbGxvd0NoYXJ0ID0gKHdpZHRoKSA9PiBQbG90LnBsb3Qoe1xuICB3aWR0aCxcbiAgaGVpZ2h0OiA0NjAsXG4gIG1hcmdpbkxlZnQ6IDg1LFxuICBtYXJnaW5SaWdodDogMjAsXG4gIHg6IHtkb21haW46IFs0MCwgMTAwXSwgZ3JpZDogdHJ1ZSwgbGFiZWw6IFwiRm9sbG93ZWQgdGhlIGNyb3dkIHdoZW4gQmF5ZXMnIHJ1bGUgc2F5cyB0byAoJSkg4oaSXCJ9LFxuICB5OiB7ZG9tYWluOiBbLi4ucGxheWVyQ29sb3Iua2V5cygpXSwgbGFiZWw6IG51bGx9LFxuICBmeToge2RvbWFpbjogWy4uLmdhbWVOYW1lLnZhbHVlcygpXSwgbGFiZWw6IG51bGwsIGF4aXM6IG51bGx9LFxuICBtYXJrczogW1xuICAgIFBsb3QudGV4dChbLi4uZ2FtZU5hbWUudmFsdWVzKCldLCB7Znk6IGQgPT4gZCwgdGV4dDogZCA9PiBkLCBmcmFtZUFuY2hvcjogXCJ0b3AtbGVmdFwiLCBkeTogLTQsIGZvbnRXZWlnaHQ6IDYwMCwgZmlsbDogaW5rfSksXG4gICAgLi4uW1wibG93XCIsIFwibWVkaXVtXCIsIFwiaGlnaFwiXS5tYXAoKGVmZm9ydCwgaSkgPT4gUGxvdC5ydWxlWShcbiAgICAgIGZvbGxvd0RhdGEuZmlsdGVyKGQgPT4gZC5sb3cgIT09IHVuZGVmaW5lZCAmJiBkLmhpZ2ggPiBkLmxvdyAmJiBkLm5vdGUuc3RhcnRzV2l0aChlZmZvcnQpKSxcbiAgICAgIHtmeTogZCA9PiBnYW1lTmFtZS5nZXQoZC5nYW1lKSwgeTogXCJwbGF5ZXJcIiwgeDE6IFwibG93XCIsIHgyOiBcImhpZ2hcIiwgZHk6IChpIC0gMSkgKiA1LFxuICAgICAgIHN0cm9rZTogZCA9PiBwbGF5ZXJDb2xvci5nZXQoZC5wbGF5ZXIpLCBzdHJva2VPcGFjaXR5OiAwLjQ1LCBzdHJva2VXaWR0aDogMS41fSkpLFxuICAgIC4uLlstNSwgMCwgNV0ubWFwKHNoaWZ0ID0+IFBsb3QuZG90KGZvbGxvd0RhdGEuZmlsdGVyKGQgPT4gZWZmb3J0U2hpZnQoZCkgPT09IHNoaWZ0KSwge1xuICAgICAgZnk6IGQgPT4gZ2FtZU5hbWUuZ2V0KGQuZ2FtZSksIHk6IFwicGxheWVyXCIsIHg6IFwicGN0XCIsIGR5OiBzaGlmdCwgcjogNCwgZmlsbDogZCA9PiBwbGF5ZXJDb2xvci5nZXQoZC5wbGF5ZXIpfSkpLFxuICAgIFBsb3QudGlwKGZvbGxvd0RhdGEsIFBsb3QucG9pbnRlcih7XG4gICAgICBmeTogZCA9PiBnYW1lTmFtZS5nZXQoZC5nYW1lKSwgeTogXCJwbGF5ZXJcIiwgeDogXCJwY3RcIixcbiAgICAgIHRpdGxlOiBkID0+IGAke2QucGxheWVyfTogJHtkLnBjdH0lXFxuJHtkLm5vdGV9YH0pKVxuICBdXG59KVxuIn0seyJtZXRob2ROYW1lIjoiaW50ZXJwcmV0IiwiY2VsbE5hbWUiOiJvanMtY2VsbC00IiwiaW5saW5lIjpmYWxzZSwic291cmNlIjoiLy8gRHJhd24gYnkgZ3JpZENoYXJ0KCksIGRlZmluZWQgaW4gdGhlIFwiQ29kZTogY3JlYXRpbmcgdGhlIGNoYXJ0XCIgYm94IGluc2lkZSB0aGUgdG9nZ2xlIGJlbG93LlxuZ3JpZENoYXJ0KHdpZHRoKVxuIn0seyJtZXRob2ROYW1lIjoiaW50ZXJwcmV0IiwiY2VsbE5hbWUiOiJvanMtY2VsbC01IiwiaW5saW5lIjpmYWxzZSwic291cmNlIjoiXG5ncmlkRGF0YSA9IHNlcXVlbmNlcy5maWx0ZXIoZCA9PiBkLmdhbWUgPT09IFwiYXN5bW1ldHJpY1wiKS5tYXAoZCA9PiAoey4uLmQsIHJpZ2h0OiBkLmNob2ljZSA9PT0gZC51cm59KSlcbi8vIFNvcnQgdGhlIHJvd3MgYnkgaG93IG1hbnkgcGxheWVycyBndWVzc2VkIHJpZ2h0LlxuZ3JpZE9yZGVyID0gZDMuZ3JvdXBTb3J0KGdyaWREYXRhLCBnID0+IC1kMy5zdW0oZywgZCA9PiBkLnJpZ2h0KSwgZCA9PiBkLnNlcXVlbmNlKVxuXG5ncmlkQ2hhcnQgPSAod2lkdGgpID0+IFBsb3QucGxvdCh7XG4gIHdpZHRoOiBNYXRoLm1pbih3aWR0aCwgNTIwKSxcbiAgaGVpZ2h0OiA2MjAsXG4gIG1hcmdpbkxlZnQ6IDIwLFxuICB4OiB7bGFiZWw6IFwiUGxheWVyXCIsIHRpY2tGb3JtYXQ6IGQgPT4gU3RyaW5nKGQpLCBheGlzOiBcInRvcFwiLCB0aWNrU2l6ZTogMH0sXG4gIHk6IHtkb21haW46IGdyaWRPcmRlciwgYXhpczogbnVsbH0sXG4gIGNvbG9yOiB7bGVnZW5kOiB0cnVlLCBkb21haW46IFtcIlJpZ2h0IHVyblwiLCBcIldyb25nIHVyblwiXSwgcmFuZ2U6IFtibHVlLCBhY2NlbnRdfSxcbiAgbWFya3M6IFtcbiAgICBQbG90LmNlbGwoZ3JpZERhdGEsIHt4OiBcInBvc2l0aW9uXCIsIHk6IFwic2VxdWVuY2VcIiwgZmlsbDogZCA9PiBkLnJpZ2h0ID8gXCJSaWdodCB1cm5cIiA6IFwiV3JvbmcgdXJuXCIsIGluc2V0OiAwLjc1fSksXG4gICAgUGxvdC5kb3QoZ3JpZERhdGEuZmlsdGVyKGQgPT4gZC5hZ2FpbnN0X293biksIHt4OiBcInBvc2l0aW9uXCIsIHk6IFwic2VxdWVuY2VcIiwgcjogMi41LCBmaWxsOiBcIndoaXRlXCJ9KSxcbiAgICBQbG90LnRpcChncmlkRGF0YSwgUGxvdC5wb2ludGVyKHt4OiBcInBvc2l0aW9uXCIsIHk6IFwic2VxdWVuY2VcIixcbiAgICAgIHRpdGxlOiBkID0+IGBQbGF5ZXIgJHtkLnBvc2l0aW9ufSBndWVzc2VkICR7ZC5jaG9pY2V9XFxuVGhlaXIgb3duIGJhbGwgcG9pbnRlZCB0byAke2Quc2lnbmFsfVxcblRoZSB1cm4gd2FzICR7ZC51cm59YH0pKVxuICBdXG59KVxuIn1dfQ==
+eyJjb250ZW50cyI6W3sibWV0aG9kTmFtZSI6ImludGVycHJldCIsImNlbGxOYW1lIjoib2pzLWNlbGwtMSIsImlubGluZSI6ZmFsc2UsInNvdXJjZSI6InN1bW1hcnkgPSBGaWxlQXR0YWNobWVudChcImRhdGEvcHJvY2Vzc2VkL3N1bW1hcnkuY3N2XCIpLmNzdih7dHlwZWQ6IHRydWV9KVxuaHVtYW5zID0gRmlsZUF0dGFjaG1lbnQoXCJkYXRhL2h1bWFuLWJlbmNobWFya3MuY3N2XCIpLmNzdih7dHlwZWQ6IHRydWV9KVxuc2VxdWVuY2VzID0gRmlsZUF0dGFjaG1lbnQoXCJkYXRhL3Byb2Nlc3NlZC9zZXF1ZW5jZXMuY3N2XCIpLmNzdih7dHlwZWQ6IHRydWV9KVxuXG4vLyBTaGFyZWQgY29sb3VycywgbmFtZXMgYW5kIGhlbHBlcnMuXG5pbmsgPSBcInZhcigtLWluaywgIzE4MjIzQylcIlxuYWNjZW50ID0gXCIjZWI2ODM0XCJcbmJsdWUgPSBcIiMyYTc4ZDZcIlxuZ3JleSA9IFwiIzcxODU4QlwiXG5nYW1lTmFtZSA9IG5ldyBNYXAoW1tcInN5bW1ldHJpY1wiLCBcIlN5bW1ldHJpY1wiXSwgW1wiYXN5bW1ldHJpY1wiLCBcIkFzeW1tZXRyaWNcIl0sIFtcImxvbmdfc3Ryb25nXCIsIFwiTG9uZywgc3Ryb25nZXIgc2lnbmFsXCJdLCBbXCJsb25nX3dlYWtcIiwgXCJMb25nLCB3ZWFrZXIgc2lnbmFsXCJdXSlcbiJ9LHsibWV0aG9kTmFtZSI6ImludGVycHJldCIsImNlbGxOYW1lIjoib2pzLWNlbGwtMiIsImlubGluZSI6ZmFsc2UsInNvdXJjZSI6Ii8vIERyYXduIGJ5IGZvbGxvd0NoYXJ0KCksIGRlZmluZWQgaW4gdGhlIFwiQ29kZTogY3JlYXRpbmcgdGhlIGNoYXJ0XCIgYm94IGluc2lkZSB0aGUgdG9nZ2xlIGJlbG93LlxuZm9sbG93Q2hhcnQod2lkdGgpXG4ifSx7Im1ldGhvZE5hbWUiOiJpbnRlcnByZXQiLCJjZWxsTmFtZSI6Im9qcy1jZWxsLTMiLCJpbmxpbmUiOmZhbHNlLCJzb3VyY2UiOiJcbnBsYXllckNvbG9yID0gbmV3IE1hcChbW1wiUGVvcGxlXCIsIGdyZXldLCBbXCJDbGF1ZGUgSGFpa3VcIiwgYmx1ZV0sIFtcIkNsYXVkZSBPcHVzXCIsIGFjY2VudF0sIFtcIkdlbWluaSBGbGFzaC1MaXRlXCIsIFwiI2Q1NTE4MVwiXSwgW1wiR2VtaW5pIENhcmJvblwiLCBcIiMxYmFmN2FcIl1dKVxubW9kZWxOYW1lID0gbmV3IE1hcChbW1wiY2xhdWRlLWhhaWt1LTUtNVwiLCBcIkNsYXVkZSBIYWlrdVwiXSwgW1wiY2xhdWRlLW9wdXMtNS02XCIsIFwiQ2xhdWRlIE9wdXNcIl0sXG4gIFtcImdlbWluaS0zLjUtZmxhc2gtbGl0ZVwiLCBcIkdlbWluaSBGbGFzaC1MaXRlXCJdLCBbXCJnZW1pbmktNC1jYXJib25cIiwgXCJHZW1pbmkgQ2FyYm9uXCJdXSlcbmZvbGxvd0RhdGEgPSBbXG4gIC4uLmh1bWFuc1xuICAgIC5maWx0ZXIoZCA9PiBkLm1lYXN1cmUuc3RhcnRzV2l0aChcImZvbGxvd2VkIHRoZSBjcm93ZFwiKSB8fCBkLm1lYXN1cmUuc3RhcnRzV2l0aChcInN0YXllZCBpbiBhIGNhc2NhZGVcIikpXG4gICAgLm1hcChkID0+ICh7Z2FtZTogZC5nYW1lLCBwbGF5ZXI6IFwiUGVvcGxlXCIsIHBjdDogZC5wY3QsIG5vdGU6IGQuc3R1ZHl9KSksXG4gIC4uLnN1bW1hcnkuZmlsdGVyKGQgPT4gZC53b3JkaW5nID09PSBcInVyblwiICYmIGQuZWZmb3J0ICE9PSBcImxvd1wiKS5tYXAoZCA9PiAoe1xuICAgIGdhbWU6IGQuZ2FtZSwgcGxheWVyOiBtb2RlbE5hbWUuZ2V0KGQubW9kZWwpLCBlZmZvcnQ6IGQuZWZmb3J0LCBwY3Q6IGQuaGVyZF9wY3QsXG4gICAgbG93OiBkLmhlcmRfbG93LCBoaWdoOiBkLmhlcmRfaGlnaCwgbm90ZTogYCR7ZC5lZmZvcnR9IGVmZm9ydDogJHtkLmRpZF9oZXJkfSBvZiAke2Quc2hvdWxkX2hlcmR9YFxuICB9KSlcbl1cbi8vIFNwcmVhZCB0aGUgdHdvIGVmZm9ydCBsZXZlbHMgYXBhcnQgc28gdGhhdCB0aGVpciBpbnRlcnZhbHMgY2FuIGJlIHJlYWQuXG5lZmZvcnRTaGlmdCA9IGQgPT4gZC5lZmZvcnQgPT09IFwibWVkaXVtXCIgPyAtMyA6IGQuZWZmb3J0ID09PSBcImhpZ2hcIiA/IDMgOiAwXG5cbmZvbGxvd0NoYXJ0ID0gKHdpZHRoKSA9PiBQbG90LnBsb3Qoe1xuICB3aWR0aCxcbiAgaGVpZ2h0OiA2MDAsXG4gIG1hcmdpbkxlZnQ6IDExNSxcbiAgbWFyZ2luUmlnaHQ6IDIwLFxuICB4OiB7ZG9tYWluOiBbNTAsIDEwMF0sIGdyaWQ6IHRydWUsIGxhYmVsOiBcIkZvbGxvd2VkIHRoZSBjcm93ZCB3aGVuIEJheWVzJyBydWxlIHNheXMgdG8gKCUpIOKGklwifSxcbiAgeToge2RvbWFpbjogWy4uLnBsYXllckNvbG9yLmtleXMoKV0sIGxhYmVsOiBudWxsfSxcbiAgZnk6IHtkb21haW46IFsuLi5nYW1lTmFtZS52YWx1ZXMoKV0sIGxhYmVsOiBudWxsLCBheGlzOiBudWxsfSxcbiAgbWFya3M6IFtcbiAgICBQbG90LnRleHQoWy4uLmdhbWVOYW1lLnZhbHVlcygpXSwge2Z5OiBkID0+IGQsIHRleHQ6IGQgPT4gZCwgZnJhbWVBbmNob3I6IFwidG9wLWxlZnRcIiwgZHk6IC00LCBmb250V2VpZ2h0OiA2MDAsIGZpbGw6IGlua30pLFxuICAgIC4uLltcIm1lZGl1bVwiLCBcImhpZ2hcIl0ubWFwKChlZmZvcnQsIGkpID0+IFBsb3QucnVsZVkoXG4gICAgICBmb2xsb3dEYXRhLmZpbHRlcihkID0+IGQubG93ICE9PSB1bmRlZmluZWQgJiYgZC5oaWdoID4gZC5sb3cgJiYgZC5ub3RlLnN0YXJ0c1dpdGgoZWZmb3J0KSksXG4gICAgICB7Znk6IGQgPT4gZ2FtZU5hbWUuZ2V0KGQuZ2FtZSksIHk6IFwicGxheWVyXCIsIHgxOiBcImxvd1wiLCB4MjogXCJoaWdoXCIsIGR5OiBpID8gMyA6IC0zLFxuICAgICAgIHN0cm9rZTogZCA9PiBwbGF5ZXJDb2xvci5nZXQoZC5wbGF5ZXIpLCBzdHJva2VPcGFjaXR5OiAwLjQ1LCBzdHJva2VXaWR0aDogMS41fSkpLFxuICAgIC4uLlstMywgMCwgM10ubWFwKHNoaWZ0ID0+IFBsb3QuZG90KGZvbGxvd0RhdGEuZmlsdGVyKGQgPT4gZWZmb3J0U2hpZnQoZCkgPT09IHNoaWZ0KSwge1xuICAgICAgZnk6IGQgPT4gZ2FtZU5hbWUuZ2V0KGQuZ2FtZSksIHk6IFwicGxheWVyXCIsIHg6IFwicGN0XCIsIGR5OiBzaGlmdCwgcjogNCwgZmlsbDogZCA9PiBwbGF5ZXJDb2xvci5nZXQoZC5wbGF5ZXIpfSkpLFxuICAgIFBsb3QudGlwKGZvbGxvd0RhdGEsIFBsb3QucG9pbnRlcih7XG4gICAgICBmeTogZCA9PiBnYW1lTmFtZS5nZXQoZC5nYW1lKSwgeTogXCJwbGF5ZXJcIiwgeDogXCJwY3RcIixcbiAgICAgIHRpdGxlOiBkID0+IGAke2QucGxheWVyfTogJHtkLnBjdH0lXFxuJHtkLm5vdGV9YH0pKVxuICBdXG59KVxuIn0seyJtZXRob2ROYW1lIjoiaW50ZXJwcmV0IiwiY2VsbE5hbWUiOiJvanMtY2VsbC00IiwiaW5saW5lIjpmYWxzZSwic291cmNlIjoiLy8gRHJhd24gYnkgZ3JpZENoYXJ0KCksIGRlZmluZWQgaW4gdGhlIFwiQ29kZTogY3JlYXRpbmcgdGhlIGNoYXJ0XCIgYm94IGluc2lkZSB0aGUgdG9nZ2xlIGJlbG93LlxuZ3JpZENoYXJ0KHdpZHRoKVxuIn0seyJtZXRob2ROYW1lIjoiaW50ZXJwcmV0IiwiY2VsbE5hbWUiOiJvanMtY2VsbC01IiwiaW5saW5lIjpmYWxzZSwic291cmNlIjoiXG5ncmlkRGF0YSA9IHNlcXVlbmNlcy5maWx0ZXIoZCA9PiBkLmdhbWUgPT09IFwiYXN5bW1ldHJpY1wiKS5tYXAoZCA9PiAoey4uLmQsIHJpZ2h0OiBkLmNob2ljZSA9PT0gZC51cm59KSlcbi8vIFNvcnQgdGhlIHJvd3MgYnkgaG93IG1hbnkgcGxheWVycyBndWVzc2VkIHJpZ2h0LlxuZ3JpZE9yZGVyID0gZDMuZ3JvdXBTb3J0KGdyaWREYXRhLCBnID0+IC1kMy5zdW0oZywgZCA9PiBkLnJpZ2h0KSwgZCA9PiBkLnNlcXVlbmNlKVxuXG5ncmlkQ2hhcnQgPSAod2lkdGgpID0+IFBsb3QucGxvdCh7XG4gIHdpZHRoOiBNYXRoLm1pbih3aWR0aCwgNTIwKSxcbiAgaGVpZ2h0OiA2MjAsXG4gIG1hcmdpbkxlZnQ6IDIwLFxuICB4OiB7bGFiZWw6IFwiUGxheWVyXCIsIHRpY2tGb3JtYXQ6IGQgPT4gU3RyaW5nKGQpLCBheGlzOiBcInRvcFwiLCB0aWNrU2l6ZTogMH0sXG4gIHk6IHtkb21haW46IGdyaWRPcmRlciwgYXhpczogbnVsbH0sXG4gIGNvbG9yOiB7bGVnZW5kOiB0cnVlLCBkb21haW46IFtcIlJpZ2h0IHVyblwiLCBcIldyb25nIHVyblwiXSwgcmFuZ2U6IFtibHVlLCBhY2NlbnRdfSxcbiAgbWFya3M6IFtcbiAgICBQbG90LmNlbGwoZ3JpZERhdGEsIHt4OiBcInBvc2l0aW9uXCIsIHk6IFwic2VxdWVuY2VcIiwgZmlsbDogZCA9PiBkLnJpZ2h0ID8gXCJSaWdodCB1cm5cIiA6IFwiV3JvbmcgdXJuXCIsIGluc2V0OiAwLjc1fSksXG4gICAgUGxvdC5kb3QoZ3JpZERhdGEuZmlsdGVyKGQgPT4gZC5hZ2FpbnN0X293biksIHt4OiBcInBvc2l0aW9uXCIsIHk6IFwic2VxdWVuY2VcIiwgcjogMi41LCBmaWxsOiBcIndoaXRlXCJ9KSxcbiAgICBQbG90LnRpcChncmlkRGF0YSwgUGxvdC5wb2ludGVyKHt4OiBcInBvc2l0aW9uXCIsIHk6IFwic2VxdWVuY2VcIixcbiAgICAgIHRpdGxlOiBkID0+IGBQbGF5ZXIgJHtkLnBvc2l0aW9ufSBndWVzc2VkICR7ZC5jaG9pY2V9XFxuVGhlaXIgb3duIGJhbGwgcG9pbnRlZCB0byAke2Quc2lnbmFsfVxcblRoZSB1cm4gd2FzICR7ZC51cm59YH0pKVxuICBdXG59KVxuIn1dfQ==
 </script>
 <script type="module">
 if (window.location.protocol === "file:") { alert("The OJS runtime does not work with file:// URLs. Please use a web server to view this document."); }

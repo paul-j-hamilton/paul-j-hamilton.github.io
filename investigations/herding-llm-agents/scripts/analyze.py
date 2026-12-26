@@ -19,8 +19,16 @@ from pathlib import Path
 
 from game import CROWDS, GAMES, bayes_choice, crowd_choice, public_odds
 
-PRICES = {"claude-haiku-5-5": (0.10e-6, 0.50e-6), "claude-opus-5-6": (4e-6, 20e-6)}   # dollars per token
+PRICES = {"claude-haiku-5-5": (0.10e-6, 0.50e-6), "claude-opus-5-6": (4e-6, 20e-6),      # dollars per token
+          "gemini-3.5-flash-lite": (0.30e-6, 2.50e-6), "gemini-4-carbon": (4e-6, 20e-6)}
+NAMES = {"claude-opus-5-6": "opus", "claude-haiku-5-5": "haiku",
+         "gemini-4-carbon": "carbon", "gemini-3.5-flash-lite": "flash"}
+# Too expensive to run in full. The pilot's few decisions are published but not analysed.
+PILOT_ONLY = ("gemini-4-carbon", "high")
+# The article compares these levels. Low effort was also run; it is in the tables but not in the article's totals.
+ARTICLE_EFFORTS = ("medium", "high")
 ROOT = Path(__file__).resolve().parents[1]
+RAW = [ROOT / "data" / "raw" / "decisions.jsonl", ROOT / "data" / "raw" / "decisions-gemini.jsonl"]
 
 
 GRID = ("claude-opus-5-6", "medium")       # the agents whose every choice is drawn in the article
@@ -68,10 +76,11 @@ def score_crowd(r: dict, crowds: dict) -> None:
 
 
 # --- snippet: summarise ---
-def summarise(path: Path) -> tuple[list[dict], list[dict], list[dict], list[dict]]:
+def summarise(decisions: list[dict]) -> tuple[list[dict], list[dict], list[dict], list[dict]]:
     sequences, crowds = defaultdict(dict), defaultdict(lambda: defaultdict(int))
-    for line in path.read_text().splitlines():
-        r = json.loads(line)
+    for r in decisions:
+        if (r["model"], r["effort"]) == PILOT_ONLY:
+            continue
         if r["wording"] in CROWDS:
             score_crowd(r, crowds)
             continue
@@ -197,13 +206,15 @@ def theory() -> dict[str, str]:
 
 
 # --- snippet: facts ---
-def write_facts(raw: Path, out: Path, summary: list[dict], crowd: list[dict]) -> None:
+def write_facts(rows: list[dict], out: Path, summary: list[dict], crowd: list[dict]) -> None:
     """Every number quoted in the article's text."""
-    rows = [json.loads(line) for line in raw.read_text().splitlines()]
-    names = {"claude-opus-5-6": "opus", "claude-haiku-5-5": "haiku"}
+    names = NAMES
     facts = {"decisions": f"{len(rows):,}", "bootstrap": "2,000"}
-    cost = sum(r["input_tokens"] * PRICES[r["model"]][0] + r["output_tokens"] * PRICES[r["model"]][1] for r in rows)
-    facts["cost"] = f"{cost:.0f}"
+    for company in ("claude", "gemini"):
+        mine = [r for r in rows if r["model"].startswith(company)]
+        cost = sum(r["input_tokens"] * PRICES[r["model"]][0] + r["output_tokens"] * PRICES[r["model"]][1] for r in mine)
+        facts |= {f"{company}_decisions": f"{len(mine):,}", f"{company}_cost": f"{cost:.0f}"}
+    facts["pilot_only_decisions"] = str(sum((r["model"], r["effort"]) == PILOT_ONLY for r in rows))
     facts.update(theory())
     for r in summary:
         key = f"{names[r['model']]}_{r['game']}_{r['wording']}_{r['effort']}"
@@ -215,7 +226,7 @@ def write_facts(raw: Path, out: Path, summary: list[dict], crowd: list[dict]) ->
         if r["cascades_formed"]:
             facts[f"{key}_reverse_pct"] = f"{100 * r['reverse_cascades'] / r['cascades_formed']:.0f}"
     for model, name in names.items():
-        mine = [r for r in summary if r["model"] == model]
+        mine = [r for r in summary if r["model"] == model and r["effort"] in ARTICLE_EFFORTS]
         facts[f"{name}_main_decisions"] = f"{sum(r['decisions'] for r in mine):,}"
         for column in ("ties", "tie_to_crowd", "ignored_crowd", "ignored_own"):
             facts[f"{name}_{column}"] = f"{sum(r[column] for r in mine):,}"
@@ -224,6 +235,8 @@ def write_facts(raw: Path, out: Path, summary: list[dict], crowd: list[dict]) ->
         facts[f"{name}_bayes_over_count"] = str(sum(r["bayes_over_count"] for r in mine))
         for effort in ("low", "medium", "high"):
             tokens = [r["output_tokens"] for r in rows if r["model"] == model and r["effort"] == effort]
+            if not tokens:
+                continue
             facts[f"{name}_tokens_{effort}"] = f"{sum(tokens) / len(tokens):,.0f}"
     for r in crowd:
         for column in CROWD_COLUMNS:
@@ -235,19 +248,20 @@ def write_facts(raw: Path, out: Path, summary: list[dict], crowd: list[dict]) ->
 
 
 def main() -> None:
-    raw = Path(sys.argv[1]) if len(sys.argv) > 1 else ROOT / "data" / "raw" / "decisions.jsonl"
+    raw = [Path(sys.argv[1])] if len(sys.argv) > 1 else RAW
+    rows = [json.loads(line) for path in raw for line in path.read_text().splitlines()]
     out = Path(sys.argv[2]) if len(sys.argv) > 2 else ROOT / "data" / "processed"
     out.mkdir(parents=True, exist_ok=True)
-    tables = summarise(raw)
-    if "output_tokens" in raw.read_text()[:2000]:       # scripted test players have no token counts
-        write_facts(raw, out, tables[0], tables[2])
-    for name, rows in zip(("summary", "by_lead", "crowds", "sequences"), tables):
-        if not rows:
+    tables = summarise(rows)
+    if "output_tokens" in rows[0]:       # scripted test players have no token counts
+        write_facts(rows, out, tables[0], tables[2])
+    for name, table in zip(("summary", "by_lead", "crowds", "sequences"), tables):
+        if not table:
             continue
         with (out / f"{name}.csv").open("w", newline="") as f:
-            writer = csv.DictWriter(f, rows[0], lineterminator="\n")
+            writer = csv.DictWriter(f, table[0], lineterminator="\n")
             writer.writeheader()
-            writer.writerows(rows)
+            writer.writerows(table)
 
 
 if __name__ == "__main__":
