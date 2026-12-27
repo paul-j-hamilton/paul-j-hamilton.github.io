@@ -8,223 +8,160 @@
 #
 options(scipen=999)
 
-confInt <- function(x, popMean){
-    
-    lb = t.test(x)$conf.int[1]
-    ub = t.test(x)$conf.int[2]
-    
-    return(result = lb <= popMean & popMean <= ub)
-}
+library(shiny)
+library(ggplot2)
+library(shinythemes)
+library(markdown)
 
+mu = 133
 stdev = mean(c(sqrt(2)*(0.5/qnorm(0.1, lower.tail=FALSE)),
                sqrt(5)*(0.5/qnorm(0.025, lower.tail=FALSE))))
 nSims = 100000
 
-library(shiny)
-library(ggplot2)
-library(shinythemes)
-library(dplyr)
-library(markdown)
+# Draw nSims samples of size n. Each column is one sample.
+draw_samples = function(n) matrix(rnorm(n*nSims, mu, stdev), n)
 
+# Share of values in each bin. Values beyond the ends are not drawn, but still count in the total.
+bin_shares = function(x, from, to, width){
+    breaks = seq(from, to, by = width)
+    counts = tabulate(findInterval(x, breaks), nbins = length(breaks))[-length(breaks)]
+    data.frame(mid = head(breaks, -1) + width/2, share = counts/length(x))
+}
 
-# Define UI for application that draws a histogram
+percent = function(x) paste0(formatC(x*100, format = "f", digits = 1), "%")
+
+plotTheme = theme_bw() +
+    theme(axis.text = element_text(size=12, color="black"),
+          plot.title = element_text(color="black", size=16, face="bold"),
+          plot.subtitle = element_text(size=13),
+          axis.title = element_text(color="black", size=13, face="bold"))
+
+# Define UI
 ui <- fluidPage(
 
     theme = shinytheme("paper"),
-    
+
+    # Keep the page from stretching on wide screens
+    style = "max-width: 1200px;",
+
     # Application title
     titlePanel("Statistics at Guinness"),
-    #br(),
     tabsetPanel(
-        
+
         tabPanel("Gosset's Dilemma", br(),
-                 column(6, style='border-right: 1px solid black',
-                        withMathJax(includeMarkdown("population_text.Rmd")),
-                        plotOutput("popDist")),
-                 column(6, #style='margin-bottom:30px;border:1px solid; padding: 10px;',
-                        withMathJax(includeMarkdown("sample_text.Rmd")),
-                        tabsetPanel(
-                            tabPanel("n = 2", br(), 
-                                fluidRow(
-                                    sidebarPanel(width = 4, 
-                                                 actionButton("sample2", paste("Collect samples"))),
-                                    htmlOutput("sample2Text")
-                                ),
-                                fluidRow(align="center",
-                                    tableOutput('sample2Table'),
-                                    
-                                ),
-                                fluidRow()
-                        ),
-                        tabPanel("n = 3", br(), 
-                                 fluidRow(
-                                     sidebarPanel(width = 4, 
-                                                  actionButton("sample3", paste("Collect samples"))),
-                                     htmlOutput("sample3Text")
-                                 ),
-                                 fluidRow(align="center",
-                                     tableOutput('sample3Table')
-                                 ),
-                                 fluidRow()
-                        ),
-                        tabPanel("n = 5", br(), 
-                                 fluidRow(
-                                     sidebarPanel(width = 4, 
-                                                  actionButton("sample5", paste("Collect samples"))),
-                                     htmlOutput("sample5Text")
-                                 ),
-                                 fluidRow(align="center",
-                                     tableOutput('sample5Table')
-                                 ),
-                                 fluidRow()
-                        )
+                 fluidRow(
+                     column(6, withMathJax(includeMarkdown("population_text.Rmd"))),
+                     column(6, withMathJax(includeMarkdown("sample_text.Rmd")))
+                 ),
+                 fluidRow(
+                     column(6, sliderInput("n", "Sample size (n):", min = 2, max = 10, value = 2, step = 1, width = "100%")),
+                     column(6, h4(htmlOutput("meansText")))
+                 ),
+                 fluidRow(
+                     column(6, plotOutput("popDist", height = "auto")),
+                     column(6, plotOutput("meansPlot", height = "auto"))
+                 ),
+                 fluidRow(column(12, tableOutput("sampleTable")))
+        ),
+
+        tabPanel("The t-Distribution", br(),
+                 withMathJax(includeMarkdown("t_text.Rmd")),
+                 fluidRow(
+                     column(4, sliderInput("nT", "Sample size (n):", min = 2, max = 30, value = 5, step = 1, width = "100%"),
+                            htmlOutput("tText")),
+                     column(8, plotOutput("tPlot", height = "auto"))
                  )
         )
     )
-    )
-   
 )
 
-# Define server logic required to draw a histogram
+# Define server logic
 server <- function(input, output, session) {
 
-    output$popDist <- renderPlot({
-        annotationMean <- data.frame(
-            x = c(134),
-            y = c(0.75),
-            label = c(paste("\U003BC =", as.character(133))))
-        annotationSigma <- data.frame(
-            x = c(134),
-            y = c(0.7),
-            label = c(paste("\u03C3 =", as.character(round(stdev, 2)))))
+    # Set each plot's height from its width, so that its proportions never change
+    plot_height <- function(id, ratio) function() {
+        width = session$clientData[[paste0("output_", id, "_width")]]
+        if (is.null(width) || width == 0) 300 else width * ratio
+    }
 
-        ggplot(data = data.frame(x = c(131, 135)), aes(x)) + 
-            stat_function(fun = dnorm, n = 101, args = list(mean = 133, sd = stdev), size=1.5) +
-            geom_vline(aes(xintercept=133),
-               color="blue", linetype="dashed", size=1.5) + 
-            ggtitle("Population Distribution of Degrees Saccharine") +
-            ylab("Frequency") + xlab("Degrees Saccharine") + theme_bw() + 
-            theme(axis.text.x = element_text(size=11, color="black"),
-            axis.text.y = element_text(color="black", size=11),
-            plot.title = element_text(color="black", size=14, face="bold.italic"),
-            axis.title.x = element_text(color="black", size=12, face="bold"),
-            axis.title.y = element_text(color="black", size=12, face="bold")) + 
-            geom_text(data=annotationMean, aes(x=x, y=y, label=label), color="black", size=5) + 
-            geom_text(data=annotationSigma, aes(x=x, y=y, label=label), color="black", size=5)
+    # ---- Gosset's Dilemma ----
+
+    output$popDist <- renderPlot({
+        ggplot(data = data.frame(x = c(131, 135)), aes(x)) +
+            stat_function(fun = dnorm, n = 201, args = list(mean = mu, sd = stdev), linewidth=1.5) +
+            geom_vline(xintercept = mu, color="blue", linetype="dashed", linewidth=1) +
+            labs(title = "Population of Barrels",
+                 subtitle = paste0("\u03BC = ", mu, ", \u03C3 = ", round(stdev, 2)),
+                 x = "Degrees Saccharine", y = "Frequency") + plotTheme
+    }, height = plot_height("popDist", 0.55))
+
+    samples <- reactive(draw_samples(input$n))
+    sampleMeans <- reactive(colMeans(samples()))
+
+    output$meansText <- renderText({
+        within = mean(abs(sampleMeans() - mu) <= 0.5)
+        paste0("<b>", percent(within), "</b> of the sample means are within 0.5 of the population mean of 133.")
     })
-    
-    sample2 <- eventReactive(input$sample2, {
-        n = 2
-        samples = matrix(rnorm(n*nSims, 133, stdev), n)
-        
-        sampleMeans = colMeans(samples)
-        p = sum(sampleMeans >= (133-0.5) & sampleMeans <= (133+0.5)) / nSims
-        
-        
-        samp1 = c(samples[,1], mean(samples[,1]), abs(133-mean(samples[,1])))
-        samp2 = c(samples[,2], mean(samples[,2]), abs(133-mean(samples[,2])))
-        sampPen = c(samples[,nSims-1], mean(samples[,nSims-1]), abs(133-mean(samples[,nSims-1])))
-        sampLast = c(samples[,nSims], mean(samples[,nSims]), abs(133-mean(samples[,nSims])))
-        
-        sample2TableDF = data.frame(rbind(round(samp1,2), 
-                                        round(samp2,2), 
-                                        c("...", "...", "...", "..."),
-                                        round(sampPen, 2),
-                                        round(sampLast,2)))
-        names(sample2TableDF) = c("Observation #1", "Observation #2", "Mean", "Error")
-        rownames(sample2TableDF) = c("Sample 1", "Sample 2" ,"...", 
-                                     paste("Sample", as.character(nSims-1)),
-                                     paste("Sample", as.character(nSims)))
-        
-        #sampleMeans = colMeans(matrix(samples, n))
-        results = list(sample2TableDF, p)
-        
-        return(results)
+
+    output$meansPlot <- renderPlot({
+        bins = bin_shares(sampleMeans(), 131, 135, 0.1)
+        bins$within = abs(bins$mid - mu) < 0.5
+
+        ggplot(bins, aes(mid, share, fill = within)) + geom_col(width = 0.1, color = "white") +
+            geom_vline(xintercept = c(mu - 0.5, mu + 0.5), linetype = "dotted") +
+            scale_fill_manual(values = c("TRUE" = "#2a78d6", "FALSE" = "grey60"), guide = "none") +
+            scale_y_continuous(labels = function(b) paste0(b*100, "%")) +
+            labs(title = paste0("Means of 100,000 Samples of ", input$n, " Barrels"),
+                 subtitle = "Blue: within 0.5 of the population mean",
+                 x = "Mean Degrees Saccharine", y = "Share of samples") + plotTheme
+    }, height = plot_height("meansPlot", 0.55))
+
+    output$sampleTable <- renderTable({
+        first = samples()[, 1:3]
+        means = colMeans(first)
+        data.frame(Sample = 1:3,
+                   Observations = apply(first, 2, function(x) paste(formatC(x, format = "f", digits = 2), collapse = ", ")),
+                   Mean = formatC(means, format = "f", digits = 2),
+                   Error = formatC(abs(means - mu), format = "f", digits = 2))
+    }, caption = "The first three samples", caption.placement = "top")
+
+    # ---- The t-Distribution ----
+
+    # Distance of each sample mean from the population mean, in standard errors estimated from the sample itself
+    tStats <- reactive({
+        n = input$nT
+        x = draw_samples(n)
+        means = colMeans(x)
+        s = sqrt(colSums((x - rep(means, each = n))^2)/(n - 1))
+        (means - mu)/(s/sqrt(n))
     })
-    
-    output$sample2Table <- renderTable({
-        return(sample2()[[1]])
-        
-    },rownames = TRUE)
-    
-    output$sample2Text <- renderText({
-        return(paste0("<b>",as.character(round(sample2()[[2]]*100,2)), "%</b> of the sample means are within 0.5 of the known population mean of 133."))
+
+    output$tText <- renderText({
+        n = input$nT
+        cutoff = qt(0.975, n - 1)
+        paste0("<p>Share of samples whose interval contains the population mean:</p>",
+               "<p>Normal curve (\u00B11.96): <b>", percent(mean(abs(tStats()) <= qnorm(0.975))), "</b><br>",
+               "t-distribution (\u00B1", formatC(cutoff, format = "f", digits = 2), "): <b>",
+               percent(mean(abs(tStats()) <= cutoff)), "</b></p>")
     })
-    
-    sample3 <- eventReactive(input$sample3, {
-        n = 3
-        samples = matrix(rnorm(n*nSims, 133, stdev), n)
-        sampleMeans = colMeans(samples)
-        p = sum(sampleMeans >= (133-0.5) & sampleMeans <= (133+0.5)) / nSims
-        
-        samp1 = c(samples[,1], mean(samples[,1]), abs(133-mean(samples[,1])))
-        samp2 = c(samples[,2], mean(samples[,2]), abs(133-mean(samples[,2])))
-        sampPen = c(samples[,nSims-1], mean(samples[,nSims-1]), abs(133-mean(samples[,nSims-1])))
-        sampLast = c(samples[,nSims], mean(samples[,nSims]), abs(133-mean(samples[,nSims])))
-        
-        sample3TableDF = data.frame(rbind(round(samp1,2), 
-                                          round(samp2,2), 
-                                          c("...", "...", "...", "...", "..."),
-                                          round(sampPen, 2),
-                                          round(sampLast,2)))
-        names(sample3TableDF) = c("Observation #1", "Observation #2", "Observation #3","Mean", "Error")
-        rownames(sample3TableDF) = c("Sample 1", "Sample 2" ,"...", 
-                                     paste("Sample", as.character(nSims-1)),
-                                     paste("Sample", as.character(nSims)))
-        
-        #sampleMeans = colMeans(matrix(samples, n))
-        results = list(sample3TableDF, p)
-        
-        return(results)
-    })
-    
-    output$sample3Table <- renderTable({
-        return(sample3()[[1]])
-        
-    },rownames = TRUE)
-    
-    output$sample3Text <- renderText({
-        return(paste0("<b>",as.character(round(sample3()[[2]]*100,2)), "%</b> of the sample means are within 0.5 of the known population mean of 133."))
-    })
-    
-    sample5 <- eventReactive(input$sample5, {
-        n = 5
-        samples = matrix(rnorm(n*nSims, 133, stdev), n)
-        sampleMeans = colMeans(samples)
-        p = sum(sampleMeans >= (133-0.5) & sampleMeans <= (133+0.5)) / nSims
-        
-        samp1 = c(samples[,1], mean(samples[,1]), abs(133-mean(samples[,1])))
-        samp2 = c(samples[,2], mean(samples[,2]), abs(133-mean(samples[,2])))
-        sampPen = c(samples[,nSims-1], mean(samples[,nSims-1]), abs(133-mean(samples[,nSims-1])))
-        sampLast = c(samples[,nSims], mean(samples[,nSims]), abs(133-mean(samples[,nSims])))
-        
-        sample5TableDF = data.frame(rbind(round(samp1,2), 
-                                          round(samp2,2), 
-                                          c("...", "...", "...", "...", "..."),
-                                          round(sampPen, 2),
-                                          round(sampLast,2)))
-        names(sample5TableDF) = c("Obs #1", "Obs #2", "Obs #3",
-                                  "Obs #4", "Obs #5", "Mean", "Error")
-        rownames(sample5TableDF) = c("Sample 1", "Sample 2" ,"...", 
-                                     paste("Sample", as.character(nSims-1)),
-                                     paste("Sample", as.character(nSims)))
-        
-        #sampleMeans = colMeans(matrix(samples, n))
-        results = list(sample5TableDF, p)
-        
-        return(results)
-    })
-    
-    output$sample5Table <- renderTable({
-        return(sample5()[[1]])
-        
-    },rownames = TRUE)
-    
-    output$sample5Text <- renderText({
-        return(paste0("<b>",as.character(round(sample5()[[2]]*100,2)), "%</b> of the sample means are within 0.5 of the known population mean of 133."))
-    })
-    
+
+    output$tPlot <- renderPlot({
+        bins = bin_shares(tStats(), -6, 6, 0.2)
+        x = seq(-6, 6, length.out = 601)
+        curves = rbind(data.frame(x, y = dnorm(x), curve = "Normal"),
+                       data.frame(x, y = dt(x, input$nT - 1), curve = "t-distribution"))
+
+        ggplot(bins, aes(mid, share/0.2)) + geom_col(width = 0.2, fill = "grey80", color = "white") +
+            geom_line(data = curves, aes(x, y, color = curve, linetype = curve), linewidth = 1.3) +
+            scale_color_manual(name = NULL, values = c("Normal" = "red", "t-distribution" = "blue")) +
+            scale_linetype_manual(name = NULL, values = c("Normal" = "dashed", "t-distribution" = "solid")) +
+            coord_cartesian(xlim = c(-6, 6), ylim = c(0, 0.42)) +
+            labs(title = paste0("t for 100,000 Samples of ", input$nT, " Barrels"),
+                 x = "t", y = "Density") + plotTheme +
+            theme(legend.position = "bottom", legend.text = element_text(size = 14), legend.key.width = unit(0.5, "in"))
+    }, height = plot_height("tPlot", 0.5))
+
 }
 
-# Run the application 
+# Run the application
 shinyApp(ui = ui, server = server)

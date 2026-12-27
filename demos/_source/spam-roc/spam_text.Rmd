@@ -1,0 +1,8 @@
+---
+title: "spam_text"
+output: html_document
+---
+
+A model gives each of 785 emails a probability of being spam. Emails at or above the **threshold** are flagged. Move the threshold and watch the same emails in all three plots: a lower threshold catches more <span style="color:blue">spam</span>, but also flags more <span style="color:#cd6600">real emails</span>. The ROC curve shows this trade-off at every threshold.
+
+Which threshold is best? That depends on how bad each mistake is. Use the two cost sliders to make one mistake more costly than the other. What happens to the cheapest threshold in the plot at the bottom?

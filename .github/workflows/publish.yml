@@ -46,7 +46,6 @@ jobs:
             any::dplyr
             any::knitr
             any::markdown
-            any::pwr
             any::pROC
 
       - name: Export the Shiny demos to run in the browser

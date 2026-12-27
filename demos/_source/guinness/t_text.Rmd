@@ -1,0 +1,10 @@
+---
+title: "t_text"
+output: html_document
+---
+
+So far, Gosset could use the true standard deviation, $\sigma$. In practice he had only the sample, so he had to estimate it with the sample's own standard deviation, $s$. With only a few barrels, $s$ can be far too small, which makes the estimate look more precise than it is.
+
+For each sample, the app measures how far the sample mean $\bar{x}$ falls from the population mean, in estimated standard errors: $$t = \frac{\bar{x} - \mu}{s / \sqrt{n}}$$
+
+If $s$ were always right, $t$ would follow the normal curve, and 95% of samples would fall within 1.96 of zero. Move the slider. How far is the normal curve from the truth when $n$ is small? What happens as $n$ grows? Gosset worked out the correct curve, the **t-distribution**, and published it in 1908 under the pen name "Student."
