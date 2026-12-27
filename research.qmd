@@ -22,7 +22,7 @@ When firms or researchers learn from one another's choices, early bad luck can s
 ::: {.pub}
 [The R&D Labor Cost Share]{.pub-title}
 [with Justine Boudou, Todd Lensman & Kyle Myers]{.pub-authors}
-[Working paper coming soon]{.pub-meta}
+[Working paper coming soon · [Twitter thread](https://x.com/KRoyMyers/status/1699065021870006312)]{.pub-meta}
 
 In the United States, the R&D labor cost share has risen ~15 percentage points since 1980.
 
@@ -42,7 +42,7 @@ When new technologies emerge, small startups located in technology hubs have to 
 [with David Hsu, Prasanna Tambe & Zhiwei Wang]{.pub-authors}
 [*Forthcoming*, NBER Volume on Place-Based Policies and Entrepreneurship]{.pub-meta}
 
-[[Watch me present at the 2026 NBER conference](https://www.youtube.com/watch?v=8HPpRGpSpuM) (first 30 minutes).]{.pub-related}
+[[Watch me present at the 2026 NBER conference](https://www.youtube.com/watch?v=8HPpRGpSpuM).]{.pub-related}
 :::
 
 ::: {.pub}
