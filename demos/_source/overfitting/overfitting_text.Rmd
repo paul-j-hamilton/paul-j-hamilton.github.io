@@ -9,4 +9,6 @@ The training and test sets were both randomly generated according to the followi
 
 This function (minus the noise) is shown in red in the middle plot. The blue line in all three charts is the linear model fit to the training data. 
 
-Using the slider to the left, increase the highest degree polynomial used to fit the blue line. As this value increases, what happens to the MSE in the training set? What about the MSE in the test set?  
+Using the slider to the left, increase the highest degree polynomial used to fit the blue line. As this value increases, what happens to the MSE in the training set? What about the MSE in the test set?
+
+The plot at the bottom shows both MSEs for every degree. Which degree would you choose?
