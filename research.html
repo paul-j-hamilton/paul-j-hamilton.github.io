@@ -364,6 +364,21 @@ ul.task-list li input[type="checkbox"] {
 
 
 </main> <!-- /main -->
+<script>
+// Open links in a new tab, except the site menu, search, previous/next links and jumps within the same page.
+// Quarto's link-external-newwindow covers most external links; this adds the site's own articles, apps and PDFs.
+document.addEventListener("click", function (event) {
+  const link = event.target.closest("a[href]");
+  if (!link || link.target || !/^https?:$/.test(link.protocol)) return;
+  const sameSite = link.host === window.location.host;
+  const page = (url) => url.pathname.replace(/index\.html$/, "");
+  const samePage = sameSite && page(link) === page(window.location) && link.search === window.location.search;
+  const siteMenu = sameSite && link.closest("#quarto-header, .page-navigation, .aa-Panel, .aa-DetachedContainer");
+  if (samePage || siteMenu || link.getAttribute("role") === "button") return;
+  link.target = "_blank";
+  link.relList.add("noopener");
+}, true);
+</script>
 <script id="quarto-html-after-body" type="application/javascript">
   window.document.addEventListener("DOMContentLoaded", function (event) {
     // Ensure there is a toggle, if there isn't float one in the top right
