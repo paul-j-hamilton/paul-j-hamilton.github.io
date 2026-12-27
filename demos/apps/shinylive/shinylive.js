@@ -1,4 +1,4 @@
-// Shinylive 0.11.2
+// Shinylive 0.11.0
 // Copyright 2026 Posit, PBC
 import {
   FCJSONtoFC,
@@ -17,7 +17,7 @@ import {
   sleep,
   stringToUint8Array,
   uint8ArrayToString
-} from "./chunk-HV5HGGTM.js";
+} from "./chunk-C44PIFTO.js";
 import {
   __commonJS,
   __privateAdd,
@@ -26,7 +26,7 @@ import {
   __privateSet,
   __require,
   __toESM
-} from "./chunk-B4LDOJAW.js";
+} from "./chunk-DLFDMNPU.js";
 
 // node_modules/scheduler/cjs/scheduler.development.js
 var require_scheduler_development = __commonJS({
@@ -551,7 +551,7 @@ var require_react_dom_development = __commonJS({
         var HostPortal = 4;
         var HostComponent = 5;
         var HostText = 6;
-        var Fragment3 = 7;
+        var Fragment4 = 7;
         var Mode = 8;
         var ContextConsumer = 9;
         var ContextProvider = 10;
@@ -1708,7 +1708,7 @@ var require_react_dom_development = __commonJS({
               return "DehydratedFragment";
             case ForwardRef:
               return getWrappedName$1(type, type.render, "ForwardRef");
-            case Fragment3:
+            case Fragment4:
               return "Fragment";
             case HostComponent:
               return type;
@@ -11406,7 +11406,7 @@ var require_react_dom_development = __commonJS({
             }
           }
           function updateFragment2(returnFiber, current2, fragment, lanes, key) {
-            if (current2 === null || current2.tag !== Fragment3) {
+            if (current2 === null || current2.tag !== Fragment4) {
               var created = createFiberFromFragment(fragment, returnFiber.mode, lanes, key);
               created.return = returnFiber;
               return created;
@@ -11809,7 +11809,7 @@ var require_react_dom_development = __commonJS({
               if (child.key === key) {
                 var elementType = element.type;
                 if (elementType === REACT_FRAGMENT_TYPE) {
-                  if (child.tag === Fragment3) {
+                  if (child.tag === Fragment4) {
                     deleteRemainingChildren(returnFiber, child.sibling);
                     var existing = useFiber(child, element.props.children);
                     existing.return = returnFiber;
@@ -15984,7 +15984,7 @@ var require_react_dom_development = __commonJS({
               var _resolvedProps2 = workInProgress2.elementType === type ? _unresolvedProps2 : resolveDefaultProps(type, _unresolvedProps2);
               return updateForwardRef(current2, workInProgress2, type, _resolvedProps2, renderLanes2);
             }
-            case Fragment3:
+            case Fragment4:
               return updateFragment(current2, workInProgress2, renderLanes2);
             case Mode:
               return updateMode(current2, workInProgress2, renderLanes2);
@@ -16256,7 +16256,7 @@ var require_react_dom_development = __commonJS({
             case SimpleMemoComponent:
             case FunctionComponent:
             case ForwardRef:
-            case Fragment3:
+            case Fragment4:
             case Mode:
             case Profiler:
             case ContextConsumer:
@@ -20517,7 +20517,7 @@ var require_react_dom_development = __commonJS({
           return fiber;
         }
         function createFiberFromFragment(elements, mode, lanes, key) {
-          var fiber = createFiber(Fragment3, elements, key, mode);
+          var fiber = createFiber(Fragment4, elements, key, mode);
           fiber.lanes = lanes;
           return fiber;
         }
@@ -32143,7 +32143,7 @@ var B;
 var L2;
 async function C() {
   if (!f2.IN_NODE || ($2 = (await import("node:url")).default, B = await import("node:fs"), L2 = await import("node:fs/promises"), se2 = (await import("node:vm")).default, x2 = await import("node:path"), T2 = x2.sep, typeof R < "u")) return;
-  let e = B, t = await import("node:crypto"), n = await import("./browser-H6YTJN6W.js"), i = await import("node:child_process"), s = { fs: e, crypto: t, ws: n, child_process: i };
+  let e = B, t = await import("node:crypto"), n = await import("./browser-U3F2L47N.js"), i = await import("node:child_process"), s = { fs: e, crypto: t, ws: n, child_process: i };
   globalThis.require = function(r5) {
     return s[r5];
   };
@@ -32857,26 +32857,14 @@ function processReturnValue(value, returnResult = "none", pyodide, repr) {
 // shiny_versions.json
 var shiny_versions_default = {
   python: {
-    "1.11": "1.11.0",
-    "1.10": "1.10.1",
     "1.9": "1.9.0",
     "1.8": "1.8.0",
-    "1.7": "1.7.0"
+    "1.7": "1.7.0",
+    "1.6": "1.6.4",
+    "1.5": "1.5.1"
   },
   bundled_python: "3.14",
   python_releases: {
-    "1.10": {
-      release: "v0.11.1",
-      shiny: "1.10.1",
-      pyodide: "314.0.7",
-      python: "3.14"
-    },
-    "1.9": {
-      release: "v0.11.0",
-      shiny: "1.9.0",
-      pyodide: "314.0.7",
-      python: "3.14"
-    },
     "1.8": {
       release: "v0.10.15",
       shiny: "1.8.0",
@@ -32888,12 +32876,34 @@ var shiny_versions_default = {
       shiny: "1.7.0",
       pyodide: "0.27.7",
       python: "3.12"
+    },
+    "1.6": {
+      release: "v0.10.13",
+      shiny: "1.6.4",
+      pyodide: "0.27.7",
+      python: "3.12"
+    },
+    "1.5": {
+      release: "v0.10.7",
+      shiny: "1.5.1",
+      pyodide: "0.27.7",
+      python: "3.12"
     }
+  },
+  r: {
+    "1.14": "1.14.0",
+    "1.13": "1.13.0",
+    "1.12": "1.12.1",
+    "1.11": "1.11.1",
+    "1.10": "1.10.0"
   }
 };
 
 // src/shiny-version.ts
-var PIN_FILE = "requirements.txt";
+var PIN_FILE = {
+  python: "requirements.txt",
+  r: "DESCRIPTION"
+};
 function normalizeName(name) {
   return name.toLowerCase().replace(/[-_.]+/g, "-");
 }
@@ -32928,26 +32938,55 @@ function parseRequirementsLine(rawLine) {
   if (clauses === null) return { kind: "unparseable", line: specLine };
   return { kind: "clauses", line: specLine, extras, clauses };
 }
-function pinFileText(files) {
-  const file = files.find((f3) => f3.name === PIN_FILE);
+function dcfField(content, field) {
+  const lines = content.split(/\r?\n/);
+  const start = lines.findIndex((l2) => l2.startsWith(field + ":"));
+  if (start === -1) return null;
+  const parts2 = [lines[start].slice(field.length + 1)];
+  for (let i = start + 1; i < lines.length && /^[ \t]/.test(lines[i]); i++) {
+    parts2.push(lines[i]);
+  }
+  return parts2.join(" ");
+}
+var R_ENTRY = /^([A-Za-z][A-Za-z0-9.]*)\s*(?:\((.*)\))?$/;
+function parseDescriptionEntry(entry) {
+  const text = entry.trim();
+  if (text === "") return null;
+  const m2 = R_ENTRY.exec(text);
+  if (!m2) return null;
+  if (m2[1] !== "shiny") return null;
+  const clauses = parseClauses(m2[2] ?? "");
+  if (clauses === null) return { kind: "unparseable", line: text };
+  return { kind: "clauses", line: text, extras: "", clauses };
+}
+function pinFileText(files, engine) {
+  const file = files.find((f3) => f3.name === PIN_FILE[engine]);
   if (!file || typeof file.content !== "string") return null;
   return file.content;
 }
-function findShinySpec(files) {
-  const text = pinFileText(files);
+function findShinySpec(files, engine) {
+  const text = pinFileText(files, engine);
   if (text === null) return { kind: "none" };
-  for (const line of text.split("\n")) {
-    const spec = parseRequirementsLine(line);
-    if (spec) return spec;
+  if (engine === "python") {
+    for (const line of text.split("\n")) {
+      const spec = parseRequirementsLine(line);
+      if (spec) return spec;
+    }
+    return { kind: "none" };
+  }
+  for (const field of ["Imports", "Depends"]) {
+    const value = dcfField(text, field);
+    if (value === null) continue;
+    for (const entry of value.split(",")) {
+      const spec = parseDescriptionEntry(entry);
+      if (spec) return spec;
+    }
   }
   return { kind: "none" };
 }
 var shinyVersionsFile = shiny_versions_default;
-function rShinyDisplayVersion(version) {
-  return version.replace(/\.8000$/, "");
-}
-function bundledShinyVersions() {
-  return shinyVersionsFile.python;
+function bundledShinyVersions(engine) {
+  return shinyVersionsFile[engine];
 }
 function pythonRelease(minor) {
   return shinyVersionsFile.python_releases[minor] ?? null;
@@ -33016,7 +33055,7 @@ function satisfies(b3, clause) {
 function isFullVersion(version) {
   return /^\d+\.\d+\.\d+(\.\d+)?$/.test(version);
 }
-function resolveShinyVersion(files, available) {
+function resolveShinyVersion(files, engine, available) {
   const bundled = sortedNewestFirst(available);
   const newest = bundled[0];
   const oldest = bundled[bundled.length - 1];
@@ -33027,7 +33066,7 @@ function resolveShinyVersion(files, available) {
     requested: requested2,
     note
   });
-  const spec = findShinySpec(files);
+  const spec = findShinySpec(files, engine);
   if (spec.kind === "none") return clean(newest, null, null);
   if (spec.kind === "unparseable") {
     return clean(
@@ -33357,8 +33396,8 @@ async def _install_requirements_from_dir(dir: str, run_id = None) -> None:
             pkg_reqs = dist.requires or []
 
             for extra in valid_extras:
-                # Find the requires records of this extra, such as
-                # 'libsass>=0.23.0; extra == "theme"'
+                # Convert requires records  : 'libsass>=0.23.0; extra == "theme"'
+                # into just the package name: 'libsass'
                 extra_reqs = [
                     r for r in pkg_reqs
                     if extra in {
@@ -33368,14 +33407,10 @@ async def _install_requirements_from_dir(dir: str, run_id = None) -> None:
                 ]
 
                 for extra_req in extra_reqs:
-                    # Drop the marker but keep the version limits, so a cap the
-                    # package sets on an extra's requirement still applies:
-                    # 'k3d<3.3; extra == "k3d"' -> 'k3d<3.3'
-                    extra_req_spec = str(extra_req).split(";", 1)[0].strip()
-                    extra_req_name = re.sub(r"([a-zA-Z0-9._,-]+)(.*)", r"\\1", extra_req_spec).strip()
+                    extra_req_name = re.sub(r"([a-zA-Z0-9._,-]+)(.*)", r"\\1", extra_req).strip()
                     if extra_req_name not in micropip.list():
-                        print(f"\\nInstalling {extra_req_spec} for {pkg_name}[{extra}]...", end=" ", flush = True)
-                        await micropip.install(extra_req_spec)
+                        print(f"\\nInstalling {extra_req_name} for {pkg_name}[{extra}]...", end=" ", flush = True)
+                        await micropip.install(extra_req_name)
                         print("done.", flush = True)
 
 
@@ -33678,9 +33713,14 @@ async function loadWebRProxy(config, stdoutCallback = console.log, stderrCallbac
 }
 
 // src/hooks/useWebR.tsx
+var R_VERSIONS_AVAILABLE = Boolean(false);
+function webrImageUrl(baseUrl, shinyMinor) {
+  return `${baseUrl}shiny-${shinyMinor}/library.data.gz`;
+}
 async function initWebR({
   stdout,
-  stderr
+  stderr,
+  shinyMinor
 }) {
   if (!stdout) stdout = (x3) => console.log("webR echo:" + x3);
   if (!stderr) stderr = (x3) => console.error("webR error:" + x3);
@@ -33700,8 +33740,14 @@ async function initWebR({
   try {
     status.set("engine-start");
     await webRProxy.webR.objs.globalEnv.bind(".base_url", baseUrl);
+    const defaultImage = `${baseUrl}library.data.gz`;
+    let imageUrl = defaultImage;
+    if (R_VERSIONS_AVAILABLE && shinyMinor !== newestBundled(bundledShinyVersions("r")).minor) {
+      const versioned = webrImageUrl(baseUrl, shinyMinor);
+      if (await assetExists(versioned)) imageUrl = versioned;
+    }
     await webRProxy.runRAsync(
-      `webr::mount("/shinylive/library", "${baseUrl}library.data.gz")`
+      `webr::mount("/shinylive/library", "${imageUrl}")`
     );
     await webRProxy.runRAsync(load_r_pre);
     shinyVersion = await webRProxy.webR.evalRString(
@@ -34078,25 +34124,64 @@ function pinRequirements(text, exact) {
   lines[idx] = pinRequirementsLine(lines[idx], exact);
   return lines.join(eol) + (trailing ? eol : "");
 }
-function writeShinyPin(files, exact) {
-  const existing = files.find((f3) => f3.name === PIN_FILE);
+function pinDescription(text, exact) {
+  const { lines, eol, trailing } = splitLines(text);
+  const pinned = `shiny (== ${exact})`;
+  for (const field of ["Imports", "Depends"]) {
+    const start2 = lines.findIndex((l2) => l2.startsWith(field + ":"));
+    if (start2 === -1) continue;
+    let end2 = start2 + 1;
+    while (end2 < lines.length && /^[ \t]/.test(lines[end2])) end2++;
+    for (let i = start2; i < end2; i++) {
+      const prefix = i === start2 ? field + ":" : "";
+      const value = lines[i].slice(prefix.length);
+      const entries = value.split(",");
+      const hit = entries.findIndex((e) => parseDescriptionEntry(e) !== null);
+      if (hit === -1) continue;
+      const lead = /^\s*/.exec(entries[hit])[0];
+      entries[hit] = lead + pinned;
+      lines[i] = prefix + entries.join(",");
+      return lines.join(eol) + (trailing ? eol : "");
+    }
+  }
+  const start = lines.findIndex((l2) => l2.startsWith("Imports:"));
+  if (start === -1) {
+    lines.push("Imports:", `    ${pinned}`);
+    return lines.join(eol) + eol;
+  }
+  let end = start + 1;
+  while (end < lines.length && /^[ \t]/.test(lines[end])) end++;
+  const last = end - 1;
+  if (last === start && lines[start].trim() !== "Imports:") {
+    lines[start] = lines[start].replace(/\s*$/, "") + `, ${pinned}`;
+  } else {
+    if (!lines[last].trimEnd().endsWith(",") && lines[last].trim() !== "Imports:") {
+      lines[last] = lines[last].trimEnd() + ",";
+    }
+    lines.splice(end, 0, `    ${pinned}`);
+  }
+  return lines.join(eol) + (trailing ? eol : "");
+}
+var MINIMAL_DESCRIPTION = (exact) => `Package: app
+Version: 0.0.1
+Imports:
+    shiny (== ${exact})
+`;
+function writeShinyPin(files, engine, exact) {
+  const name = PIN_FILE[engine];
+  const existing = files.find((f3) => f3.name === name);
+  const rewrite = engine === "python" ? pinRequirements : pinDescription;
   if (!existing || existing.type !== "text") {
-    const without = files.filter((f3) => f3.name !== PIN_FILE);
-    return [
-      ...without,
-      { name: PIN_FILE, content: `shiny==${exact}
-`, type: "text" }
-    ];
+    const content = engine === "python" ? `shiny==${exact}
+` : MINIMAL_DESCRIPTION(exact);
+    const without = files.filter((f3) => f3.name !== name);
+    return [...without, { name, content, type: "text" }];
   }
   return files.map(
-    (f3) => f3 === existing ? {
-      name: PIN_FILE,
-      type: "text",
-      content: pinRequirements(existing.content, exact)
-    } : f3
+    (f3) => f3 === existing ? { name, type: "text", content: rewrite(existing.content, exact) } : f3
   );
 }
-function applyShinyVersionOption(files, value, available) {
+function applyShinyVersionOption(files, engine, value, available) {
   if (value === void 0) return { files, note: null };
   if (typeof value !== "string") {
     throw new Error(
@@ -34105,23 +34190,24 @@ function applyShinyVersionOption(files, value, available) {
       )}.`
     );
   }
-  const existing = findShinySpec(files);
+  const existing = findShinySpec(files, engine);
   const unversioned = existing.kind === "clauses" && existing.clauses.length === 0;
   if (existing.kind !== "none" && !unversioned) {
     return {
       files,
-      note: `shiny-version "${value}" ignored: ${PIN_FILE} already pins shiny`
+      note: `shiny-version "${value}" ignored: ${PIN_FILE[engine]} already pins shiny`
     };
   }
   const probe = {
-    name: PIN_FILE,
+    name: PIN_FILE[engine],
     type: "text",
-    content: `shiny==${value}
+    content: engine === "python" ? `shiny==${value}
+` : `Imports: shiny (== ${value})
 `
   };
-  const resolved = resolveShinyVersion([probe], available);
+  const resolved = resolveShinyVersion([probe], engine, available);
   return {
-    files: writeShinyPin(files, resolved.requested ?? resolved.exact),
+    files: writeShinyPin(files, engine, resolved.requested ?? resolved.exact),
     note: resolved.requested === null ? resolved.note : null
   };
 }
@@ -34194,8 +34280,6 @@ function ExampleSelector({
         {
           href: buildUrlForExample(item.title),
           title: item.about ?? void 0,
-          "aria-label": item.about ? `${item.title}: ${item.about}` : void 0,
-          "aria-current": isSelected ? "page" : void 0,
           onClick: (e) => {
             const newTabClick = e.metaKey;
             if (newTabClick) return;
@@ -34212,7 +34296,7 @@ function ExampleSelector({
       /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", { className: "divider" })
     ] }, item.title);
   }
-  return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("nav", { className: "shinylive-example-selector", "aria-label": "Examples", children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { className: "categories", children: [
+  return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", { className: "shinylive-example-selector", children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { className: "categories", children: [
     /* @__PURE__ */ (0, import_jsx_runtime.jsx)("h2", { children: "Examples" }),
     exampleCategories2?.map(({ category, apps }, categoryIndex) => /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("section", { children: [
       /* @__PURE__ */ (0, import_jsx_runtime.jsx)("h3", { className: "category-title", children: category }),
@@ -34306,8 +34390,7 @@ function VersionPicker({ picker }) {
 function HeaderBar({
   headerBarCallbacks = null,
   appEngine,
-  shinyVersionPicker = null,
-  shinyVersionLabel = null
+  shinyVersionPicker = null
 }) {
   let loadButton = null;
   if (headerBarCallbacks?.loadLocalFiles) {
@@ -34407,32 +34490,16 @@ function HeaderBar({
     className: "HeaderBar",
     // eslint-disable-next-line react/jsx-no-target-blank
     children: [
-      /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)(
-        "a",
-        {
-          className: "page-title",
-          href: mainUrl[appEngine],
-          target: "_blank",
-          "aria-label": `Shiny for ${engineSwitch(
-            appEngine,
-            "R",
-            "Python"
-          )} (opens in a new tab)`,
-          children: [
-            /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("img", { className: "shiny-logo", src: shiny_logo_default, alt: "Shiny" }),
-            /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("span", { children: [
-              /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("span", { style: { fontSize: "0.65em", marginLeft: "-2px" }, children: "for" }),
-              " ",
-              engineSwitch(appEngine, "R", "Python")
-            ] })
-          ]
-        }
-      ),
+      /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("a", { className: "page-title", href: mainUrl[appEngine], target: "_blank", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("img", { className: "shiny-logo", src: shiny_logo_default, alt: "Shiny" }),
+        /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("span", { children: [
+          /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("span", { style: { fontSize: "0.65em", marginLeft: "-2px" }, children: "for" }),
+          " ",
+          engineSwitch(appEngine, "R", "Python")
+        ] })
+      ] }),
       /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("div", { children: [
-        shinyVersionPicker ? /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(VersionPicker, { picker: shinyVersionPicker }) : shinyVersionLabel ? /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("span", { className: "shiny-version-label", children: [
-          "Shiny ",
-          shinyVersionLabel
-        ] }) : null,
+        shinyVersionPicker ? /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(VersionPicker, { picker: shinyVersionPicker }) : null,
         loadButton,
         saveButton,
         downloadButton,
@@ -35004,7 +35071,7 @@ var React10 = __toESM(require_react());
 // src/Components/LoadingAnimation.tsx
 var import_jsx_runtime6 = __toESM(require_jsx_runtime());
 function LoadingAnimation() {
-  return /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("div", { className: "loading-animation", "aria-hidden": "true", children: [
+  return /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("div", { className: "loading-animation", children: [
     /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("div", { className: "hex" }),
     /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("div", { className: "hex" }),
     /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("div", { className: "hex" }),
@@ -35037,7 +35104,7 @@ function showsAppSteps(status) {
   return status.viewers <= 1;
 }
 function stageText(engine, status) {
-  const { stage, appStage } = status;
+  const { stage, packages, appStage } = status;
   const language = ENGINE_LABEL[engine];
   if (stage === "idle" || stage === "engine-download") {
     return `Downloading ${language}\u2026`;
@@ -35048,30 +35115,41 @@ function stageText(engine, status) {
   if (stage === "ready") {
     if (engine === "r") return "Loading packages and starting app\u2026";
     if (!showsAppSteps(status)) return "Starting app\u2026";
-    return appStageText(appStage);
+    return appStageText(appStage, packages);
   }
   return "Loading\u2026";
 }
-function appStageText(appStage) {
+function appStageText(appStage, { done, total }) {
+  const count = done < total ? ` (${done} of ${total})` : "";
   switch (appStage) {
     case "shiny-import":
       return "Starting Shiny\u2026";
     case "requirements":
-      return "Installing requirements\u2026";
+      return `Installing requirements${count}\u2026`;
     case "packages":
-      return "Loading packages\u2026";
+      return `Loading packages${count}\u2026`;
     case "app-run":
       return "Running app.py\u2026";
     default:
       return "Starting app\u2026";
   }
 }
-function hasCount(status) {
-  return status.stage === "ready" && showsAppSteps(status) && (status.appStage === "requirements" || status.appStage === "packages");
-}
-function countText(status) {
-  const { done, total } = status.packages;
-  return hasCount(status) && done < total ? `(${done} of ${total})` : "";
+function StageLine({ text }) {
+  const space = text.indexOf(" ");
+  const lead = space === -1 ? text : text.slice(0, space);
+  const rest = space === -1 ? "" : text.slice(space + 1);
+  return (
+    // Hidden from screen readers: the count changes many times a second. The
+    // live region in LoadingStatus announces the step name instead.
+    /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("p", { className: "loading-stage", "aria-hidden": "true", children: rest ? /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)(import_jsx_runtime7.Fragment, { children: [
+      /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("span", { className: "loading-stage-lead", children: lead }),
+      " ",
+      /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("span", { className: "loading-stage-rest", children: rest })
+    ] }) : (
+      // One word: nothing to split, so centre it across both columns.
+      /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("span", { className: "loading-stage-only", children: lead })
+    ) })
+  );
 }
 var STEPS = [
   {
@@ -35109,9 +35187,11 @@ function progressFraction(status) {
     0
   );
   const { done, total: count } = status.packages;
-  const within = hasCount(status) && count > 0 ? Math.min(done / count, 1) : 0;
+  const hasCount = status.stage === "ready" && (status.appStage === "requirements" || status.appStage === "packages");
+  const within = hasCount && count > 0 ? Math.min(done / count, 1) : 0;
   return Math.min((before + STEPS[index].weight * within) / total, 1);
 }
+var NO_COUNT = { done: 0, total: 0 };
 function ProgressBar({ fraction }) {
   const [furthest, setFurthest] = React10.useState(fraction);
   if (fraction > furthest) setFurthest(fraction);
@@ -35134,8 +35214,7 @@ function LoadingStatus({
   runId = 0
 }) {
   const status = useLoadStatus(engine);
-  const label = stageText(engine, status);
-  const count = countText(status);
+  const label = stageText(engine, { ...status, packages: NO_COUNT });
   const [announced, setAnnounced] = React10.useState("");
   React10.useEffect(() => {
     const timer = setTimeout(() => setAnnounced(label), 100);
@@ -35144,10 +35223,13 @@ function LoadingStatus({
   return /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("div", { className: "loading-status", children: /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("div", { className: "loading-content", children: [
     /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(LoadingAnimation, {}),
     /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("div", { className: "loading-below", children: [
-      engine === "python" && /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(ProgressBar, { fraction: progressFraction(status) }, runId),
-      /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("p", { className: "loading-stage", "aria-hidden": "true", children: label }),
-      count && // Hidden too: the count changes many times a second.
-      /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("p", { className: "loading-count", "aria-hidden": "true", children: count }),
+      engine === "python" ? /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)(import_jsx_runtime7.Fragment, { children: [
+        /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(ProgressBar, { fraction: progressFraction(status) }, runId),
+        /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(StageLine, { text: stageText(engine, status) })
+      ] }) : (
+        // R: one plain centred line, without the split.
+        /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("p", { className: "loading-stage loading-stage-plain", "aria-hidden": "true", children: stageText(engine, status) })
+      ),
       /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(
         "p",
         {
@@ -35164,36 +35246,8 @@ function LoadingStatus({
 // src/Components/skull.svg
 var skull_default = 'data:image/svg+xml,<?xml version="1.0" encoding="utf-8"?>%0A<!-- Generator: Adobe Illustrator 26.3.1, SVG Export Plug-In . SVG Version: 6.00 Build 0)  -->%0A<svg version="1.1" id="Layer_1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" x="0px" y="0px"%0A%09 viewBox="0 0 838.3 838.7" style="enable-background:new 0 0 838.3 838.7;" xml:space="preserve">%0A<style type="text/css">%0A%09.head {%0A%09%09fill: %23ccc;%0A%09}%0A%09.open, .blink {%0A%09%09fill: %23fff;%0A%09}%0A%09.open{%0A%09%09animation: hideshow 12s ease infinite;%0A%09}%0A%09@keyframes hideshow {%0A%09%090% { opacity: 1; }%0A%09%0949% { opacity: 1; }%0A%09%0950% { opacity: 0; }%0A%09%0951% { opacity: 1; }%0A%09%0989% { opacity: 1; }%0A%09%0990% { opacity: 0; }%0A%09%0991% { opacity: 1; }%0A%09%0992% { opacity: 0; }%0A%09%0993% { opacity: 1; }%0A%09}%0A</style>%0A<!-- Head -->%0A<path class="head" d="M830.7,321c-7.6-53.1-27.2-101.4-57.9-145.2c-24.4-34.7-53.5-64.6-87.9-89.3c-23.3-16.7-48-30.9-73.9-43%0A%09c-42.8-19.9-87.7-32.3-134.5-38c-31.3-3.8-62.7-4.8-94.2-2.1c-25.5,2.2-50.7,5.9-75.5,12.1c-33,8.2-64.9,19.9-95.2,35.6%0A%09c-31,16-60.4,34.6-86.6,57.9c-36.3,32.1-65.6,69.7-87.1,113.3C19.2,259.9,8.7,299.9,5.2,341.8c-2.4,28.6-0.3,56.9,5,85%0A%09c8.8,46.5,25.9,89.4,53,128.4c25.4,36.7,56.3,67.8,92.3,93.9c3,2.2,4.2,4.4,4.2,8.1c-0.2,32.8-0.4,65.6,0,98.5%0A%09c0.2,19,5.5,36.7,17.4,51.8c16.1,20.2,38,28.5,62.9,29.2c23.2,0.6,46.5,0.1,69.7,0.1c1.6,0,3.2,0,5.2,0c0-2.6,0-4.6,0-6.6%0A%09c0-22,0-44.1,0-66.1c0-3.5,0.3-7,0.8-10.4c3-18.4,25.1-27.4,40.3-16.7c8.3,5.8,11,14.2,11.1,23.7c0.2,23.5,0.1,47.1,0.1,70.6%0A%09c0,1.7,0,3.5,0,5.3c34.8,0,68.9,0,103.6,0c0-2.4,0-4.2,0-6c0-23.5-0.2-47.1,0.1-70.6c0.1-10.5,3.7-19.6,13.8-24.5%0A%09c10.5-5,20.6-3.9,29.6,3.5c7.3,6,8.7,14.6,8.8,23.3c0.2,22.7,0.1,45.4,0.1,68.1c0,1.9,0,3.9,0,5.5c0.9,0.4,1.2,0.7,1.5,0.7%0A%09c28.3-0.3,56.7,0.5,85-1.3c20-1.2,37.2-10.7,50.3-26.5c12.6-15.3,18.1-33.3,18.5-52.9c0.4-17.4,0.1-34.8,0.1-52.2%0A%09c0-15.7,0.2-31.5-0.1-47.2c-0.1-4,1.1-6.2,4.1-8.6c15.1-12.1,30.5-23.8,44.6-36.9c32.1-29.7,57.6-64.7,76.2-104.4%0A%09C831,447.6,839.9,385.6,830.7,321z"/>%0A%09<!-- Open Eyes -->%0A<path class="open" d="M574.8,513c-58.3,0-103.9-46.6-103.7-104.5c0.2-58.7,46.5-104.1,103.8-103.9c57.7,0.1,102.3,46.1,103.8,104.3%0A%09C677.2,466.7,632.9,513,574.8,513z"/>%0A<path class="open" d="M263.4,513.3c-57.6-1.3-103.6-45.8-103.9-104.2c-0.2-58.2,45.7-104.6,103.7-104.6%0A%09c57.5,0,103.5,45.7,103.6,104.1C366.9,466.4,321.7,511.7,263.4,513.3z"/>%0A%09<!-- Blinks -->%0A<path class="blink" d="M263.4,438.4c-55-0.1-99-4-99.2-9c-0.2-5,43.6-9.1,99-9.1c54.9,0,98.9,4,99,9%0A%09C362.2,434.3,319.1,438.2,263.4,438.4z"/>%0A<path class="blink" d="M574.8,438.3c-55.6,0-99.1-4-98.9-9.1c0.2-5.1,44.3-9,99-9c55,0,97.6,4,99,9%0A%09C672.5,434.3,630.2,438.3,574.8,438.3z"/>%0A</svg>%0A';
 
-// src/Components/ViewerError.tsx
-var import_jsx_runtime8 = __toESM(require_jsx_runtime());
-function RecoveryHint() {
-  return /* @__PURE__ */ (0, import_jsx_runtime8.jsxs)("div", { className: "error-recovery", children: [
-    /* @__PURE__ */ (0, import_jsx_runtime8.jsxs)("p", { className: "error-recovery-lead", children: [
-      "First, try a hard refresh: ",
-      /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("kbd", { children: "Cmd+Shift+R" }),
-      " on macOS, or",
-      " ",
-      /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("kbd", { children: "Ctrl+Shift+R" }),
-      " on Windows and Linux."
-    ] }),
-    /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("p", { children: "If that doesn\u2019t help, clear this site\u2019s cookies and cached data, then reload. Stale cached files are a common cause of loading failures." })
-  ] });
-}
-function ViewerError({
-  kind,
-  engine,
-  message
-}) {
-  return /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("div", { className: "loading-wrapper loading-wrapper-error", children: /* @__PURE__ */ (0, import_jsx_runtime8.jsxs)("div", { className: "error-alert", children: [
-    /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("div", { className: "error-icon", children: /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("img", { src: skull_default, alt: "" }) }),
-    /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("div", { className: "error-message", role: "alert", children: kind === "engine" ? `Error loading ${ENGINE_LABEL[engine]}!` : "Error starting app!" }),
-    kind === "engine" ? /* @__PURE__ */ (0, import_jsx_runtime8.jsx)(RecoveryHint, {}) : null,
-    /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("div", { className: "error-log", children: /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("pre", { children: message }) })
-  ] }) });
-}
-
 // src/Components/Viewer.tsx
-var import_jsx_runtime9 = __toESM(require_jsx_runtime());
+var import_jsx_runtime8 = __toESM(require_jsx_runtime());
 function setupAppProxyPath(proxy) {
   const appName = `app_${makeRandomKey(20)}`;
   const urlPath = appName + "/";
@@ -35260,6 +35314,31 @@ function respondUnavailable(clientPort) {
     body: new Uint8Array(0),
     more_body: false
   });
+}
+function RecoveryHint() {
+  return /* @__PURE__ */ (0, import_jsx_runtime8.jsxs)("div", { className: "error-recovery", children: [
+    /* @__PURE__ */ (0, import_jsx_runtime8.jsxs)("p", { className: "error-recovery-lead", children: [
+      "First, try a hard refresh: ",
+      /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("kbd", { children: "Cmd+Shift+R" }),
+      " on macOS, or",
+      " ",
+      /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("kbd", { children: "Ctrl+Shift+R" }),
+      " on Windows and Linux."
+    ] }),
+    /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("p", { children: "If that doesn\u2019t help, clear this site\u2019s cookies and cached data, then reload. Stale cached files are a common cause of loading failures." })
+  ] });
+}
+function ViewerError({
+  kind,
+  engine,
+  message
+}) {
+  return /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("div", { className: "loading-wrapper loading-wrapper-error", children: /* @__PURE__ */ (0, import_jsx_runtime8.jsxs)("div", { className: "error-alert", children: [
+    /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("div", { className: "error-icon", children: /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("img", { src: skull_default, alt: "skull" }) }),
+    /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("div", { className: "error-message", children: kind === "engine" ? `Error loading ${ENGINE_LABEL[engine]}!` : "Error starting app!" }),
+    kind === "engine" ? /* @__PURE__ */ (0, import_jsx_runtime8.jsx)(RecoveryHint, {}) : null,
+    /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("div", { className: "error-log", children: /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("pre", { children: message }) })
+  ] }) });
 }
 var lastRunId = 0;
 function nextRunId() {
@@ -35494,17 +35573,17 @@ function Viewer({
     const timer = setTimeout(() => setShownNotice(notice), 100);
     return () => clearTimeout(timer);
   }, [notice]);
-  return /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("div", { className: "shinylive-viewer", children: [
-    /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("div", { className: "shinylive-version-notice", role: "status", children: shownNotice }),
-    /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("iframe", { ref: viewerFrameRef, className: "app-frame", title: "Shiny app" }),
-    engineFailed || appRunningState === "errored" ? /* @__PURE__ */ (0, import_jsx_runtime9.jsx)(
+  return /* @__PURE__ */ (0, import_jsx_runtime8.jsxs)("div", { className: "shinylive-viewer", children: [
+    /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("div", { className: "shinylive-version-notice", role: "status", children: shownNotice }),
+    /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("iframe", { ref: viewerFrameRef, className: "app-frame" }),
+    engineFailed || appRunningState === "errored" ? /* @__PURE__ */ (0, import_jsx_runtime8.jsx)(
       ViewerError,
       {
         kind: engineFailed ? "engine" : "app",
         engine,
         message: engineFailed ? engineStatus.error : lastErrorMessage
       }
-    ) : appRunningState === "loading" ? /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("div", { className: "loading-wrapper", children: /* @__PURE__ */ (0, import_jsx_runtime9.jsx)(LoadingStatus, { runId, engine }) }) : null
+    ) : appRunningState === "loading" ? /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("div", { className: "loading-wrapper", children: /* @__PURE__ */ (0, import_jsx_runtime8.jsx)(LoadingStatus, { runId, engine }) }) : null
   ] });
 }
 
@@ -35590,7 +35669,7 @@ function minCssLengthUnit(x3, y2, ignoreAuto = true) {
 }
 
 // src/Components/App.tsx
-var import_jsx_runtime10 = __toESM(require_jsx_runtime());
+var import_jsx_runtime9 = __toESM(require_jsx_runtime());
 var Editor = React12.lazy(() => import("./Editor.js"));
 var terminalInterface = /* @__PURE__ */ (() => {
   let _exec = async (x3) => console.log("preload exec:" + x3);
@@ -35635,12 +35714,18 @@ var engineShinyMinors = {
 function engineShinyMinor(engine) {
   return engineShinyMinors[engine];
 }
-var R_RESOLUTION = {
-  minor: "",
-  exact: "",
-  requested: null,
-  note: null
-};
+function engineIsVersionAware(engine) {
+  return engine === "python" || R_VERSIONS_AVAILABLE;
+}
+function unawareResolution(engine) {
+  const newest = newestBundled(bundledShinyVersions(engine));
+  return {
+    minor: newest.minor,
+    exact: newest.exact,
+    requested: null,
+    note: null
+  };
+}
 function ensurePyodideProxyHandlePromise({
   proxyType,
   shiny,
@@ -35698,7 +35783,8 @@ function ensureWebRProxyHandlePromise({
       try {
         webRProxyHandle = await initWebR({
           stdout: terminalInterface.echo,
-          stderr: terminalInterface.error
+          stderr: terminalInterface.error,
+          shinyMinor
         });
         if (shiny) {
           webRProxyHandle = await initRShiny({ webRProxyHandle });
@@ -35742,9 +35828,9 @@ function startEngine(engine, shinyMinor, loadShiny) {
   }
   throw new Error(`Unrecognised Wasm engine: "${engine}".`);
 }
-function versionNoticeText(files, resolvedMinor, engineMinor) {
+function versionNoticeText(files, engine, resolvedMinor, engineMinor) {
   if (resolvedMinor === engineMinor) return null;
-  const spec = findShinySpec(files);
+  const spec = findShinySpec(files, engine);
   const pinned = spec.kind === "clauses" && spec.clauses.length > 0;
   return pinned ? `This app requests shiny ${resolvedMinor}; this page runs ${engineMinor}.` : `This app has no shiny pin and defaults to shiny ${resolvedMinor}; this page runs ${engineMinor}.`;
 }
@@ -35789,7 +35875,12 @@ function App({
   const engineStartRef = React12.useRef(engineStart);
   engineStartRef.current = engineStart;
   const [versionNotice, setVersionNotice] = React12.useState(
-    () => priorMinor === null ? null : versionNoticeText(startFiles, shinyVersion.minor, priorMinor)
+    () => priorMinor === null ? null : versionNoticeText(
+      startFiles,
+      appEngine,
+      shinyVersion.minor,
+      priorMinor
+    )
   );
   React12.useEffect(() => {
     appInstances[appEngine] += 1;
@@ -35810,7 +35901,7 @@ function App({
   const reportedVersionFor = React12.useRef(null);
   const pendingStartupNotes = React12.useRef(startupNotes);
   React12.useEffect(() => {
-    if (appEngine !== "python") return;
+    if (!engineIsVersionAware(appEngine)) return;
     if (!proxyHandle.ready) return;
     const actual = proxyHandle.shinyVersion;
     if (reportedVersionFor.current === actual) return;
@@ -35897,20 +35988,26 @@ function App({
         }
       ] : appCode;
       const current = viewerMethodsRef.current;
-      if (appEngine !== "python") {
+      if (!engineIsVersionAware(appEngine)) {
         if (current.ready) {
           if (waited) await current.stopApp();
           await current.runApp(files);
         }
         return;
       }
-      const resolved = resolveShinyVersion(files, bundledShinyVersions());
+      const resolved = resolveShinyVersion(
+        files,
+        appEngine,
+        bundledShinyVersions(appEngine)
+      );
       const forceRestart = forceRestartRef.current;
       forceRestartRef.current = false;
       const engineMinor = engineStartRef.current.shinyMinor;
       const mainThreadPyodide = appEngine === "python" && pyodideProxyType === "normal";
       if (resolved.minor === engineMinor && !forceRestart || appInstances[appEngine] > 1 || mainThreadPyodide && !restoresFilesFromHash) {
-        setVersionNotice(versionNoticeText(files, resolved.minor, engineMinor));
+        setVersionNotice(
+          versionNoticeText(files, appEngine, resolved.minor, engineMinor)
+        );
         const reported = startupResolutionRef.current;
         if (resolved.minor !== reported.minor || resolved.note !== reported.note || resolved.requested !== reported.requested) {
           reportedVersionFor.current = null;
@@ -35981,7 +36078,7 @@ function App({
   const onSelectVersion = React12.useCallback(
     async (exact) => {
       const files = editorMethods.getActiveFileContents ? editorMethods.getActiveFileContents() : currentFiles;
-      const pinned = writeShinyPin(files, exact);
+      const pinned = writeShinyPin(files, appEngine, exact);
       const engineFailed = loadStatusStore(appEngine).get().stage === "failed";
       if (engineFailed) forceRestartRef.current = true;
       setCurrentFiles(pinned);
@@ -36008,17 +36105,16 @@ function App({
       runAppWithVersion
     ]
   );
-  const shinyVersionLabel = appOptions.showVersionPicker && appEngine === "r" && proxyHandle.ready && proxyHandle.shinyVersion !== "" ? rShinyDisplayVersion(proxyHandle.shinyVersion) : null;
   const loadStatus = useLoadStatus(appEngine);
   const shinyVersionPicker = React12.useMemo(() => {
     if (!appOptions.showVersionPicker) return null;
-    if (appEngine !== "python") return null;
-    const available = bundledShinyVersions();
+    if (!engineIsVersionAware(appEngine)) return null;
+    const available = bundledShinyVersions(appEngine);
     const newest = newestBundled(available).exact;
     const options = Object.values(available).sort((a, b3) => compareVersions(b3, a)).map((exact) => ({
       exact,
       latest: exact === newest,
-      python: pythonVersionOf(minorOf(exact))
+      python: appEngine === "python" ? pythonVersionOf(minorOf(exact)) : void 0
     }));
     const starting = available[engineStart.shinyMinor] ?? newest;
     return {
@@ -36114,17 +36210,16 @@ function App({
     });
   }, [appMode, appEngine, startFiles]);
   if (appMode === "examples-editor-terminal-viewer") {
-    return /* @__PURE__ */ (0, import_jsx_runtime10.jsxs)(import_jsx_runtime10.Fragment, { children: [
-      /* @__PURE__ */ (0, import_jsx_runtime10.jsx)(
+    return /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)(import_jsx_runtime9.Fragment, { children: [
+      /* @__PURE__ */ (0, import_jsx_runtime9.jsx)(
         HeaderBar,
         {
           headerBarCallbacks,
           appEngine,
-          shinyVersionPicker,
-          shinyVersionLabel
+          shinyVersionPicker
         }
       ),
-      /* @__PURE__ */ (0, import_jsx_runtime10.jsxs)(
+      /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)(
         ResizableGrid,
         {
           className: "shinylive-container",
@@ -36135,7 +36230,7 @@ function App({
           rowSizes: ["2fr", "1fr"],
           colSizes: ["240px", "1fr", "1fr"],
           children: [
-            /* @__PURE__ */ (0, import_jsx_runtime10.jsx)(
+            /* @__PURE__ */ (0, import_jsx_runtime9.jsx)(
               ExampleSelector,
               {
                 setCurrentFiles,
@@ -36144,7 +36239,7 @@ function App({
                 appEngine
               }
             ),
-            /* @__PURE__ */ (0, import_jsx_runtime10.jsx)(React12.Suspense, { fallback: /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("div", { children: "Loading..." }), children: /* @__PURE__ */ (0, import_jsx_runtime10.jsx)(
+            /* @__PURE__ */ (0, import_jsx_runtime9.jsx)(React12.Suspense, { fallback: /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("div", { children: "Loading..." }), children: /* @__PURE__ */ (0, import_jsx_runtime9.jsx)(
               Editor,
               {
                 currentFilesFromApp: currentFiles,
@@ -36160,7 +36255,7 @@ function App({
                 appEngine
               }
             ) }),
-            /* @__PURE__ */ (0, import_jsx_runtime10.jsx)(
+            /* @__PURE__ */ (0, import_jsx_runtime9.jsx)(
               Terminal,
               {
                 proxyHandle,
@@ -36168,7 +36263,7 @@ function App({
                 terminalInterface
               }
             ),
-            /* @__PURE__ */ (0, import_jsx_runtime10.jsx)(
+            /* @__PURE__ */ (0, import_jsx_runtime9.jsx)(
               Viewer,
               {
                 proxyHandle,
@@ -36184,17 +36279,16 @@ function App({
       )
     ] });
   } else if (appMode === "editor-terminal-viewer") {
-    return /* @__PURE__ */ (0, import_jsx_runtime10.jsxs)(import_jsx_runtime10.Fragment, { children: [
-      /* @__PURE__ */ (0, import_jsx_runtime10.jsx)(
+    return /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)(import_jsx_runtime9.Fragment, { children: [
+      /* @__PURE__ */ (0, import_jsx_runtime9.jsx)(
         HeaderBar,
         {
           headerBarCallbacks,
           appEngine,
-          shinyVersionPicker,
-          shinyVersionLabel
+          shinyVersionPicker
         }
       ),
-      /* @__PURE__ */ (0, import_jsx_runtime10.jsxs)(
+      /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)(
         ResizableGrid,
         {
           className: "shinylive-container",
@@ -36211,7 +36305,7 @@ function App({
           rowSizes: ["2fr", "1fr"],
           colSizes: ["1fr", "1fr"],
           children: [
-            /* @__PURE__ */ (0, import_jsx_runtime10.jsx)(React12.Suspense, { fallback: /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("div", { children: "Loading..." }), children: /* @__PURE__ */ (0, import_jsx_runtime10.jsx)(
+            /* @__PURE__ */ (0, import_jsx_runtime9.jsx)(React12.Suspense, { fallback: /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("div", { children: "Loading..." }), children: /* @__PURE__ */ (0, import_jsx_runtime9.jsx)(
               Editor,
               {
                 currentFilesFromApp: currentFiles,
@@ -36227,7 +36321,7 @@ function App({
                 appEngine
               }
             ) }),
-            /* @__PURE__ */ (0, import_jsx_runtime10.jsx)(
+            /* @__PURE__ */ (0, import_jsx_runtime9.jsx)(
               Terminal,
               {
                 proxyHandle,
@@ -36235,7 +36329,7 @@ function App({
                 terminalInterface
               }
             ),
-            /* @__PURE__ */ (0, import_jsx_runtime10.jsx)(
+            /* @__PURE__ */ (0, import_jsx_runtime9.jsx)(
               Viewer,
               {
                 proxyHandle,
@@ -36251,7 +36345,7 @@ function App({
       )
     ] });
   } else if (appMode === "editor-terminal") {
-    return /* @__PURE__ */ (0, import_jsx_runtime10.jsxs)(
+    return /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)(
       ResizableGrid,
       {
         className: "shinylive-container",
@@ -36259,7 +36353,7 @@ function App({
         rowSizes: [asCssLengthUnit(appOptions.editorHeight) || "1fr"],
         colSizes: ["1fr", "1fr"],
         children: [
-          /* @__PURE__ */ (0, import_jsx_runtime10.jsx)(React12.Suspense, { fallback: /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("div", { children: "Loading..." }), children: /* @__PURE__ */ (0, import_jsx_runtime10.jsx)(
+          /* @__PURE__ */ (0, import_jsx_runtime9.jsx)(React12.Suspense, { fallback: /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("div", { children: "Loading..." }), children: /* @__PURE__ */ (0, import_jsx_runtime9.jsx)(
             Editor,
             {
               currentFilesFromApp: currentFiles,
@@ -36274,7 +36368,7 @@ function App({
               appEngine
             }
           ) }),
-          /* @__PURE__ */ (0, import_jsx_runtime10.jsx)(
+          /* @__PURE__ */ (0, import_jsx_runtime9.jsx)(
             Terminal,
             {
               proxyHandle,
@@ -36286,8 +36380,8 @@ function App({
       }
     );
   } else if (appMode === "editor-cell") {
-    return /* @__PURE__ */ (0, import_jsx_runtime10.jsxs)("div", { className: "shinylive-container editor-cell", children: [
-      /* @__PURE__ */ (0, import_jsx_runtime10.jsx)(React12.Suspense, { fallback: /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("div", { children: "Loading..." }), children: /* @__PURE__ */ (0, import_jsx_runtime10.jsx)(
+    return /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("div", { className: "shinylive-container editor-cell", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime9.jsx)(React12.Suspense, { fallback: /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("div", { children: "Loading..." }), children: /* @__PURE__ */ (0, import_jsx_runtime9.jsx)(
         Editor,
         {
           currentFilesFromApp: currentFiles,
@@ -36306,7 +36400,7 @@ function App({
           style: { height: asCssLengthUnit(appOptions.editorHeight) }
         }
       ) }),
-      /* @__PURE__ */ (0, import_jsx_runtime10.jsx)(
+      /* @__PURE__ */ (0, import_jsx_runtime9.jsx)(
         OutputCell,
         {
           proxyHandle,
@@ -36332,13 +36426,13 @@ function App({
         colSizes: ["1fr", "1fr"]
       };
     }
-    return /* @__PURE__ */ (0, import_jsx_runtime10.jsxs)(
+    return /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)(
       ResizableGrid,
       {
         className: `shinylive-container editor-viewer layout-${layout}`,
         ...gridDef,
         children: [
-          /* @__PURE__ */ (0, import_jsx_runtime10.jsx)(React12.Suspense, { fallback: /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("div", { children: "Loading..." }), children: /* @__PURE__ */ (0, import_jsx_runtime10.jsx)(
+          /* @__PURE__ */ (0, import_jsx_runtime9.jsx)(React12.Suspense, { fallback: /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("div", { children: "Loading..." }), children: /* @__PURE__ */ (0, import_jsx_runtime9.jsx)(
             Editor,
             {
               currentFilesFromApp: currentFiles,
@@ -36353,7 +36447,7 @@ function App({
               appEngine
             }
           ) }),
-          /* @__PURE__ */ (0, import_jsx_runtime10.jsx)(
+          /* @__PURE__ */ (0, import_jsx_runtime9.jsx)(
             Viewer,
             {
               proxyHandle,
@@ -36368,22 +36462,22 @@ function App({
       }
     );
   } else if (appMode === "viewer") {
-    return /* @__PURE__ */ (0, import_jsx_runtime10.jsxs)(import_jsx_runtime10.Fragment, { children: [
-      appOptions.showHeaderBar ? /* @__PURE__ */ (0, import_jsx_runtime10.jsx)(
+    return /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)(import_jsx_runtime9.Fragment, { children: [
+      appOptions.showHeaderBar ? /* @__PURE__ */ (0, import_jsx_runtime9.jsx)(
         HeaderBar,
         {
           headerBarCallbacks,
           appEngine
         }
       ) : null,
-      /* @__PURE__ */ (0, import_jsx_runtime10.jsx)(
+      /* @__PURE__ */ (0, import_jsx_runtime9.jsx)(
         "div",
         {
           className: "shinylive-container viewer",
           style: {
             height: asCssLengthUnit(appOptions.viewerHeight)
           },
-          children: /* @__PURE__ */ (0, import_jsx_runtime10.jsx)(
+          children: /* @__PURE__ */ (0, import_jsx_runtime9.jsx)(
             Viewer,
             {
               proxyHandle,
@@ -36480,24 +36574,29 @@ function runApp(domTarget, mode, opts = {}, appEngine) {
         opts.showHeaderBar = hashParams.get("h") !== "0";
       }
       startFiles = startFiles.map(FCorFCJSONtoFC);
-      let shinyVersion = R_RESOLUTION;
+      let shinyVersion = unawareResolution(appEngine);
       let startupNotes = [];
-      if (appEngine === "python") {
+      if (engineIsVersionAware(appEngine)) {
         const applied = applyShinyVersionOption(
           startFiles,
+          appEngine,
           opts["shiny-version"],
-          bundledShinyVersions()
+          bundledShinyVersions(appEngine)
         );
         startFiles = applied.files;
         startupNotes = applied.note ? [applied.note] : [];
-        shinyVersion = resolveShinyVersion(startFiles, bundledShinyVersions());
+        shinyVersion = resolveShinyVersion(
+          startFiles,
+          appEngine,
+          bundledShinyVersions(appEngine)
+        );
       }
       const { ...appOpts } = opts;
       delete appOpts.allowCodeUrl;
       delete appOpts.allowExampleUrl;
       const root = (0, import_client.createRoot)(domTarget);
       root.render(
-        /* @__PURE__ */ (0, import_jsx_runtime10.jsx)(React12.StrictMode, { children: /* @__PURE__ */ (0, import_jsx_runtime10.jsx)(
+        /* @__PURE__ */ (0, import_jsx_runtime9.jsx)(React12.StrictMode, { children: /* @__PURE__ */ (0, import_jsx_runtime9.jsx)(
           App,
           {
             appMode: mode,

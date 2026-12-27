@@ -1,4 +1,4 @@
-// Shinylive 0.11.2
+// Shinylive 0.11.0
 // Copyright 2026 Posit, PBC
 
 // src/utils.ts

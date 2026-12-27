@@ -1,8 +1,8 @@
-// Shinylive 0.11.2
+// Shinylive 0.11.0
 // Copyright 2026 Posit, PBC
 import {
   __commonJS
-} from "./chunk-B4LDOJAW.js";
+} from "./chunk-DLFDMNPU.js";
 
 // node_modules/ws/browser.js
 var require_browser = __commonJS({
