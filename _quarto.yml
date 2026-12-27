@@ -57,6 +57,8 @@ format:
     code-copy: true
     anchor-sections: true
     link-external-newwindow: true
+    # Opens links to the site's own articles, apps and PDFs in a new tab too.
+    include-after-body: _includes/new-tab.html
     # Fills ```{.python include="..." snippet="..."}``` blocks from the real scripts.
     filters:
       - _filters/include-code.lua
