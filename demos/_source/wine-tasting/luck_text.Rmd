@@ -1,0 +1,10 @@
+---
+title: "luck_text"
+output: html_document
+---
+
+The **null hypothesis** is that all four tasters were guessing. The **alternative** is that they do better than guessing. The chart shows how often four guessers would get each score. The **p-value** is the chance that guessers score *at least as well* as the group did: the red bars added together. It is not the chance that the group was guessing.
+
++ Simulate one tasting at a time, then 10,000. How close do the simulated tastings come to the exact probabilities?
++ Move the group's score. How many of the 12 pairs would the tasters have needed to convince you at the 5% level?
++ Change what you count. The rankings are the same, so why does the p-value change? Why should you choose the measure *before* the tasting?

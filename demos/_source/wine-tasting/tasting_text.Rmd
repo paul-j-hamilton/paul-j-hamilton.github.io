@@ -1,0 +1,10 @@
+---
+title: "tasting_text"
+output: html_document
+---
+
+In December 2026, four people each tasted three glasses of Cabernet Sauvignon without knowing which was which: **Caymus** (about \$50–65 a bottle), **Method** (\$20–30) and **Bay Bridge** (\$3–5). The glasses were poured in different positions for different tasters. Each taster then ranked the wines from most to least expensive.
+
+One way to score a ranking is to take the wines two at a time. Three wines make three pairs, and a pair is right when the more expensive wine is ranked higher. Together, the four tasters got **7 of 12 pairs right (58%)**. Someone who guesses gets half right on average. So could the tasters tell, or were they lucky?
+
+To answer that, we need to know what guessing looks like. A guesser is equally likely to write any of the six rankings on the right. Only one of the six gets all three pairs right, and only one gets none.

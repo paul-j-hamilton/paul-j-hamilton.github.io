@@ -15,7 +15,8 @@ titles <- c(
   overfitting = "Overfitting",
   guinness    = "Statistics at Guinness: Gosset's dilemma",
   "spam-roc"  = "Spam detection: the ROC curve",
-  power       = "Statistical power in an A/B test"
+  power       = "Statistical power in an A/B test",
+  "wine-tasting" = "Can you taste the price? A blind wine tasting"
 )
 stopifnot(all(apps %in% names(titles)))
 

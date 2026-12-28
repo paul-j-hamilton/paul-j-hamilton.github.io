@@ -1,0 +1,10 @@
+---
+title: "power_text"
+output: html_document
+---
+
+Failing to reject the null hypothesis does not show that nobody can taste the difference. With four tasters, the test might miss a real ability. Suppose some people can always put the wines in the right order and everyone else guesses. **Power** is the chance that the tasting gives a significant result when some people really can tell.
+
++ Keep four tasters and raise the share who can tell. How large must it be before the test would probably notice?
++ Now add tasters. How many would you need to invite to have 80% power?
++ Set the share to 0%. How often is the result significant now? Scores are whole numbers, so the test cannot hit 5% exactly. That is also why the power curve is jagged.
