@@ -2,7 +2,7 @@
 # This is a Shiny web application. You can run the application by clicking
 # the 'Run App' button above.
 #
-# A blind tasting of three Cabernets by four people (December 2026), used to illustrate hypothesis testing.
+# A blind tasting of three Cabernets by four people, used to illustrate hypothesis testing.
 #
 options(scipen=999)
 
