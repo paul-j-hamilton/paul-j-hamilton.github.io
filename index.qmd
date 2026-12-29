@@ -22,6 +22,9 @@ toc: false
 [PhD Candidate]{.profile-role} [Harvard Business School]{.profile-role}
 
 [phamilton@hbs.edu](mailto:phamilton@hbs.edu){.profile-email}
+
+
+[I will be on the 2027--28 academic job market.]{.profile-market}
 :::
 
 ## Research interests
